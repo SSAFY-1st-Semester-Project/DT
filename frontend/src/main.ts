@@ -6,7 +6,13 @@ import App from './App.vue'
 import router from './router'
 import './style.css'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+    },
+  },
+})
 
 const app = createApp(App)
 
