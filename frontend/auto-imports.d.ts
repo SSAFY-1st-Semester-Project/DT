@@ -10,6 +10,8 @@ declare global {
   const EffectScope: typeof import('vue').EffectScope
   const api: typeof import('./src/lib/api/client').api
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
+  const authApi: typeof import('./src/features/auth/api/index').authApi
+  const authRoutes: typeof import('./src/features/auth/routes').authRoutes
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
@@ -78,6 +80,7 @@ declare global {
   const pausableWatch: typeof import('@vueuse/core').pausableWatch
   const provide: typeof import('vue').provide
   const provideLocal: typeof import('@vueuse/core').provideLocal
+  const queryClient: typeof import('./src/plugins/index').queryClient
   const reactify: typeof import('@vueuse/core').reactify
   const reactifyObject: typeof import('@vueuse/core').reactifyObject
   const reactive: typeof import('vue').reactive
@@ -92,9 +95,11 @@ declare global {
   const refManualReset: typeof import('@vueuse/core').refManualReset
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
+  const registerPlugins: typeof import('./src/plugins/index').registerPlugins
   const resolveComponent: typeof import('vue').resolveComponent
   const resolveRef: typeof import('@vueuse/core').resolveRef
   const router: typeof import('./src/router/index').default
+  const setTokenProvider: typeof import('./src/lib/api/client').setTokenProvider
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
@@ -134,6 +139,7 @@ declare global {
   const useAsyncQueue: typeof import('@vueuse/core').useAsyncQueue
   const useAsyncState: typeof import('@vueuse/core').useAsyncState
   const useAttrs: typeof import('vue').useAttrs
+  const useAuthStore: typeof import('./src/features/auth/model/store').useAuthStore
   const useBase64: typeof import('@vueuse/core').useBase64
   const useBattery: typeof import('@vueuse/core').useBattery
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
@@ -308,9 +314,12 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
+  export type { User, AuthResponse } from './src/features/auth/model/types'
+  import('./src/features/auth/model/types')
+  // @ts-ignore
   export type { APIError, APIError } from './src/lib/api/error'
   import('./src/lib/api/error')
   // @ts-ignore
-  export type { APIClientParams } from './src/lib/api/types'
+  export type { APIClientParams, TokenProvider } from './src/lib/api/types'
   import('./src/lib/api/types')
 }

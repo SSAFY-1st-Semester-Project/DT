@@ -1,9 +1,25 @@
-import type { APIClientParams } from './types'
+import type { APIClientParams, TokenProvider } from './types'
 import ky, { HTTPError } from 'ky'
 import { APIError } from './error'
 
+let getToken: TokenProvider = () => null
+
+export function setTokenProvider(provider: TokenProvider) {
+  getToken = provider
+}
+
 export const instance = ky.create({
-  prefixUrl: 'https://dummyjson.com',
+  prefixUrl: import.meta.env.VITE_API_URL,
+  hooks: {
+    beforeRequest: [
+      (request) => {
+        const token = getToken()
+        if (token) {
+          request.headers.set('Authorization', `Bearer ${token}`)
+        }
+      },
+    ],
+  },
 })
 
 export async function api<T>({
@@ -11,9 +27,13 @@ export async function api<T>({
   url,
   options,
   body = 'json',
+  apiVersion = 'v1',
 }: APIClientParams): Promise<T> {
+  const normalizedUrl = url.startsWith('/') ? url.slice(1) : url
+  const requestUrl = apiVersion ? `api/${apiVersion}/${normalizedUrl}` : normalizedUrl
+
   try {
-    const response = await instance<T>(url, {
+    const response = await instance<T>(requestUrl, {
       method,
       ...options,
     })
