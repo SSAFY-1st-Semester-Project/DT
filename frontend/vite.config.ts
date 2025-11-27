@@ -13,17 +13,16 @@ export default defineConfig({
     vue(),
     vueDevTools(),
     tailwindcss(),
-    AutoImport({
-      imports: ['vue', 'vue-router', '@vueuse/core'],
-      vueTemplate: true,
-      dirs: [],
-      dts: 'auto-imports.d.ts',
-    }),
     Components({
       dirs: ['src/components'],
       extensions: ['vue'],
       deep: true,
       dts: 'components.d.ts',
+    }),
+    AutoImport({
+      imports: ['vue', 'vue-router', '@vueuse/core'],
+      dirs: ['src/**'],
+      dts: 'auto-imports.d.ts',
     }),
   ],
   resolve: {

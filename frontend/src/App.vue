@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
-import { api } from './lib/api'
 
 const query = useQuery({
   queryKey: ['users'],
-  queryFn: () => api({url: 'test'})
+  queryFn: () => api({ url: 'test' }),
 })
 
 const queryResult = computed(() => {
@@ -13,10 +12,11 @@ const queryResult = computed(() => {
   if (status === 'pending')
     return 'Loading…'
 
-  if (status === 'error')
+  if (status === 'error') {
     return query.error.value instanceof Error
       ? query.error.value.message
       : JSON.stringify(query.error.value)
+  }
 
   return query.data.value
 })
