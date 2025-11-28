@@ -12,8 +12,7 @@ public class MemberService {
     private final MemberRepository memberRepository;
 
     @Transactional
-    public Member save(Member m) {
+    public void save(Member m) {
         memberRepository.save(m);
-        return m;
     }
 }

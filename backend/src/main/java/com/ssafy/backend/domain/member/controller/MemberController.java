@@ -15,7 +15,7 @@ public class MemberController {
     private final MemberService memberService;
 
     @PostMapping
-    public Member save(@RequestBody Member m) {
-        return memberService.save(m);
+    public void save(@RequestBody Member m) {
+        memberService.save(m);
     }
 }
