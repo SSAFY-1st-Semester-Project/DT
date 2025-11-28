@@ -1,8 +1,5 @@
 import type { App } from 'vue'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
-import { createPinia } from 'pinia'
-import { useAuthStore } from '@/features/auth/model/store'
-import { setTokenProvider } from '@/lib/api/client'
 import router from '@/router'
 
 // Vue Query Client

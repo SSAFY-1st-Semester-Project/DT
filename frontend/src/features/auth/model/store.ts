@@ -1,7 +1,3 @@
-import type { User } from './types'
-import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
-
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const token = ref<string | null>(localStorage.getItem('accessToken'))

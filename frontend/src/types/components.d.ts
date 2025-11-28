@@ -11,6 +11,9 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    HomePage: typeof import('./../features/home/ui/HomePage.vue')['default']
+    LoginPage: typeof import('./../features/auth/ui/LoginPage.vue')['default']
+    OAuthCallback: typeof import('./../features/auth/ui/OAuthCallback.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }

@@ -4,8 +4,7 @@ export {}
 
 declare module 'vue-router' {
   interface RouteMeta {
-    authRequired?: boolean
-    guestOnly?: boolean
+    authorize?: UserRole
     layout?: string
   }
 }

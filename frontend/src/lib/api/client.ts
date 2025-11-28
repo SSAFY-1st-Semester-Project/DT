@@ -1,6 +1,4 @@
-import type { APIClientParams, TokenProvider } from './types'
 import ky, { HTTPError } from 'ky'
-import { APIError } from './error'
 
 let getToken: TokenProvider = () => null
 
@@ -27,10 +25,10 @@ export async function api<T>({
   url,
   options,
   body = 'json',
-  apiVersion = 'v1',
+  apiPrefix = 'api/v1',
 }: APIClientParams): Promise<T> {
   const normalizedUrl = url.startsWith('/') ? url.slice(1) : url
-  const requestUrl = apiVersion ? `api/${apiVersion}/${normalizedUrl}` : normalizedUrl
+  const requestUrl = apiPrefix ? `${apiPrefix}/${normalizedUrl}` : normalizedUrl
 
   try {
     const response = await instance<T>(requestUrl, {

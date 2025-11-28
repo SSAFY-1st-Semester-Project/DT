@@ -6,12 +6,13 @@
 // biome-ignore lint: disable
 export {}
 declare global {
-  const APIError: typeof import('./src/lib/api/error').APIError
+  const APIError: typeof import('../lib/api/error').APIError
   const EffectScope: typeof import('vue').EffectScope
-  const api: typeof import('./src/lib/api/client').api
+  const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
+  const api: typeof import('../lib/api/client').api
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
-  const authApi: typeof import('./src/features/auth/api/index').authApi
-  const authRoutes: typeof import('./src/features/auth/routes').authRoutes
+  const authApi: typeof import('../features/auth/api/index').authApi
+  const authRoutes: typeof import('../features/auth/routes').authRoutes
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
@@ -24,20 +25,25 @@ declare global {
   const createEventHook: typeof import('@vueuse/core').createEventHook
   const createGlobalState: typeof import('@vueuse/core').createGlobalState
   const createInjectionState: typeof import('@vueuse/core').createInjectionState
+  const createPinia: typeof import('pinia').createPinia
   const createReactiveFn: typeof import('@vueuse/core').createReactiveFn
   const createRef: typeof import('@vueuse/core').createRef
   const createReusableTemplate: typeof import('@vueuse/core').createReusableTemplate
+  const createRouter: typeof import('vue-router').createRouter
   const createSharedComposable: typeof import('@vueuse/core').createSharedComposable
   const createTemplatePromise: typeof import('@vueuse/core').createTemplatePromise
   const createUnrefFn: typeof import('@vueuse/core').createUnrefFn
+  const createWebHistory: typeof import('vue-router').createWebHistory
   const customRef: typeof import('vue').customRef
   const debouncedRef: typeof import('@vueuse/core').debouncedRef
   const debouncedWatch: typeof import('@vueuse/core').debouncedWatch
   const defineAsyncComponent: typeof import('vue').defineAsyncComponent
   const defineComponent: typeof import('vue').defineComponent
+  const defineStore: typeof import('pinia').defineStore
   const eagerComputed: typeof import('@vueuse/core').eagerComputed
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
+  const getActivePinia: typeof import('pinia').getActivePinia
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
@@ -45,7 +51,7 @@ declare global {
   const ignorableWatch: typeof import('@vueuse/core').ignorableWatch
   const inject: typeof import('vue').inject
   const injectLocal: typeof import('@vueuse/core').injectLocal
-  const instance: typeof import('./src/lib/api/client').instance
+  const instance: typeof import('../lib/api/client').instance
   const isDefined: typeof import('@vueuse/core').isDefined
   const isProxy: typeof import('vue').isProxy
   const isReactive: typeof import('vue').isReactive
@@ -54,6 +60,11 @@ declare global {
   const isShallow: typeof import('vue').isShallow
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const manualResetRef: typeof import('@vueuse/core').manualResetRef
+  const mapActions: typeof import('pinia').mapActions
+  const mapGetters: typeof import('pinia').mapGetters
+  const mapState: typeof import('pinia').mapState
+  const mapStores: typeof import('pinia').mapStores
+  const mapWritableState: typeof import('pinia').mapWritableState
   const markRaw: typeof import('vue').markRaw
   const nextTick: typeof import('vue').nextTick
   const onActivated: typeof import('vue').onActivated
@@ -80,7 +91,7 @@ declare global {
   const pausableWatch: typeof import('@vueuse/core').pausableWatch
   const provide: typeof import('vue').provide
   const provideLocal: typeof import('@vueuse/core').provideLocal
-  const queryClient: typeof import('./src/plugins/index').queryClient
+  const queryClient: typeof import('../plugins/index').queryClient
   const reactify: typeof import('@vueuse/core').reactify
   const reactifyObject: typeof import('@vueuse/core').reactifyObject
   const reactive: typeof import('vue').reactive
@@ -95,14 +106,17 @@ declare global {
   const refManualReset: typeof import('@vueuse/core').refManualReset
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
-  const registerPlugins: typeof import('./src/plugins/index').registerPlugins
+  const registerPlugins: typeof import('../plugins/index').registerPlugins
   const resolveComponent: typeof import('vue').resolveComponent
   const resolveRef: typeof import('@vueuse/core').resolveRef
-  const router: typeof import('./src/router/index').default
-  const setTokenProvider: typeof import('./src/lib/api/client').setTokenProvider
+  const router: typeof import('../router/index').default
+  const setActivePinia: typeof import('pinia').setActivePinia
+  const setMapStoreSuffix: typeof import('pinia').setMapStoreSuffix
+  const setTokenProvider: typeof import('../lib/api/client').setTokenProvider
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
+  const storeToRefs: typeof import('pinia').storeToRefs
   const syncRef: typeof import('@vueuse/core').syncRef
   const syncRefs: typeof import('@vueuse/core').syncRefs
   const templateRef: typeof import('@vueuse/core').templateRef
@@ -139,7 +153,7 @@ declare global {
   const useAsyncQueue: typeof import('@vueuse/core').useAsyncQueue
   const useAsyncState: typeof import('@vueuse/core').useAsyncState
   const useAttrs: typeof import('vue').useAttrs
-  const useAuthStore: typeof import('./src/features/auth/model/store').useAuthStore
+  const useAuthStore: typeof import('../features/auth/model/store').useAuthStore
   const useBase64: typeof import('@vueuse/core').useBase64
   const useBattery: typeof import('@vueuse/core').useBattery
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
@@ -314,12 +328,12 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
-  export type { User, AuthResponse } from './src/features/auth/model/types'
-  import('./src/features/auth/model/types')
+  export type { UserRole, User, AuthResponse } from '../features/auth/model/types'
+  import('../features/auth/model/types')
   // @ts-ignore
-  export type { APIError, APIError } from './src/lib/api/error'
-  import('./src/lib/api/error')
+  export type { APIError, APIError } from '../lib/api/error'
+  import('../lib/api/error')
   // @ts-ignore
-  export type { APIClientParams, TokenProvider } from './src/lib/api/types'
-  import('./src/lib/api/types')
+  export type { APIClientParams, TokenProvider } from '../lib/api/types'
+  import('../lib/api/types')
 }

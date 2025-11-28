@@ -5,9 +5,9 @@ export interface APIClientParams {
   url: string
   options?: Options
   body?: 'json' | 'text' | 'formData' | 'arrayBuffer' | 'blob'
-  apiVersion?: ApiVersion
+  apiPrefix?: ApiPrefix
 }
 
-type ApiVersion = 'v1'
+type ApiPrefix = 'api/v1'
 
 export type TokenProvider = () => string | null | undefined
