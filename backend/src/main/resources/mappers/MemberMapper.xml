@@ -4,11 +4,10 @@
 
 <mapper namespace="com.ssafy.backend.domain.member.repository.MemberRepository">
 
-    <select id="findByProviderAndId" resultType="com.ssafy.backend.domain.member.entity.Member">
+    <select id="findByProviderId" resultType="com.ssafy.backend.domain.member.entity.Member">
         SELECT *
         FROM member
-        WHERE provider = #{provider}
-          AND provider_id = #{providerId}
+        WHERE provider_id = #{providerId}
           AND is_deleted = 0
     </select>
 

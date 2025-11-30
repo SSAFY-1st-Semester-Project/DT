@@ -1,6 +1,8 @@
 package com.ssafy.backend.global.auth.handler;
 
 import com.ssafy.backend.global.auth.jwt.JwtTokenProvider;
+
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -45,12 +47,17 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         // 3. JWT Access Token 발급
         String accessToken = jwtTokenProvider.createAccessToken(targetId, role);
         log.info("로그인 성공! 토큰 발급 완료: {}", accessToken);
+        
+        Cookie tokenCookie = new Cookie("accessToken", accessToken);
+        tokenCookie.setPath("/");
+        tokenCookie.setHttpOnly(false);
+        tokenCookie.setMaxAge(60);
+        response.addCookie(tokenCookie);
 
         // 4. 프론트엔드로 리다이렉트 할 URL 생성 (쿼리 파라미터에 토큰 실어서)
         // http://localhost:5173/auth/callback?accessToken=xxxxx 형태
         String targetUrl = UriComponentsBuilder.fromUriString(frontendUrl)
                 .path("/auth/callback")
-                .queryParam("accessToken", accessToken)
                 .build().toUriString();
 
         // 5. 리다이렉트 수행

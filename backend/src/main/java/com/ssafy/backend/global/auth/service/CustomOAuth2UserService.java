@@ -52,7 +52,7 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
     private Member saveOrFind(OAuthAttributes attributes) {
 
         // 1. DB에서 이미 가입된 회원인지 확인
-        Member member = memberRepository.findByProviderAndId(attributes.getProvider(), attributes.getProviderId())
+        Member member = memberRepository.findByProviderId(attributes.getProviderId())
                 .orElse(null);
 
         // 2. 이미 가입된 회원이면?
