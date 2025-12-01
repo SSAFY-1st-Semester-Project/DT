@@ -35,6 +35,8 @@ public class SecurityConfig {
     
     @Value("${app.cors.allowed-origins}")
     private List<String> allowedOrigins;
+    @Value("${security.whitelist}")
+    private String[] whiteList;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -56,11 +58,8 @@ public class SecurityConfig {
 
             // 4. URL별 권한 관리
             .authorizeHttpRequests(auth -> auth
-                // 정적 리소스나 로그인 관련 URL은 누구나 접근 가능
-                .requestMatchers("/", "/css/**", "/images/**", "/js/**", "/favicon.ico").permitAll()
-                .requestMatchers("/oauth2/**", "/login/**").permitAll() 
-                // 그 외 모든 요청은 인증된 사용자만 접근 가능
-                .anyRequest().authenticated()
+                    .requestMatchers(whiteList).permitAll()
+                    .anyRequest().authenticated()
             )
 
             // 5. OAuth2 로그인 설정 (여기가 핵심!)
