@@ -1,5 +1,6 @@
 package com.ssafy.backend.domain.member.service;
 
+import com.ssafy.backend.domain.member.dto.MemberLoginResponse;
 import com.ssafy.backend.domain.member.entity.Member;
 import com.ssafy.backend.domain.member.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,8 +13,15 @@ public class MemberService {
     private final MemberRepository memberRepository;
 
     @Transactional
-    public Member save(Member m) {
+    public void save(Member m) {
         memberRepository.save(m);
-        return m;
+    }
+    
+    @Transactional
+    public MemberLoginResponse getMemberInfo(String providerId) {
+        Member member = memberRepository.findByProviderId(providerId)
+                .orElseThrow(() -> new IllegalArgumentException("회원 정보를 찾을 수 없습니다."));
+        
+        return MemberLoginResponse.from(member);
     }
 }

@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
+import Cookies from 'js-cookie'
 
 export const authRoutes: RouteRecordRaw[] = [
   {
@@ -12,5 +13,30 @@ export const authRoutes: RouteRecordRaw[] = [
     name: 'OAuthCallback',
     component: () => import('./ui/OAuthCallback.vue'),
     meta: { layout: 'empty' },
+    beforeEnter: async (to, _from, next) => {
+      const accessToken = Cookies.get('accessToken')
+      const { error } = to.query
+
+      if (error || !accessToken) {
+        next('/login')
+        return
+      }
+
+      const authStore = useAuthStore()
+
+      try {
+        authStore.setAccessToken(accessToken as string)
+
+        authStore.setUser(await authApi.getMe())
+
+        Cookies.remove('accessToken')
+
+        next({ path: '/', replace: true })
+      }
+      catch {
+        authStore.logout()
+        next({ path: '/', replace: true })
+      }
+    },
   },
 ]
