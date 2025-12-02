@@ -82,17 +82,13 @@ public class SecurityConfig {
     @Bean
     protected CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        
-        // 프론트엔드 주소 허용
+        if (allowedOrigins.contains("*")) {
+            throw new IllegalArgumentException("CORS allowed-origins에 '*'는 사용할 수 없습니다.");
+        }
+
         configuration.setAllowedOrigins(allowedOrigins);
-        
-        // 허용할 HTTP 메서드
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        
-        // 모든 헤더 허용 (특히 Authorization 헤더가 중요)
         configuration.setAllowedHeaders(Arrays.asList("*"));
-        
-        // 쿠키나 인증 정보를 포함한 요청 허용 (true로 설정 시 AllowedOrigins에 * 사용 불가)
         configuration.setAllowCredentials(true);
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
