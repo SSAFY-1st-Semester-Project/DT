@@ -49,6 +49,15 @@ public class JwtTokenProvider {
                 .getSubject();
     }
 
+    public String getRole(String token) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("role", String.class);
+    }
+
     // 3. 토큰 유효성 검증
     public boolean validateToken(String token) {
         try {

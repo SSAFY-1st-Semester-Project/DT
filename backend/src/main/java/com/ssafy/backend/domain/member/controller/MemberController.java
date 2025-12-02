@@ -29,7 +29,7 @@ public class MemberController {
     
     @GetMapping("/me")
     public ResponseEntity<MemberLoginResponse> getMe(@AuthenticationPrincipal UserDetails userDetails) {
-        log.info("내 정보 조회 요청: {}", userDetails.getUsername()); // providerId가 찍힘
+        log.info("내 정보 조회 요청: {}", userDetails.getUsername());
 
         MemberLoginResponse response = memberService.getMemberInfo(userDetails.getUsername());
         

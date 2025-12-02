@@ -37,6 +37,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (token != null && jwtTokenProvider.validateToken(token)) {
             // 3. 토큰이 유효하면 토큰에서 유저 정보(Payload) 꺼내기
             String providerId = jwtTokenProvider.getPayload(token); // 우리는 providerId를 넣었음
+            String role = jwtTokenProvider.getRole(token);
 
             // 4. SecurityContext에 저장할 Authentication 객체 생성
             // (DB 조회를 안 하고 토큰 정보만으로 인증 객체를 만들어서 성능 최적화)
@@ -44,7 +45,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             UserDetails userDetails = User.builder()
                     .username(providerId)
                     .password("") // 패스워드는 중요하지 않음 (JWT 인증이니까)
-                    .authorities(Role.USER.getKey()) // 일단 기본 권한 부여 (필요 시 토큰에서 꺼내야 함)
+                    .authorities(role)
                     .build();
 
             Authentication authentication = new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());

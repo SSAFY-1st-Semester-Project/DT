@@ -20,12 +20,12 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
-
     private final JwtTokenProvider jwtTokenProvider;
     
-    // application.yml에서 프론트엔드 주소를 가져오면 더 좋아. 일단은 하드코딩 예시.
-    @Value("${frontend.url}")
+    @Value("${app.frontend.url}")
     private String frontendUrl;
+    @Value("${app.cookie.domain:#{null}}")
+    private String cookieDomain;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
@@ -52,10 +52,13 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         tokenCookie.setPath("/");
         tokenCookie.setHttpOnly(false);
         tokenCookie.setMaxAge(60);
+
+        if (cookieDomain != null) {
+            tokenCookie.setDomain(cookieDomain);
+        }
         response.addCookie(tokenCookie);
 
         // 4. 프론트엔드로 리다이렉트 할 URL 생성 (쿼리 파라미터에 토큰 실어서)
-        // http://localhost:5173/auth/callback?accessToken=xxxxx 형태
         String targetUrl = UriComponentsBuilder.fromUriString(frontendUrl)
                 .path("/auth/callback")
                 .build().toUriString();

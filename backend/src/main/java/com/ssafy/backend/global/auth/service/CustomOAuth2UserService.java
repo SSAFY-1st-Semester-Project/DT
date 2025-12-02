@@ -26,8 +26,7 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
     @Override
     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
         // 1. DefaultOAuth2UserService를 통해 소셜에서 유저 정보 가져오기
-        OAuth2UserService<OAuth2UserRequest, OAuth2User> delegate = new DefaultOAuth2UserService();
-        OAuth2User oAuth2User = delegate.loadUser(userRequest);
+        OAuth2User oAuth2User = new DefaultOAuth2UserService().loadUser(userRequest);
 
         // 2. 어떤 서비스인지(google, naver 등) 식별
         String registrationId = userRequest.getClientRegistration().getRegistrationId();

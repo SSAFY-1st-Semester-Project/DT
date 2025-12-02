@@ -35,6 +35,8 @@ public class SecurityConfig {
     
     @Value("${app.cors.allowed-origins}")
     private List<String> allowedOrigins;
+    @Value("${security.whitelist}")
+    private String[] whiteList;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -56,11 +58,8 @@ public class SecurityConfig {
 
             // 4. URL별 권한 관리
             .authorizeHttpRequests(auth -> auth
-                // 정적 리소스나 로그인 관련 URL은 누구나 접근 가능
-                .requestMatchers("/", "/css/**", "/images/**", "/js/**", "/favicon.ico").permitAll()
-                .requestMatchers("/oauth2/**", "/login/**").permitAll() 
-                // 그 외 모든 요청은 인증된 사용자만 접근 가능
-                .anyRequest().authenticated()
+                    .requestMatchers(whiteList).permitAll()
+                    .anyRequest().authenticated()
             )
 
             // 5. OAuth2 로그인 설정 (여기가 핵심!)
@@ -83,17 +82,13 @@ public class SecurityConfig {
     @Bean
     protected CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        
-        // 프론트엔드 주소 허용
+        if (allowedOrigins.contains("*")) {
+            throw new IllegalArgumentException("CORS allowed-origins에 '*'는 사용할 수 없습니다.");
+        }
+
         configuration.setAllowedOrigins(allowedOrigins);
-        
-        // 허용할 HTTP 메서드
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
-        
-        // 모든 헤더 허용 (특히 Authorization 헤더가 중요)
         configuration.setAllowedHeaders(Arrays.asList("*"));
-        
-        // 쿠키나 인증 정보를 포함한 요청 허용 (true로 설정 시 AllowedOrigins에 * 사용 불가)
         configuration.setAllowCredentials(true);
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
