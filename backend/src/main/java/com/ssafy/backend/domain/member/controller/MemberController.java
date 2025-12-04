@@ -3,6 +3,7 @@ package com.ssafy.backend.domain.member.controller;
 import com.ssafy.backend.domain.member.dto.MemberLoginResponse;
 import com.ssafy.backend.domain.member.entity.Member;
 import com.ssafy.backend.domain.member.service.MemberService;
+import com.ssafy.backend.global.annotation.CurrentMemberId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,10 +29,10 @@ public class MemberController {
     }
     
     @GetMapping("/me")
-    public ResponseEntity<MemberLoginResponse> getMe(@AuthenticationPrincipal UserDetails userDetails) {
-        log.info("내 정보 조회 요청: {}", userDetails.getUsername());
+    public ResponseEntity<MemberLoginResponse> getMe(@CurrentMemberId Long memberId) {
+        log.info("내 정보 조회 요청: {}", memberId);
 
-        MemberLoginResponse response = memberService.getMemberInfo(userDetails.getUsername());
+        MemberLoginResponse response = memberService.getMemberInfo(memberId);
         
         return ResponseEntity.ok(response);
     }

@@ -49,6 +49,16 @@ public class JwtTokenProvider {
                 .getSubject();
     }
 
+    public Long getMemberId(String token) {
+        String payload = getPayload(token);
+
+        try {
+            return Long.parseLong(payload);
+        } catch (NumberFormatException e) {
+            throw new JwtException("Token payload is not a valid User ID");
+        }
+    }
+
     public String getRole(String token) {
         return Jwts.parser()
                 .verifyWith(key)

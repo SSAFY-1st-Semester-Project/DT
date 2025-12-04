@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
@@ -36,23 +37,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // 2. 토큰 유효성 검사
         if (token != null && jwtTokenProvider.validateToken(token)) {
             // 3. 토큰이 유효하면 토큰에서 유저 정보(Payload) 꺼내기
-            String providerId = jwtTokenProvider.getPayload(token); // 우리는 providerId를 넣었음
+            Long memberId = jwtTokenProvider.getMemberId(token);
             String role = jwtTokenProvider.getRole(token);
+            List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(role));
 
-            // 4. SecurityContext에 저장할 Authentication 객체 생성
-            // (DB 조회를 안 하고 토큰 정보만으로 인증 객체를 만들어서 성능 최적화)
-            // 필요하다면 여기서 DB 조회를 해서 더 구체적인 정보를 넣을 수도 있음.
-            UserDetails userDetails = User.builder()
-                    .username(providerId)
-                    .password("") // 패스워드는 중요하지 않음 (JWT 인증이니까)
-                    .authorities(role)
-                    .build();
-
-            Authentication authentication = new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
+            Authentication authentication = new UsernamePasswordAuthenticationToken(memberId, "", authorities);
 
             // 5. 시큐리티 컨텍스트에 인증 정보 저장
             SecurityContextHolder.getContext().setAuthentication(authentication);
-            log.debug("Security Context에 '{}' 인증 정보를 저장했습니다", providerId);
+            log.debug("Security Context에 '{}' 인증 정보를 저장했습니다", memberId);
         }
 
         // 6. 다음 필터로 넘기기

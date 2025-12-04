@@ -18,8 +18,8 @@ public class MemberService {
     }
     
     @Transactional
-    public MemberLoginResponse getMemberInfo(String providerId) {
-        Member member = memberRepository.findByProviderId(providerId)
+    public MemberLoginResponse getMemberInfo(Long memberId) {
+        Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("회원 정보를 찾을 수 없습니다."));
         
         return MemberLoginResponse.from(member);

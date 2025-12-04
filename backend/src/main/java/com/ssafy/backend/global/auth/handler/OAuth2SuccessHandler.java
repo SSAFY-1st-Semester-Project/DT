@@ -1,5 +1,7 @@
 package com.ssafy.backend.global.auth.handler;
 
+import com.ssafy.backend.domain.member.entity.Member;
+import com.ssafy.backend.domain.member.repository.MemberRepository;
 import com.ssafy.backend.global.auth.jwt.JwtTokenProvider;
 
 import jakarta.servlet.http.Cookie;
@@ -9,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
@@ -21,6 +24,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
     private final JwtTokenProvider jwtTokenProvider;
+    private final MemberRepository memberRepository;
     
     @Value("${app.frontend.url}")
     private String frontendUrl;
@@ -39,13 +43,19 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         // 우리는 providerId(sub)를 식별자로 쓰고 있으니 그걸 가져오자.
         // 주의: 구글은 "sub", 네이버는 "id", 카카오는 "id" 등 다름.
         // 하지만 우리는 CustomOAuth2UserService에서 "sub" (구글 기준) 등을 nameAttributeKey로 지정했기에 getName()으로 통일 가능
-        String targetId = oAuth2User.getName(); 
+        String providerId = oAuth2User.getName();
+
+        // Provider ID로 사용자 ID (PK) 조회
+        Member member = memberRepository.findByProviderId(providerId)
+                .orElseThrow(() -> new RuntimeException("사용자가 로그인 됐는데 DB에 없음 (??)"));
+
+        String memberIdString = String.valueOf(member.getId());
         
         // 권한 추출 (ROLE_USER)
         String role = oAuth2User.getAuthorities().iterator().next().getAuthority();
 
         // 3. JWT Access Token 발급
-        String accessToken = jwtTokenProvider.createAccessToken(targetId, role);
+        String accessToken = jwtTokenProvider.createAccessToken(memberIdString, role);
         log.info("로그인 성공! 토큰 발급 완료: {}", accessToken);
         
         Cookie tokenCookie = new Cookie("accessToken", accessToken);
