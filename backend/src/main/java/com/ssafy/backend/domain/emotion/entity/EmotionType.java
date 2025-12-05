@@ -1,4 +1,4 @@
-package com.ssafy.backend.domain.region.entity;
+package com.ssafy.backend.domain.emotion.entity;
 
 import com.ssafy.backend.global.entity.BaseEntity;
 import lombok.Getter;
@@ -6,8 +6,7 @@ import lombok.NoArgsConstructor;
 
 @Getter
 @NoArgsConstructor
-public class sido extends BaseEntity {
+public class EmotionType extends BaseEntity {
     private Long id;
     private String name;
-    private int code;
 }

@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 public class Report extends BaseEntity {
 	private Long id;
 	private Long attractionId;
-	private boolean isPositive;
+	private Long emotionTypeId;
 	private String content;
 }
