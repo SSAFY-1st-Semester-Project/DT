@@ -7,7 +7,6 @@ const router = createRouter({
       path: '/',
       name: 'Home',
       component: () => import('@/features/home/ui/HomePage.vue'),
-      meta: { authorize: 'USER' },
     },
     ...authRoutes,
   ],
