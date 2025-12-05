@@ -14,6 +14,7 @@ declare global {
   const authApi: typeof import('../features/auth/api/index').authApi
   const authRoutes: typeof import('../features/auth/routes').authRoutes
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
+  const cn: typeof import('../utils/index').cn
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
   const computedEager: typeof import('@vueuse/core').computedEager
@@ -44,6 +45,7 @@ declare global {
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
   const getActivePinia: typeof import('pinia').getActivePinia
+  const getActivities: typeof import('../features/home/api/index').getActivities
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
@@ -330,6 +332,12 @@ declare global {
   // @ts-ignore
   export type { UserRole, User, AuthResponse } from '../features/auth/model/types'
   import('../features/auth/model/types')
+  // @ts-ignore
+  export type { ActivityResponse } from '../features/home/api/index'
+  import('../features/home/api/index')
+  // @ts-ignore
+  export type { DiaryLog } from '../features/home/model/types'
+  import('../features/home/model/types')
   // @ts-ignore
   export type { APIError, APIError } from '../lib/api/error'
   import('../lib/api/error')

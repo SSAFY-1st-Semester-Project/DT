@@ -1,5 +1,3 @@
-
-
 <template>
   <div class="flex flex-col items-center justify-center min-h-screen bg-gray-50">
     <h2 class="text-xl font-semibold text-gray-800">

@@ -11,10 +11,15 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    ActivityGraph: typeof import('./../features/home/ui/ActivityGraph.vue')['default']
+    Button: typeof import('./../components/ui/Button.vue')['default']
+    CalendarTooltip: typeof import('./../features/home/ui/CalendarTooltip.vue')['default']
+    HomeHero: typeof import('./../features/home/ui/HomeHero.vue')['default']
     HomePage: typeof import('./../features/home/ui/HomePage.vue')['default']
     LoginPage: typeof import('./../features/auth/ui/LoginPage.vue')['default']
     OAuthCallback: typeof import('./../features/auth/ui/OAuthCallback.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Tooltip: typeof import('./../components/ui/Tooltip.vue')['default']
   }
 }
