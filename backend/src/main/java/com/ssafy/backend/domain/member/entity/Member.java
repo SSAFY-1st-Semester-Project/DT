@@ -26,6 +26,4 @@ public class Member extends BaseEntity {
         this.role = role;
         this.isDeleted = isDeleted;
     }
-
-
 }

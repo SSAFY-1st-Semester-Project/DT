@@ -1,10 +1,10 @@
 package com.ssafy.backend.domain.diary.entity;
 
-import java.time.LocalDate;
-
 import com.ssafy.backend.global.entity.BaseEntity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
 
 @Getter
 @NoArgsConstructor
@@ -15,5 +15,6 @@ public class Diary extends BaseEntity {
 	private String photo;
     private String content;
     private LocalDate visitDate;
-    private Boolean isPublic;
+    private boolean isPublic;
+	private boolean isAnalyzed;
 }

@@ -10,14 +10,16 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class Attraction extends BaseEntity {
     private Long id;
+    private Long memberId;
     private Long sidoId;
     private Long gugunId;
     private Long contentTypeId;
-    private Long memberId;
-    private String title;
+    private Long emotionTypeId;
+    private String name;
     private String photo;
     private BigDecimal latitude;
     private BigDecimal longitude;
     private String address;
     private String overview;
+    private boolean isDeleted;
 }
