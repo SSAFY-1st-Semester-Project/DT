@@ -5,7 +5,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="w-full min-h-[80vh] flex items-center justify-center bg-white px-6 py-20">
+  <section class="w-full h-[80vh] min-h-160 flex items-center justify-center bg-white px-6 py-20">
     <div class="container max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20">
         

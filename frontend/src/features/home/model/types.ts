@@ -1,4 +1,4 @@
 export interface DiaryLog {
-  date: string
+  visitDate: string
   count: number
 }

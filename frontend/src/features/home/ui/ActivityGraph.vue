@@ -37,33 +37,55 @@ const { data, isPending } = useQuery<ActivityResponse, APIError, DiaryLog[]>({
 
 // 달력 그리드 생성
 const calendarDays = computed(() => {
-  const firstDayOfMonth = new Date(currentYear.value, currentMonth.value - 1, 1)
-  const lastDayOfMonth = new Date(currentYear.value, currentMonth.value, 0)
-  
-  const startDayIndex = firstDayOfMonth.getDay()
-  const totalDays = lastDayOfMonth.getDate()
+  const year = currentYear.value;
+  const month = currentMonth.value; // 1-based (1~12)
 
-  const logMap = new Map<string, DiaryLog>()
+  // Date 객체 생성 (month는 0-based이므로 -1)
+  const firstDayOfMonth = new Date(year, month - 1, 1);
+  const lastDayOfMonth = new Date(year, month, 0);
+  
+  const startDayIndex = firstDayOfMonth.getDay();
+  const totalDays = lastDayOfMonth.getDate();
+
+  // [헬퍼 함수] Date 객체나 날짜 문자열을 받아 'YYYY-MM-DD' 형태의 키로 변환
+  // 로컬 시간 기준 날짜를 정확히 뽑기 위해 getFullYear() 등을 사용
+  const toDateKey = (dateSource: string | Date) => {
+    const d = new Date(dateSource);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  // Map 생성 (Key를 정규화해서 저장)
+  const logMap = new Map<string, DiaryLog>();
   if (data.value) {
-    data.value.forEach((i) => logMap.set(i.date, i))
+    data.value.forEach((item) => {
+      // API 데이터(2023-11-01T00:00:00)도 깔끔하게 '2023-11-01'로 변환해서 저장
+      logMap.set(toDateKey(item.visitDate), item);
+    });
   }
 
-  const days = []
+  const days = [];
 
   // 지난달 공백
   for (let i = 0; i < startDayIndex; i++) {
-    days.push(null)
+    days.push(null);
   }
 
   // 이번달 날짜
   for (let i = 1; i <= totalDays; i++) {
-    const dateStr = `${currentYear.value}-${String(currentMonth.value).padStart(2, '0')}-${String(i).padStart(2, '0')}`
-    const log = logMap.get(dateStr) || { date: dateStr, count: 0, hasEntry: false, title: '' }
-    days.push(log)
+    // 반복문에서도 Date 객체를 생성해서 직관적으로 처리
+    const currentDayDate = new Date(year, month - 1, i);
+    const dateKey = toDateKey(currentDayDate);
+
+    // Map 조회
+    const log = logMap.get(dateKey) || { visitDate: dateKey, count: 0 };
+    days.push(log);
   }
 
-  return days
-})
+  return days;
+});
 
 function moveMonth(offset: number) {
   if (offset > 0 && isCurrentMonth.value) return
@@ -75,17 +97,12 @@ function moveMonth(offset: number) {
 // [수정] 스타일 헬퍼: style.css에 정의된 회색조 활용
 function getDayClass(item: DiaryLog) {
   // 미래 날짜: 배경 투명, 흐린 텍스트
-  if (isFuture(item.date)) return 'bg-transparent text-gray-300 cursor-default'
+  if (isFuture(item.visitDate)) return 'bg-transparent text-gray-300 cursor-default'
 
   // 기록 횟수에 따른 단계별 색상
-  // 0개: 가장 밝은 회색
   if (item.count === 0) return 'bg-gray-100 text-gray-400 hover:bg-gray-200'
-  // 1개: 중간 회색
   if (item.count === 1) return 'bg-gray-300 text-gray-700 hover:bg-gray-400'
-  // 2~3개: 짙은 회색
-  if (item.count <= 3) return 'bg-gray-500 text-white hover:bg-gray-600'
-  // 4개 이상: 아주 어두운 회색 (gray-900)
-  return 'bg-gray-900 text-white hover:bg-black' 
+  return 'bg-gray-500 text-white hover:bg-gray-600'
 }
 
 const getDayNumber = (dateStr: string) => parseInt(dateStr.split('-')[2] ?? '0', 10)
@@ -140,11 +157,11 @@ const getDayNumber = (dateStr: string) => parseInt(dateStr.split('-')[2] ?? '0',
           
           <div v-else>
             <div 
-              v-if="isFuture(item.date)"
+              v-if="isFuture(item.visitDate)"
               class="aspect-square flex items-center justify-center rounded-md text-xs font-medium transition-all"
               :class="getDayClass(item)"
             >
-              {{ getDayNumber(item.date) }}
+              {{ getDayNumber(item.visitDate) }}
             </div>
 
             <CalendarTooltip v-else :item="item">
@@ -152,7 +169,7 @@ const getDayNumber = (dateStr: string) => parseInt(dateStr.split('-')[2] ?? '0',
                 class="aspect-square flex items-center justify-center rounded-md text-xs font-medium transition-all duration-200 cursor-pointer relative"
                 :class="getDayClass(item)"
               >
-                {{ getDayNumber(item.date) }}
+                {{ getDayNumber(item.visitDate) }}
                 
                 <span v-if="item.count > 0" class="absolute bottom-1 w-0.5 h-0.5 bg-white/50 rounded-full" />
               </div>
