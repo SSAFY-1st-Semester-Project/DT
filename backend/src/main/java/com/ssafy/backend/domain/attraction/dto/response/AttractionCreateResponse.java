@@ -1,4 +1,4 @@
-package com.ssafy.backend.domain.attraction.dto;
+package com.ssafy.backend.domain.attraction.dto.response;
 
 public record AttractionCreateResponse(
         Long id
