@@ -1,6 +1,5 @@
-import type { DiaryLog } from '../model/types'
+import type { Attraction, Diary, DiaryLog } from '../model/types'
 
-// 응답 데이터 타입 (Mock API 스펙과 일치)
 export interface ActivityResponse {
   data: DiaryLog[]
 }
@@ -15,5 +14,31 @@ export function getActivities(year: number, month: number) {
         month,
       },
     },
+  })
+}
+
+export interface AttractionResponse {
+  data: Attraction[]
+}
+
+export function getRecentAttractions() {
+  return api<AttractionResponse>({
+    url: 'attraction/recent',
+  })
+}
+
+export function getPopularAttractions() {
+  return api<AttractionResponse>({
+    url: 'attraction/popular',
+  })
+}
+
+interface DiariesResponse {
+  data: Diary[]
+}
+
+export function getLatestDiaries() {
+  return api<DiariesResponse>({
+    url: 'diary/latest',
   })
 }

@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import type { DiaryLog } from '../model/types'
+import type { DiaryLog } from '../../model/types'
 
 defineProps<{
   item: DiaryLog
 }>()
 
 // 날짜 문자열을 받아서 'M월 D일' 형태로 변환하는 함수
-const formatDate = (dateStr: string) => {
-  if (!dateStr) return ''
+function formatDate(dateStr: string) {
+  if (!dateStr)
+    return ''
   const date = new Date(dateStr)
   // getMonth()는 0부터 시작하니까 +1 해줘야 함
   return `${date.getMonth() + 1}월 ${date.getDate()}일`
@@ -24,7 +25,7 @@ const formatDate = (dateStr: string) => {
           {{ formatDate(item.visitDate) }}
         </span>
 
-        <div v-if="item.count != 0">
+        <div v-if="item.count !== 0">
           {{ item.count }}건
         </div>
 

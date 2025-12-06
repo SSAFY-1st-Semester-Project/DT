@@ -14,7 +14,7 @@ declare global {
   const authApi: typeof import('../features/auth/api/index').authApi
   const authRoutes: typeof import('../features/auth/routes').authRoutes
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
-  const cn: typeof import('../utils/index').cn
+  const cn: typeof import('../lib/utils/index').cn
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
   const computedEager: typeof import('@vueuse/core').computedEager
@@ -49,6 +49,9 @@ declare global {
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
+  const getLatestDiaries: typeof import('../features/home/api/index').getLatestDiaries
+  const getPopularAttractions: typeof import('../features/home/api/index').getPopularAttractions
+  const getRecentAttractions: typeof import('../features/home/api/index').getRecentAttractions
   const h: typeof import('vue').h
   const ignorableWatch: typeof import('@vueuse/core').ignorableWatch
   const inject: typeof import('vue').inject
@@ -139,6 +142,7 @@ declare global {
   const unrefElement: typeof import('@vueuse/core').unrefElement
   const until: typeof import('@vueuse/core').until
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
+  const useActivityCalendar: typeof import('../features/home/model/useActivityCalendar').useActivityCalendar
   const useAnimate: typeof import('@vueuse/core').useAnimate
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
   const useArrayEvery: typeof import('@vueuse/core').useArrayEvery
@@ -198,6 +202,7 @@ declare global {
   const useEventSource: typeof import('@vueuse/core').useEventSource
   const useEyeDropper: typeof import('@vueuse/core').useEyeDropper
   const useFavicon: typeof import('@vueuse/core').useFavicon
+  const useFeaturedAttractions: typeof import('../features/home/model/useFeatureAttractions').useFeaturedAttractions
   const useFetch: typeof import('@vueuse/core').useFetch
   const useFileDialog: typeof import('@vueuse/core').useFileDialog
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
@@ -216,6 +221,7 @@ declare global {
   const useIntervalFn: typeof import('@vueuse/core').useIntervalFn
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
+  const useLatestDiaries: typeof import('../features/home/model/useLatestDiaries').useLatestDiaries
   const useLink: typeof import('vue-router').useLink
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
@@ -333,10 +339,10 @@ declare global {
   export type { UserRole, User, AuthResponse } from '../features/auth/model/types'
   import('../features/auth/model/types')
   // @ts-ignore
-  export type { ActivityResponse } from '../features/home/api/index'
+  export type { ActivityResponse, AttractionResponse } from '../features/home/api/index'
   import('../features/home/api/index')
   // @ts-ignore
-  export type { DiaryLog } from '../features/home/model/types'
+  export type { DiaryLog, Attraction, SortOption, Diary } from '../features/home/model/types'
   import('../features/home/model/types')
   // @ts-ignore
   export type { APIError, APIError } from '../lib/api/error'
