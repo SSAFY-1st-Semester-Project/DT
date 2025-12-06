@@ -57,4 +57,12 @@
                  )
     </insert>
 
+    <update id="softDelete">
+        UPDATE attraction
+        SET is_deleted = true,
+            updated_at = NOW()
+        WHERE member_id = #{memberId}
+          AND id = #{attractionId}
+          AND is_deleted = false
+    </update>
 </mapper>

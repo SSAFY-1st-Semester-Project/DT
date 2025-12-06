@@ -6,10 +6,7 @@ import com.ssafy.backend.domain.attraction.service.AttractionService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
@@ -23,5 +20,12 @@ public class AttractionController {
         AttractionCreateResponse attractionCreateResponse = AttractionCreateResponse.from(attractionId);
 
         return ApiResponse.onSuccess(attractionCreateResponse);
+    }
+
+    @DeleteMapping("/{attractionId}")
+    public ApiResponse<Void> deleteAttraction(@CurrentMemberId Long memberId, @PathVariable Long attractionId) {
+        attractionService.deleteAttraction(memberId, attractionId);
+
+        return ApiResponse.onSuccess(null);
     }
 }

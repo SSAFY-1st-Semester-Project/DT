@@ -5,5 +5,6 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface AttractionRepository {
-    public void save(Attraction attraction);
+    void save(Attraction attraction);
+    void softDelete(Long memberId, Long attractionId);
 }

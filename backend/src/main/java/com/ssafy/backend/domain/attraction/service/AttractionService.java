@@ -19,4 +19,9 @@ public class AttractionService {
 
         return attraction.getId();
     }
+
+    @Transactional
+    public void deleteAttraction(Long memberId, Long attractionId) {
+        attractionRepository.softDelete(memberId, attractionId);
+    }
 }
