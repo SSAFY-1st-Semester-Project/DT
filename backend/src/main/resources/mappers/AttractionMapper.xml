@@ -23,6 +23,25 @@
         <result property="updatedAt" column="updated_at"/>
     </resultMap>
 
+    <resultMap id="AttractionDetailMap" type="com.ssafy.backend.domain.attraction.dto.AttractionDetail">
+        <constructor>
+            <arg column="member_id" javaType="long"/>
+            <arg column="sido_name" javaType="string"/>
+            <arg column="gugun_name" javaType="string"/>
+            <arg column="content_type_name" javaType="string"/>
+            <arg column="emotion_type_name" javaType="string"/>
+            <arg column="member_name" javaType="string"/>
+            <arg column="attraction_name" javaType="string"/>
+            <arg column="photo" javaType="string"/>
+            <arg column="overview" javaType="string"/>
+            <arg column="address" javaType="string"/>
+            <arg column="latitude" javaType="java.math.BigDecimal"/>
+            <arg column="longitude" javaType="java.math.BigDecimal"/>
+            <arg column="is_bookmarked" javaType="_boolean"/>
+            <arg column="bookmark_count" javaType="_int"/>
+        </constructor>
+    </resultMap>
+
     <!-- INSERT: 여행지 등록 -->
     <insert id="save" parameterType="com.ssafy.backend.domain.attraction.entity.Attraction"
             useGeneratedKeys="true" keyProperty="id" keyColumn="id">
@@ -56,6 +75,43 @@
                      NOW()
                  )
     </insert>
+
+    <select id="findAttractionDetail" resultMap="AttractionDetailMap">
+        SELECT
+            m.id            AS member_id,
+            s.name          AS sido_name,
+            g.name          AS gugun_name,
+            c.name          AS content_type_name,
+            e.name          AS emotion_type_name,
+
+            m.name          AS member_name,
+            a.name          AS attraction_name,
+            a.photo,
+            a.overview,
+            a.address,
+            a.latitude,
+            a.longitude,
+
+            EXISTS (
+                SELECT 1 FROM bookmark b
+                WHERE b.attraction_id = a.id AND b.member_id = #{memberId}
+            ) AS is_bookmarked,
+
+            (
+                SELECT COUNT(*) FROM bookmark b
+                WHERE b.attraction_id = a.id
+            ) AS bookmark_count
+
+        FROM attraction a
+                 JOIN sido s ON a.sido_id = s.id
+                 JOIN gugun g ON a.gugun_id = g.id
+                 JOIN content_type c ON a.content_type_id = c.id
+                 LEFT JOIN emotion_type e ON a.emotion_type_id = e.id
+                 JOIN member m ON a.member_id = m.id
+
+        WHERE a.id = #{attractionId}
+          AND a.is_deleted = 0
+    </select>
 
     <update id="softDelete">
         UPDATE attraction
