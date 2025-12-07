@@ -3,7 +3,7 @@ import type { VariantProps } from 'class-variance-authority'
 import type { PrimitiveProps } from 'reka-ui'
 import { cva } from 'class-variance-authority'
 import { Primitive } from 'reka-ui'
-import { cn } from '@/utils'
+import { cn } from '@/lib/utils'
 
 const props = withDefaults(defineProps<Props>(), {
   as: 'button',
@@ -15,10 +15,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-white hover:bg-primary-hover shadow-sm',
+        default: 'bg-gray-100 text-gray-900 hover:bg-gray-200/80 shadow-sm',
+        primary: 'bg-primary text-white hover:bg-primary-hover shadow-sm',
         destructive: 'bg-error text-white hover:bg-red-600 shadow-sm',
         outline: 'border border-gray-200 bg-white hover:bg-gray-100 hover:text-gray-900 text-gray-700',
-        secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200/80 shadow-sm',
         ghost: 'hover:bg-gray-100 hover:text-gray-900 text-gray-700',
         link: 'text-gray-900 underline-offset-4 hover:underline',
       },
@@ -40,7 +40,7 @@ const buttonVariants = cva(
         true: 'w-full',
       },
       icon: {
-        true: 'aspect-square shrink-0',
+        true: 'aspect-square shrink-0 p-0',
       },
     },
     defaultVariants: {
@@ -48,7 +48,7 @@ const buttonVariants = cva(
       size: 'default',
       fullWidth: false,
       icon: false,
-      rounded: 'md'
+      rounded: 'md',
     },
   },
 )
