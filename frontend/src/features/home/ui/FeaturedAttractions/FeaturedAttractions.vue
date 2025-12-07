@@ -23,8 +23,21 @@ const { data, isLoading } = useFeaturedAttractions(sortOption)
     </Container>
 
     <div class="relative min-h-[280px] group">
-      <div v-if="isLoading" class="flex gap-x-4 ml-4">
-        <div v-for="i in 10" :key="i" class="w-[200px] h-[260px] bg-gray-100 rounded-xl animate-pulse shrink-0" />
+      <div v-if="isLoading" class="px-8 flex gap-x-4 overflow-hidden">
+        <div
+          v-for="i in 5"
+          :key="i"
+          class="w-[200px] shrink-0 grow-0"
+        >
+          <div class="flex flex-col gap-2">
+            <div class="w-full aspect-3/4 bg-gray-100 rounded-xl animate-pulse" />
+
+            <div class="px-1 space-y-2">
+              <div class="h-5 bg-gray-100 rounded w-3/4 animate-pulse" />
+              <div class="h-4 bg-gray-100 rounded w-1/2 animate-pulse" />
+            </div>
+          </div>
+        </div>
       </div>
 
       <Carousel
@@ -32,11 +45,11 @@ const { data, isLoading } = useFeaturedAttractions(sortOption)
         class="w-full"
         :opts="{ align: 'start' }"
       >
-        <CarouselContent class="gap-x-4 ml-4">
+        <CarouselContent class="gap-x-4">
           <CarouselItem
             v-for="attraction in data"
             :key="attraction.attractionId"
-            class="basis-auto grow-0 shrink-0"
+            class="basis-[200px] grow-0 shrink-0"
           >
             <AttractionCard :attraction="attraction" />
           </CarouselItem>
