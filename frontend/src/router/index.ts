@@ -9,6 +9,7 @@ const router = createRouter({
       component: () => import('@/features/home/ui/HomePage.vue'),
     },
     ...authRoutes,
+    ...discoverRoutes,
   ],
 })
 
