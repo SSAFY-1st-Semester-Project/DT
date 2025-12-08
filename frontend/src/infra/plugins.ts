@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
-import router from '@/router'
+import router from './router'
 
 // Vue Query Client
 export const queryClient = new QueryClient({

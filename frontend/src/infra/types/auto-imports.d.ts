@@ -6,18 +6,18 @@
 // biome-ignore lint: disable
 export {}
 declare global {
-  const APIError: typeof import('../lib/api/error').APIError
+  const APIError: typeof import('../../lib/api/error').APIError
   const CATEGORY_OPTIONS: typeof import('../features/discover/model/constants').CATEGORY_OPTIONS
   const EMOTION_OPTIONS: typeof import('../features/discover/model/constants').EMOTION_OPTIONS
   const EffectScope: typeof import('vue').EffectScope
-  const SORT_OPTIONS: typeof import('../features/discover/model/types').SORT_OPTIONS
+  const SORT_OPTIONS: typeof import('../../features/discover/model/types').SORT_OPTIONS
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
-  const api: typeof import('../lib/api/client').api
+  const api: typeof import('../../lib/api/client').api
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
-  const authApi: typeof import('../features/auth/api/index').authApi
-  const authRoutes: typeof import('../features/auth/routes').authRoutes
+  const authApi: typeof import('../../features/auth/api/index').authApi
+  const authRoutes: typeof import('../../features/auth/routes').authRoutes
   const autoResetRef: typeof import('@vueuse/core').autoResetRef
-  const cn: typeof import('../lib/utils/index').cn
+  const cn: typeof import('../../lib/utils/index').cn
   const computed: typeof import('vue').computed
   const computedAsync: typeof import('@vueuse/core').computedAsync
   const computedEager: typeof import('@vueuse/core').computedEager
@@ -44,24 +44,26 @@ declare global {
   const defineAsyncComponent: typeof import('vue').defineAsyncComponent
   const defineComponent: typeof import('vue').defineComponent
   const defineStore: typeof import('pinia').defineStore
-  const discoverRoutes: typeof import('../features/discover/routes').discoverRoutes
+  const discoverRoutes: typeof import('../../features/discover/routes').discoverRoutes
   const eagerComputed: typeof import('@vueuse/core').eagerComputed
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
   const getActivePinia: typeof import('pinia').getActivePinia
-  const getActivities: typeof import('../features/home/api/index').getActivities
+  const getActivities: typeof import('../../features/home/api/index').getActivities
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
-  const getDiscoverPlaces: typeof import('../features/discover/api/index').getDiscoverPlaces
-  const getLatestDiaries: typeof import('../features/home/api/index').getLatestDiaries
-  const getPopularAttractions: typeof import('../features/home/api/index').getPopularAttractions
-  const getRecentAttractions: typeof import('../features/home/api/index').getRecentAttractions
+  const getDiscoverPlaces: typeof import('../../features/discover/api/index').getDiscoverPlaces
+  const getLatestDiaries: typeof import('../../features/home/api/index').getLatestDiaries
+  const getPlaces: typeof import('../../features/discover/api/index').getPlaces
+  const getPlacesAll: typeof import('../../features/discover/api/index').getPlacesAll
+  const getPopularAttractions: typeof import('../../features/home/api/index').getPopularAttractions
+  const getRecentAttractions: typeof import('../../features/home/api/index').getRecentAttractions
   const h: typeof import('vue').h
   const ignorableWatch: typeof import('@vueuse/core').ignorableWatch
   const inject: typeof import('vue').inject
   const injectLocal: typeof import('@vueuse/core').injectLocal
-  const instance: typeof import('../lib/api/client').instance
+  const instance: typeof import('../../lib/api/client').instance
   const isDefined: typeof import('@vueuse/core').isDefined
   const isProxy: typeof import('vue').isProxy
   const isReactive: typeof import('vue').isReactive
@@ -71,6 +73,7 @@ declare global {
   const makeDestructurable: typeof import('@vueuse/core').makeDestructurable
   const manualResetRef: typeof import('@vueuse/core').manualResetRef
   const mapActions: typeof import('pinia').mapActions
+  const mapDtoToPlace: typeof import('../../features/discover/utils/index').mapDtoToPlace
   const mapGetters: typeof import('pinia').mapGetters
   const mapState: typeof import('pinia').mapState
   const mapStores: typeof import('pinia').mapStores
@@ -122,7 +125,7 @@ declare global {
   const router: typeof import('../router/index').default
   const setActivePinia: typeof import('pinia').setActivePinia
   const setMapStoreSuffix: typeof import('pinia').setMapStoreSuffix
-  const setTokenProvider: typeof import('../lib/api/client').setTokenProvider
+  const setTokenProvider: typeof import('../../lib/api/client').setTokenProvider
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
@@ -147,7 +150,7 @@ declare global {
   const unrefElement: typeof import('@vueuse/core').unrefElement
   const until: typeof import('@vueuse/core').until
   const useActiveElement: typeof import('@vueuse/core').useActiveElement
-  const useActivityCalendar: typeof import('../features/home/model/useActivityCalendar').useActivityCalendar
+  const useActivityCalendar: typeof import('../../features/home/model/useActivityCalendar').useActivityCalendar
   const useAnimate: typeof import('@vueuse/core').useAnimate
   const useArrayDifference: typeof import('@vueuse/core').useArrayDifference
   const useArrayEvery: typeof import('@vueuse/core').useArrayEvery
@@ -164,7 +167,7 @@ declare global {
   const useAsyncQueue: typeof import('@vueuse/core').useAsyncQueue
   const useAsyncState: typeof import('@vueuse/core').useAsyncState
   const useAttrs: typeof import('vue').useAttrs
-  const useAuthStore: typeof import('../features/auth/model/store').useAuthStore
+  const useAuthStore: typeof import('../../features/auth/model/store').useAuthStore
   const useBase64: typeof import('@vueuse/core').useBase64
   const useBattery: typeof import('@vueuse/core').useBattery
   const useBluetooth: typeof import('@vueuse/core').useBluetooth
@@ -193,10 +196,10 @@ declare global {
   const useDeviceOrientation: typeof import('@vueuse/core').useDeviceOrientation
   const useDevicePixelRatio: typeof import('@vueuse/core').useDevicePixelRatio
   const useDevicesList: typeof import('@vueuse/core').useDevicesList
-  const useDiscoverDialogState: typeof import('../features/discover/model/useDiscoverDialogState').useDiscoverDialogState
+  const useDiscoverDialogState: typeof import('../../features/discover/model/useDiscoverDialogState').useDiscoverDialogState
   const useDiscoverFilterOptions: typeof import('../features/discover/model/useDiscoverFilterOptions').useDiscoverFilterOptions
-  const useDiscoverPlaces: typeof import('../features/discover/model/useDiscoverPlaces').useDiscoverPlaces
-  const useDiscoverStore: typeof import('../features/discover/store/index').useDiscoverStore
+  const useDiscoverPlaces: typeof import('../../features/discover/model/useDiscoverPlaces').useDiscoverPlaces
+  const useDiscoverStore: typeof import('../../features/discover/store/index').useDiscoverStore
   const useDisplayMedia: typeof import('@vueuse/core').useDisplayMedia
   const useDocumentVisibility: typeof import('@vueuse/core').useDocumentVisibility
   const useDraggable: typeof import('@vueuse/core').useDraggable
@@ -211,7 +214,7 @@ declare global {
   const useEventSource: typeof import('@vueuse/core').useEventSource
   const useEyeDropper: typeof import('@vueuse/core').useEyeDropper
   const useFavicon: typeof import('@vueuse/core').useFavicon
-  const useFeaturedAttractions: typeof import('../features/home/model/useFeatureAttractions').useFeaturedAttractions
+  const useFeaturedAttractions: typeof import('../../features/home/model/useFeatureAttractions').useFeaturedAttractions
   const useFetch: typeof import('@vueuse/core').useFetch
   const useFileDialog: typeof import('@vueuse/core').useFileDialog
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
@@ -224,17 +227,21 @@ declare global {
   const useId: typeof import('vue').useId
   const useIdle: typeof import('@vueuse/core').useIdle
   const useImage: typeof import('@vueuse/core').useImage
-  const useInfiniteScroll: typeof import('../features/discover/model/useInfiniteScroll').useInfiniteScroll
+  const useInfiniteScroll: typeof import('@vueuse/core').useInfiniteScroll
+  const useInfiniteScrollTrigger: typeof import('../../features/discover/model/useInfiniteScrollTrigger').useInfiniteScrollTrigger
   const useIntersectionObserver: typeof import('@vueuse/core').useIntersectionObserver
   const useInterval: typeof import('@vueuse/core').useInterval
   const useIntervalFn: typeof import('@vueuse/core').useIntervalFn
+  const useKakaoMap: typeof import('../../features/discover/model/useKakaoMap').useKakaoMap
   const useKeyModifier: typeof import('@vueuse/core').useKeyModifier
   const useLastChanged: typeof import('@vueuse/core').useLastChanged
-  const useLatestDiaries: typeof import('../features/home/model/useLatestDiaries').useLatestDiaries
+  const useLatestDiaries: typeof import('../../features/home/model/useLatestDiaries').useLatestDiaries
   const useLink: typeof import('vue-router').useLink
   const useLocalStorage: typeof import('@vueuse/core').useLocalStorage
   const useMagicKeys: typeof import('@vueuse/core').useMagicKeys
   const useManualRefHistory: typeof import('@vueuse/core').useManualRefHistory
+  const useMapData: typeof import('../../features/discover/model/useMapData').useMapData
+  const useMapMarkers: typeof import('../../features/discover/model/useMapMarkers').useMapMarkers
   const useMediaControls: typeof import('@vueuse/core').useMediaControls
   const useMediaQuery: typeof import('@vueuse/core').useMediaQuery
   const useMemoize: typeof import('@vueuse/core').useMemoize
@@ -345,21 +352,21 @@ declare global {
   export type { Component, Slot, Slots, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, ShallowRef, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
   import('vue')
   // @ts-ignore
-  export type { UserRole, User, AuthResponse } from '../features/auth/model/types'
-  import('../features/auth/model/types')
+  export type { UserRole, User, AuthResponse } from '../../features/auth/model/types'
+  import('../../features/auth/model/types')
   // @ts-ignore
-  export type { SortBy, Place, DiscoverPlacesRequest, DiscoverPlacesResponse } from '../features/discover/model/types'
-  import('../features/discover/model/types')
+  export type { SortBy, SearchFilters, PageParam, Place, DiscoverPlacesRequest, DiscoverPlacesResponse } from '../../features/discover/model/types'
+  import('../../features/discover/model/types')
   // @ts-ignore
-  export type { ActivityResponse, AttractionResponse } from '../features/home/api/index'
-  import('../features/home/api/index')
+  export type { ActivityResponse, AttractionResponse } from '../../features/home/api/index'
+  import('../../features/home/api/index')
   // @ts-ignore
-  export type { DiaryLog, Attraction, SortOption, Diary } from '../features/home/model/types'
-  import('../features/home/model/types')
+  export type { DiaryLog, Attraction, SortOption, Diary } from '../../features/home/model/types'
+  import('../../features/home/model/types')
   // @ts-ignore
-  export type { APIError, APIError } from '../lib/api/error'
-  import('../lib/api/error')
+  export type { APIError, APIError } from '../../lib/api/error'
+  import('../../lib/api/error')
   // @ts-ignore
-  export type { APIClientParams, TokenProvider } from '../lib/api/types'
-  import('../lib/api/types')
+  export type { APIClientParams, TokenProvider } from '../../lib/api/types'
+  import('../../lib/api/types')
 }

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { LibraryIcon, Search, SparklesIcon } from 'lucide-vue-next'
+import { usePlaceMetadata } from '@/shared/model/usePlaceMetadata'
 import { useDiscoverDialogState } from '../model/useDiscoverDialogState'
 import { useDiscoverStore } from '../store'
 
 const store = useDiscoverStore()
-const { filters, activeCategoryCount, activeEmotionCount, categoryOptions, emotionOptions } = storeToRefs(store)
+const { categoryOptions, emotionOptions } = usePlaceMetadata()
+const { filters, activeCategoryCount, activeEmotionCount } = storeToRefs(store)
 
 const {
   isTempCategoryActive,

@@ -5,27 +5,13 @@ import DiscoverPlaceList from './DiscoverPlaceList.vue'
 
 const placeListRef = ref<InstanceType<typeof DiscoverPlaceList> | null>(null)
 
-// 1. Store 초기화
 const store = useDiscoverStore()
-// filters의 내부 속성이 바뀌어도 반응성을 유지하기 위해 storeToRefs 사용
+
 const { filters } = storeToRefs(store)
+watch(filters, () => placeListRef.value?.scrollToTop(), { deep: true })
 
-watch(filters, () => {
-  placeListRef.value?.scrollToTop()
-}, { deep: true })
-
-// 2. Data Fetching (Store의 filters가 바뀌면 자동 재요청)
-// useDiscoverPlaces 내부에서 filters를 watch하고 있으므로,
-// Store 값이 변하면 자동으로 API 재요청이 발생합니다.
-const {
-  places,
-  totalCount,
-  fetchNextPage,
-  hasNextPage,
-  isFetchingNextPage,
-  isLoading,
-  isFetching, // 백그라운드 갱신 상태 (Soft Loading)
-} = useDiscoverPlaces(filters)
+const listQuery = useDiscoverPlaces(filters)
+const mapQuery = useMapData()
 </script>
 
 <template>
@@ -35,14 +21,14 @@ const {
 
       <DiscoverPlaceList
         ref="placeListRef"
-        class="pb-32"
-        :places="places"
-        :total-count="totalCount"
-        :is-loading="isLoading"
-        :has-next-page="hasNextPage"
-        :is-fetching-next-page="isFetchingNextPage"
-        :is-fetching="isFetching"
-        @load-more="fetchNextPage"
+        class="pb-24"
+        :places="listQuery.places.value"
+        :total-count="listQuery.totalCount.value"
+        :is-loading="listQuery.isLoading.value"
+        :has-next-page="listQuery.hasNextPage.value"
+        :is-fetching-next-page="listQuery.isFetchingNextPage.value"
+        :is-fetching="listQuery.isFetching.value"
+        @load-more="listQuery.fetchNextPage"
       />
 
       <div class="absolute bottom-0 left-0 w-full z-30">
@@ -51,6 +37,9 @@ const {
       </div>
     </aside>
 
-    <DiscoverMap :is-loading="isLoading" />
+    <DiscoverMap
+      :places="mapQuery.data.value || []"
+      :is-loading="mapQuery.isLoading.value"
+    />
   </div>
 </template>

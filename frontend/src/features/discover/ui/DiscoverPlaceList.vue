@@ -8,7 +8,6 @@ const props = defineProps<{
   isLoading: boolean
   hasNextPage: boolean
   isFetchingNextPage: boolean
-  isFetching: boolean
 }>()
 
 const emit = defineEmits<{
@@ -18,11 +17,15 @@ const emit = defineEmits<{
 const store = useDiscoverStore()
 const { filters } = storeToRefs(store)
 
-const { triggerRef, containerRef, scrollToTop } = useInfiniteScroll(
-  () => emit('loadMore'),
+const containerRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLElement | null>(null)
+
+const { scrollToTop } = useInfiniteScrollTrigger(
+  { containerRef, triggerRef },
   {
     hasNextPage: toRef(props, 'hasNextPage'),
     isFetchingNextPage: toRef(props, 'isFetchingNextPage'),
+    onLoadMore: () => emit('loadMore'),
   },
 )
 
@@ -65,8 +68,11 @@ defineExpose({ scrollToTop })
       />
     </TransitionGroup>
 
-    <div v-if="hasNextPage" ref="triggerRef" class="py-6 flex justify-center">
-      <div v-if="isFetchingNextPage" class="animate-spin w-6 h-6 border-2 border-primary border-t-transparent rounded-full" />
+    <div ref="triggerRef" class="py-6 flex justify-center min-h-10">
+      <div
+        v-if="hasNextPage && isFetchingNextPage"
+        class="animate-spin w-6 h-6 border-2 border-primary border-t-transparent rounded-full"
+      />
     </div>
 
     <div v-if="!isLoading && places.length === 0" class="py-20 text-center text-muted">

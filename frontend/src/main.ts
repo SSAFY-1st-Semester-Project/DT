@@ -1,5 +1,5 @@
 import App from './App.vue'
-import { registerPlugins } from './plugins'
+import { registerPlugins } from './infra/plugins'
 import './style.css'
 
 const app = createApp(App)

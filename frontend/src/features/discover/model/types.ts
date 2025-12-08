@@ -5,6 +5,17 @@ export const SORT_OPTIONS = [
 
 export type SortBy = typeof SORT_OPTIONS[number]['value']
 
+export type SearchFilters = Omit<DiscoverPlacesRequest, 'lastCursorId' | 'lastName' | 'lastBookmarkCount' | 'size'>
+
+export interface PageParam {
+  totalCount: number
+  hasNext: boolean
+
+  lastCursorId: number
+  lastName: string
+  lastBookmarkCount: number
+}
+
 export interface Place {
   id: number
 
@@ -19,7 +30,7 @@ export interface Place {
 
   // Tags
   category: string
-  emotions: string[]
+  emotion: string
 
   // Meta
   isBookmarked: boolean
@@ -41,24 +52,31 @@ export interface DiscoverPlacesRequest {
   onlyMine?: boolean
 
   // Sort & Cursor
-  sortBy: 'popular' | 'name' | 'emotion'
+  sortBy: SortBy
   size: number
 
   lastCursorId?: number
   lastName?: string
-  lastScore?: number
   lastBookmarkCount?: number
 }
 
 export interface DiscoverPlacesResponse {
-  data: Place[]
-  meta: {
-    totalCount: number
-    hasNext: boolean
+  data: {
+    attractionId: number
 
-    lastCursorId: number
-    lastName: string
-    lastScore: number
-    lastBookmarkCount: number
-  }
+    photo: string
+    name: string
+    address: string
+
+    latitude: number
+    longitude: number
+
+    contentTypeId: number
+    emotionTypeId: number
+
+    isBookmarked: boolean
+    bookmarkCount: number
+    diaryCount: number
+  }[]
+  meta: PageParam
 }

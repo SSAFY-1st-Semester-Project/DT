@@ -17,13 +17,13 @@ export default defineConfig({
       dirs: ['src/components', 'src/features/**/ui'],
       extensions: ['vue'],
       deep: true,
-      dts: 'src/types/components.d.ts',
+      dts: 'src/infra/types/components.d.ts',
     }),
     AutoImport({
       imports: ['vue', 'vue-router', '@vueuse/core', 'pinia'],
       dirs: ['src/features/**', 'src/lib/**'],
       ignore: ['**/types.ts', '**/*.d.ts'],
-      dts: 'src/types/auto-imports.d.ts',
+      dts: 'src/infra/types/auto-imports.d.ts',
     }),
   ],
   resolve: {

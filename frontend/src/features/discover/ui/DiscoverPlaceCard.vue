@@ -37,10 +37,9 @@ defineProps<{
       <div class="flex items-center justify-between">
         <div class="flex flex-wrap gap-1.5">
           <span
-            v-for="emotion in place.emotions" :key="emotion"
             class="px-2 py-1 rounded bg-gray-50 text-[11px] font-medium text-muted border border-gray-100 group-hover:border-primary/20 group-hover:text-primary/80 transition-colors"
           >
-            #{{ emotion }}
+            {{ place.emotion }}
           </span>
         </div>
 
