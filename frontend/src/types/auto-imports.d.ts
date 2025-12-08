@@ -7,7 +7,10 @@
 export {}
 declare global {
   const APIError: typeof import('../lib/api/error').APIError
+  const CATEGORY_OPTIONS: typeof import('../features/discover/model/constants').CATEGORY_OPTIONS
+  const EMOTION_OPTIONS: typeof import('../features/discover/model/constants').EMOTION_OPTIONS
   const EffectScope: typeof import('vue').EffectScope
+  const SORT_OPTIONS: typeof import('../features/discover/model/types').SORT_OPTIONS
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
   const api: typeof import('../lib/api/client').api
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
@@ -50,6 +53,7 @@ declare global {
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
+  const getDiscoverPlaces: typeof import('../features/discover/api/index').getDiscoverPlaces
   const getLatestDiaries: typeof import('../features/home/api/index').getLatestDiaries
   const getPopularAttractions: typeof import('../features/home/api/index').getPopularAttractions
   const getRecentAttractions: typeof import('../features/home/api/index').getRecentAttractions
@@ -189,6 +193,10 @@ declare global {
   const useDeviceOrientation: typeof import('@vueuse/core').useDeviceOrientation
   const useDevicePixelRatio: typeof import('@vueuse/core').useDevicePixelRatio
   const useDevicesList: typeof import('@vueuse/core').useDevicesList
+  const useDiscoverDialogState: typeof import('../features/discover/model/useDiscoverDialogState').useDiscoverDialogState
+  const useDiscoverFilterOptions: typeof import('../features/discover/model/useDiscoverFilterOptions').useDiscoverFilterOptions
+  const useDiscoverPlaces: typeof import('../features/discover/model/useDiscoverPlaces').useDiscoverPlaces
+  const useDiscoverStore: typeof import('../features/discover/store/index').useDiscoverStore
   const useDisplayMedia: typeof import('@vueuse/core').useDisplayMedia
   const useDocumentVisibility: typeof import('@vueuse/core').useDocumentVisibility
   const useDraggable: typeof import('@vueuse/core').useDraggable
@@ -216,7 +224,7 @@ declare global {
   const useId: typeof import('vue').useId
   const useIdle: typeof import('@vueuse/core').useIdle
   const useImage: typeof import('@vueuse/core').useImage
-  const useInfiniteScroll: typeof import('@vueuse/core').useInfiniteScroll
+  const useInfiniteScroll: typeof import('../features/discover/model/useInfiniteScroll').useInfiniteScroll
   const useIntersectionObserver: typeof import('@vueuse/core').useIntersectionObserver
   const useInterval: typeof import('@vueuse/core').useInterval
   const useIntervalFn: typeof import('@vueuse/core').useIntervalFn
@@ -339,6 +347,9 @@ declare global {
   // @ts-ignore
   export type { UserRole, User, AuthResponse } from '../features/auth/model/types'
   import('../features/auth/model/types')
+  // @ts-ignore
+  export type { SortBy, Place, DiscoverPlacesRequest, DiscoverPlacesResponse } from '../features/discover/model/types'
+  import('../features/discover/model/types')
   // @ts-ignore
   export type { ActivityResponse, AttractionResponse } from '../features/home/api/index'
   import('../features/home/api/index')

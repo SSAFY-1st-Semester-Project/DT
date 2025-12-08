@@ -1,9 +1,10 @@
-<script setup>
-import { Bookmark, Check, NotebookPenIcon } from 'lucide-vue-next'
+<script setup lang="ts">
+import type { Place } from '../model/types'
+import { Bookmark, NotebookPenIcon } from 'lucide-vue-next'
 
-defineProps({
-  place: { type: Object, required: true },
-})
+defineProps<{
+  place: Place
+}>()
 </script>
 
 <template>
@@ -17,13 +18,9 @@ defineProps({
       >
       <div class="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-      <div v-if="place.isMyPlace" class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm flex items-center gap-1">
-        <Check class="w-3 h-3" /> MY PLACE
-      </div>
-
-      <button class="absolute top-3 right-3 p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white text-white hover:text-primary transition-colors">
+      <Button icon class="absolute top-3 right-3 p-2 rounded-full bg-white/75 backdrop-blur-sm hover:bg-white text-primary hover:text-primary transition-colors flex items-center justify-center">
         <Bookmark class="w-4 h-4" />
-      </button>
+      </Button>
     </div>
 
     <div>
@@ -46,9 +43,16 @@ defineProps({
             #{{ emotion }}
           </span>
         </div>
-        <div class="text-xs text-muted flex items-center gap-1">
-          <NotebookPenIcon class="w-3.5 h-3.5" />
-          <span class="font-semibold text-main">{{ place.diaryCount }}</span>건
+
+        <div class="flex gap-x-4">
+          <div class="text-xs text-muted flex items-center gap-1">
+            <Bookmark class="w-3.5 h-3.5 text-primary" />
+            <span class="font-medium text-main">{{ place.bookmarkCount }}</span>
+          </div>
+          <div class="text-xs text-muted flex items-center gap-1">
+            <NotebookPenIcon class="w-3.5 h-3.5 text-accent" />
+            <span class="font-medium text-main">{{ place.diaryCount }}</span>
+          </div>
         </div>
       </div>
     </div>

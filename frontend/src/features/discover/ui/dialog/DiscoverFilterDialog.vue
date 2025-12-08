@@ -14,11 +14,19 @@ defineProps({
   title: { type: String, required: true },
 })
 
-const emit = defineEmits(['cancel', 'submit'])
+const emit = defineEmits(['open', 'cancel', 'submit'])
+
+// Dialog 열릴 때 emit
+const open = ref(false)
+watch(open, (newVal) => {
+  if (newVal) {
+    emit('open')
+  }
+})
 </script>
 
 <template>
-  <DialogRoot>
+  <DialogRoot v-model:open="open">
     <DialogTrigger as-child>
       <slot name="trigger" />
     </DialogTrigger>
