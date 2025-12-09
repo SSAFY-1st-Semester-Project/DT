@@ -1,13 +1,15 @@
 package com.ssafy.backend.domain.attraction.controller;
 
+import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
+import com.ssafy.backend.domain.attraction.dto.command.AttractionCreateCommand;
 import com.ssafy.backend.domain.attraction.dto.request.AttractionCreateRequest;
 import com.ssafy.backend.domain.attraction.dto.response.AttractionCreateResponse;
-import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
 import com.ssafy.backend.domain.attraction.dto.response.AttractionResponse;
 import com.ssafy.backend.domain.attraction.service.AttractionService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
@@ -16,9 +18,11 @@ import org.springframework.web.bind.annotation.*;
 public class AttractionController {
     private final AttractionService attractionService;
 
-    @PostMapping
-    public ApiResponse<AttractionCreateResponse> registAttraction(@CurrentMemberId Long memberId, @RequestBody AttractionCreateRequest request) {
-        Long attractionId = attractionService.registAttraction(memberId, request);
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse<AttractionCreateResponse> registerAttraction(@CurrentMemberId Long memberId, @ModelAttribute AttractionCreateRequest request) {
+        AttractionCreateCommand command = request.toCommand(memberId);
+
+        Long attractionId = attractionService.registerAttraction(command);
         AttractionCreateResponse response = AttractionCreateResponse.from(attractionId);
 
         return ApiResponse.onSuccess(response);
