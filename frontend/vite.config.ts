@@ -14,16 +14,16 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
     Components({
-      dirs: ['src/components', 'src/features/**/ui'],
+      dirs: ['src/components', 'src/shared/ui'],
       extensions: ['vue'],
       deep: true,
       dts: 'src/infra/types/components.d.ts',
     }),
     AutoImport({
       imports: ['vue', 'vue-router', '@vueuse/core', 'pinia'],
-      dirs: ['src/features/**', 'src/lib/**'],
-      ignore: ['**/types.ts', '**/*.d.ts'],
+      dirs: ['src/shared/model/**', 'src/lib/**'],
       dts: 'src/infra/types/auto-imports.d.ts',
+      vueTemplate: true,
     }),
   ],
   resolve: {

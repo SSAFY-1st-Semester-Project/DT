@@ -11,7 +11,7 @@ export const authRoutes: RouteRecordRaw[] = [
   {
     path: '/auth/callback',
     name: 'OAuthCallback',
-    component: () => import('./ui/OAuthCallback.vue'),
+    component: () => import('./ui/OAuthCallbackPage.vue'),
     meta: { layout: 'empty' },
     beforeEnter: async (to, _from, next) => {
       const accessToken = Cookies.get('accessToken')
@@ -26,11 +26,8 @@ export const authRoutes: RouteRecordRaw[] = [
 
       try {
         authStore.setAccessToken(accessToken as string)
-
-        authStore.setUser(await authApi.getMe())
-
+        authStore.initialize()
         Cookies.remove('accessToken')
-
         next({ path: '/', replace: true })
       }
       catch {

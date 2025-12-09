@@ -1,0 +1,19 @@
+export const CATEGORY_OPTIONS = [
+  { id: 1, label: '관광지' },
+  { id: 2, label: '맛집' },
+  { id: 3, label: '숙소' },
+  { id: 4, label: '문화시설' },
+  { id: 5, label: '레포츠' },
+  { id: 6, label: '쇼핑' },
+] as const
+
+export const EMOTION_OPTIONS = [
+  { id: 1, label: '✨ 흥미로운' },
+  { id: 2, label: '🔥 활기찬' },
+  { id: 3, label: '💖 로맨틱' },
+  { id: 4, label: '☕ 차분한' },
+  { id: 5, label: '📸 사진맛집' },
+  { id: 6, label: '🌳 자연친화적' },
+  { id: 7, label: '🤫 조용한' },
+  { id: 8, label: '👨‍👩‍👧‍👦 가족과함께' },
+] as const

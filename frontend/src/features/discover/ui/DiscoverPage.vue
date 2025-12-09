@@ -1,25 +1,29 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { useSearchMarkersQuery } from '../queries/useSearchMarkersQuery'
+import { useSearchPlacesQuery } from '../queries/useSearchPlacesQuery'
 import { useDiscoverStore } from '../store'
-import DiscoverPlaceList from './DiscoverPlaceList.vue'
+import MapContainer from './map/MapContainer.vue'
+import AddPlaceButton from './sidebar/AddPlaceButton.vue'
+import FilterPanel from './sidebar/FilterPanel.vue'
+import PlaceList from './sidebar/PlaceList.vue'
 
-const placeListRef = ref<InstanceType<typeof DiscoverPlaceList> | null>(null)
-
+const placeListRef = ref<InstanceType<typeof PlaceList> | null>(null)
 const store = useDiscoverStore()
 
-const { filters } = storeToRefs(store)
-watch(filters, () => placeListRef.value?.scrollToTop(), { deep: true })
+const { filter } = storeToRefs(store)
+watch(filter, () => placeListRef.value?.scrollToTop(), { deep: true })
 
-const listQuery = useDiscoverPlaces(filters)
-const mapQuery = useMapData()
+const listQuery = useSearchPlacesQuery()
+const mapQuery = useSearchMarkersQuery()
 </script>
 
 <template>
   <div class="flex w-full h-screen overflow-hidden bg-white font-sans text-main">
     <aside class="flex flex-col w-[450px] h-full border-r border-gray-200 bg-white z-20 shadow-xl relative">
-      <DiscoverSidebarHeader />
+      <FilterPanel />
 
-      <DiscoverPlaceList
+      <PlaceList
         ref="placeListRef"
         class="pb-24"
         :places="listQuery.places.value"
@@ -33,12 +37,12 @@ const mapQuery = useMapData()
 
       <div class="absolute bottom-0 left-0 w-full z-30">
         <div class="absolute bottom-0 left-0 w-full h-[106px] pointer-events-none" />
-        <DiscoverAddPlace class="relative z-10" />
+        <AddPlaceButton class="relative z-10" />
       </div>
     </aside>
 
-    <DiscoverMap
-      :places="mapQuery.data.value || []"
+    <MapContainer
+      :places="mapQuery.data.value ?? []"
       :is-loading="mapQuery.isLoading.value"
     />
   </div>

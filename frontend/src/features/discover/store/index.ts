@@ -1,11 +1,11 @@
-import type { SortBy } from '../model/types'
+import type { SortBy } from '../types/common'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
 export const useDiscoverStore = defineStore('discover', () => {
   const currentAddress = ref('대전 유성구')
 
-  const filters = ref({
+  const filter = ref({
     minLat: 37.70,
     maxLat: 37.85,
     minLng: 128.80,
@@ -18,41 +18,41 @@ export const useDiscoverStore = defineStore('discover', () => {
   })
 
   // Getters
-  const activeCategoryCount = computed(() => filters.value.contentTypeIds.length)
-  const activeEmotionCount = computed(() => filters.value.emotionTypeIds.length)
+  const activeCategoryCount = computed(() => filter.value.contentTypeIds.length)
+  const activeEmotionCount = computed(() => filter.value.emotionTypeIds.length)
 
   // Actions
   function setMapBounds(bounds: { minLat: number, maxLat: number, minLng: number, maxLng: number }, address: string) {
-    filters.value.minLat = bounds.minLat
-    filters.value.maxLat = bounds.maxLat
-    filters.value.minLng = bounds.minLng
-    filters.value.maxLng = bounds.maxLng
+    filter.value.minLat = bounds.minLat
+    filter.value.maxLat = bounds.maxLat
+    filter.value.minLng = bounds.minLng
+    filter.value.maxLng = bounds.maxLng
     currentAddress.value = address
   }
 
   function setKeyword(keyword: string) {
-    filters.value.keyword = keyword
+    filter.value.keyword = keyword
   }
 
   function toggleOnlyMine() {
-    filters.value.onlyMine = !filters.value.onlyMine
+    filter.value.onlyMine = !filter.value.onlyMine
   }
 
   function setCategoryIds(ids: number[]) {
-    filters.value.contentTypeIds = ids
+    filter.value.contentTypeIds = ids
   }
 
   function setEmotionIds(ids: number[]) {
-    filters.value.emotionTypeIds = ids
+    filter.value.emotionTypeIds = ids
   }
 
   function setSortBy(sortBy: SortBy) {
-    filters.value.sortBy = sortBy
+    filter.value.sortBy = sortBy
   }
 
   return {
     // State
-    filters,
+    filter,
     currentAddress,
 
     // Getters
