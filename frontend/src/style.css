@@ -4,6 +4,9 @@
   /* 1. Theme Colors */
   --color-primary: #6366f1;
   --color-primary-hover: #4f46e5;
+
+  --color-accent: var(--color-pink-500);
+  --color-accent-hover: var(--color-pink-700);
   
   /* 2. Grayscale */
   --color-gray-50: #fafafa;

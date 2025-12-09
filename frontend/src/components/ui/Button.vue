@@ -15,7 +15,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-gray-100 text-gray-900 hover:bg-gray-200/80 shadow-sm',
+        default: 'bg-gray-100 text-gray-900 hover:bg-gray-100 shadow-sm',
         primary: 'bg-primary text-white hover:bg-primary-hover shadow-sm',
         destructive: 'bg-error text-white hover:bg-red-600 shadow-sm',
         outline: 'border border-gray-200 bg-white hover:bg-gray-100 hover:text-gray-900 text-gray-700',
@@ -25,7 +25,7 @@ const buttonVariants = cva(
       size: {
         default: 'h-10 px-4 py-2',
         sm: 'h-9 rounded-md px-3',
-        lg: 'h-12 rounded-md px-8',
+        lg: 'h-12 rounded-md px-8 text-base',
         xl: 'h-14 rounded-md px-10 text-base',
         icon: 'h-10 w-10',
       },
