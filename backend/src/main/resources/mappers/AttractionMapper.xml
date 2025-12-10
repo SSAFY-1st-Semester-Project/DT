@@ -23,7 +23,7 @@
         <result property="updatedAt" column="updated_at"/>
     </resultMap>
 
-    <resultMap id="AttractionDetailMap" type="com.ssafy.backend.domain.attraction.dto.AttractionDetail">
+    <resultMap id="AttractionDetailMap" type="com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail">
         <constructor>
             <arg column="member_id"         javaType="long"/>
             <arg column="attraction_id"     javaType="long"/>

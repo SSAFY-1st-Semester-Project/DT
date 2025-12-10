@@ -1,10 +1,10 @@
 package com.ssafy.backend.domain.attraction.controller;
 
-import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
-import com.ssafy.backend.domain.attraction.dto.command.AttractionCreateCommand;
-import com.ssafy.backend.domain.attraction.dto.request.AttractionCreateRequest;
-import com.ssafy.backend.domain.attraction.dto.response.AttractionCreateResponse;
-import com.ssafy.backend.domain.attraction.dto.response.AttractionDetailResponse;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
+import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
+import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionCreateRequest;
+import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionCreateResponse;
+import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionDetailResponse;
 import com.ssafy.backend.domain.attraction.service.AttractionService;
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;

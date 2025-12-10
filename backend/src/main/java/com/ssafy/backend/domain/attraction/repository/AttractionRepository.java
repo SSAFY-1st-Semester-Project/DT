@@ -1,6 +1,6 @@
 package com.ssafy.backend.domain.attraction.repository;
 
-import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 import com.ssafy.backend.domain.attraction.entity.Attraction;
 import org.apache.ibatis.annotations.Mapper;
 

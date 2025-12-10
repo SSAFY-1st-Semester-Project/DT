@@ -1,7 +1,7 @@
 package com.ssafy.backend.domain.attraction.service;
 
-import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
-import com.ssafy.backend.domain.attraction.dto.command.AttractionCreateCommand;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
+import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
 import com.ssafy.backend.domain.attraction.entity.Attraction;
 import com.ssafy.backend.domain.attraction.exception.NotFoundAttractionDetailException;
 import com.ssafy.backend.domain.attraction.repository.AttractionRepository;

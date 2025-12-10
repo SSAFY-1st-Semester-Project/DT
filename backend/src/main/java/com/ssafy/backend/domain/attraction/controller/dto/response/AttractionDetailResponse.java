@@ -1,6 +1,6 @@
-package com.ssafy.backend.domain.attraction.dto.response;
+package com.ssafy.backend.domain.attraction.controller.dto.response;
 
-import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 
 import java.math.BigDecimal;
 

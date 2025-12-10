@@ -1,4 +1,4 @@
-package com.ssafy.backend.domain.attraction.dto;
+package com.ssafy.backend.domain.attraction.service.dto.response;
 
 import java.math.BigDecimal;
 

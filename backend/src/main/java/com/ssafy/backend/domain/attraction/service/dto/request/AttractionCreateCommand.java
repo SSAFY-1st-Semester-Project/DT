@@ -1,4 +1,4 @@
-package com.ssafy.backend.domain.attraction.dto.command;
+package com.ssafy.backend.domain.attraction.service.dto.request;
 
 import com.ssafy.backend.domain.attraction.entity.Attraction;
 import org.springframework.web.multipart.MultipartFile;

@@ -1,6 +1,6 @@
-package com.ssafy.backend.domain.attraction.dto.request;
+package com.ssafy.backend.domain.attraction.controller.dto.request;
 
-import com.ssafy.backend.domain.attraction.dto.command.AttractionCreateCommand;
+import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
