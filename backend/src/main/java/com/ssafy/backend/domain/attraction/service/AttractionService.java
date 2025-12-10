@@ -1,13 +1,16 @@
 package com.ssafy.backend.domain.attraction.service;
 
-import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
-import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
+import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse;
 import com.ssafy.backend.domain.attraction.entity.Attraction;
 import com.ssafy.backend.domain.attraction.exception.NotFoundAttractionDetailException;
 import com.ssafy.backend.domain.attraction.repository.AttractionRepository;
+import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @Service
@@ -35,5 +38,12 @@ public class AttractionService {
         attractionRepository.softDelete(memberId, attractionId);
     }
 
+    public List<AttractionPopularResponse> getPopularAttractions() {
+        return attractionRepository.findTopNByBookmarkCount(10);
+    }
+
+    public List<AttractionPopularResponse> getRecentAttractions() {
+        return attractionRepository.findRecentAttractions(10); // 10개 제한
+    }
 
 }

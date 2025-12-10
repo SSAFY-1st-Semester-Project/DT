@@ -73,7 +73,6 @@
                  )
     </insert>
 
-
     <select id="findAttractionDetail" resultMap="AttractionDetailMap">
         SELECT
             m.id                    AS member_id,
@@ -108,4 +107,44 @@
           AND id = #{attractionId}
           AND is_deleted = false
     </update>
+
+    <select id="findTopNByBookmarkCount" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse">
+        SELECT
+            a.id           AS attractionId,
+            a.name         AS attractionName,
+            a.photo        AS photo,
+            CONCAT(s.name, ' ', g.name) AS address,
+            t.bookmarkCount             AS bookmarkCount
+        FROM
+            attraction a
+            JOIN (
+                SELECT attraction_id, COUNT(*) as bookmarkCount
+                FROM bookmark
+                GROUP BY attraction_id
+                ORDER BY bookmarkCount DESC
+                LIMIT #{limit}
+            ) t ON a.id = t.attraction_id
+            LEFT JOIN sido s ON a.sido_id = s.id
+            LEFT JOIN gugun g ON a.gugun_id = g.id
+        ORDER BY
+            t.bookmarkCount DESC
+    </select>
+
+    <select id="findRecentAttractions" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse">
+        SELECT
+            a.id           AS attractionId,
+            a.name         AS attractionName,
+            a.photo        AS photo,
+            CONCAT(s.name, ' ', g.name) AS address,
+            (SELECT COUNT(*) FROM bookmark WHERE attraction_id = a.id) AS bookmarkCount
+        FROM
+            attraction a
+            LEFT JOIN sido s ON a.sido_id = s.id
+            LEFT JOIN gugun g ON a.gugun_id = g.id
+        ORDER BY
+            a.id DESC
+        LIMIT
+            #{limit}
+    </select>
+
 </mapper>
