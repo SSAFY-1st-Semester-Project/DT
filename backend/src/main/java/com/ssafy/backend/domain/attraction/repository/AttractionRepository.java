@@ -9,6 +9,6 @@ import java.util.Optional;
 @Mapper
 public interface AttractionRepository {
     void save(Attraction attraction);
-    Optional<AttractionDetail> findAttractionDetail(Long memberId, Long attractionId);
+    Optional<AttractionDetail> findAttractionDetail(Long attractionId);
     void softDelete(Long memberId, Long attractionId);
 }

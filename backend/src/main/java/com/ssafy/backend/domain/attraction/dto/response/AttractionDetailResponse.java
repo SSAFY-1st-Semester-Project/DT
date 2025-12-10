@@ -1,16 +1,16 @@
 package com.ssafy.backend.domain.attraction.dto.response;
 
 import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
+
 import java.math.BigDecimal;
 
-public record AttractionResponse(
+public record AttractionDetailResponse(
         Long memberId,
-        String sidoName,
-        String gugunName,
-        String contentTypeName,
-        String emotionTypeName,
-        String memberName,
+        Long attractionId,
+        Long contentTypeId,
+        Long emotionTypeId,
         String attractionName,
+        String memberName,
         String photo,
         String overview,
         String address,
@@ -19,22 +19,21 @@ public record AttractionResponse(
         boolean isBookmarked,
         int bookmarkCount
 ) {
-    public static AttractionResponse from(AttractionDetail detail) {
-        return new AttractionResponse(
+    public static AttractionDetailResponse from(AttractionDetail detail, boolean isBookmarked, int bookmarkCount) {
+        return new AttractionDetailResponse(
                 detail.memberId(),
-                detail.sidoName(),
-                detail.gugunName(),
-                detail.contentTypeName(),
-                detail.emotionTypeName(),
-                detail.memberName(),
+                detail.attractionId(),
+                detail.contentTypeId(),
+                detail.emotionTypeId(),
                 detail.attractionName(),
+                detail.memberName(),
                 detail.photo(),
                 detail.overview(),
                 detail.address(),
                 detail.latitude(),
                 detail.longitude(),
-                detail.isBookmarked(),
-                detail.bookmarkCount()
+                isBookmarked,
+                bookmarkCount
         );
     }
 }

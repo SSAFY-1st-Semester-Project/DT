@@ -25,9 +25,8 @@ public class AttractionService {
         return attraction.getId();
     }
 
-    @Transactional
-    public AttractionDetail getAttractionDetail(Long memberId, Long attractionId) {
-        return attractionRepository.findAttractionDetail(memberId, attractionId)
+    public AttractionDetail getAttractionDetail(Long attractionId) {
+        return attractionRepository.findAttractionDetail(attractionId)
                 .orElseThrow(NotFoundAttractionDetailException::new);
     }
 

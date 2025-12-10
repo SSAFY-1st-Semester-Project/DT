@@ -4,8 +4,9 @@ import com.ssafy.backend.domain.attraction.dto.AttractionDetail;
 import com.ssafy.backend.domain.attraction.dto.command.AttractionCreateCommand;
 import com.ssafy.backend.domain.attraction.dto.request.AttractionCreateRequest;
 import com.ssafy.backend.domain.attraction.dto.response.AttractionCreateResponse;
-import com.ssafy.backend.domain.attraction.dto.response.AttractionResponse;
+import com.ssafy.backend.domain.attraction.dto.response.AttractionDetailResponse;
 import com.ssafy.backend.domain.attraction.service.AttractionService;
+import com.ssafy.backend.domain.bookmark.service.BookmarkService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/attraction")
 public class AttractionController {
     private final AttractionService attractionService;
+    private final BookmarkService bookmarkService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse<AttractionCreateResponse> registerAttraction(@CurrentMemberId Long memberId, @ModelAttribute AttractionCreateRequest request) {
@@ -29,9 +31,13 @@ public class AttractionController {
     }
 
     @GetMapping("/{attractionId}")
-    public ApiResponse<AttractionResponse> getAttraction(@CurrentMemberId Long memberId, @PathVariable Long attractionId) {
-        AttractionDetail attractionDetail = attractionService.getAttractionDetail(memberId, attractionId);
-        AttractionResponse response = AttractionResponse.from(attractionDetail);
+    public ApiResponse<AttractionDetailResponse> getAttractionDetail(@CurrentMemberId Long memberId, @PathVariable Long attractionId) {
+        AttractionDetail attractionDetail = attractionService.getAttractionDetail(attractionId);
+
+        boolean isBookmarked = bookmarkService.isBookmarked(memberId, attractionId);
+        int bookmarkCount = bookmarkService.getBookmarkCount(attractionId);
+
+        AttractionDetailResponse response = AttractionDetailResponse.from(attractionDetail, isBookmarked, bookmarkCount);
 
         return ApiResponse.onSuccess(response);
     }
