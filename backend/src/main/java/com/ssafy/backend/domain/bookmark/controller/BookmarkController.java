@@ -1,9 +1,12 @@
 package com.ssafy.backend.domain.bookmark.controller;
 
 import com.ssafy.backend.domain.bookmark.controller.dto.response.BookmarkCheckResponse;
+import com.ssafy.backend.domain.bookmark.controller.dto.response.BookmarkedAttractionResponse;
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
+import com.ssafy.backend.domain.bookmark.service.dto.response.BookmarkedAttractionInfo;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
+import com.ssafy.backend.global.response.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,8 +19,8 @@ public class BookmarkController {
 
     @GetMapping("/attraction/{attractionId}")
     public ApiResponse<BookmarkCheckResponse> checkBookmark(
-            @PathVariable Long attractionId,
-            @CurrentMemberId Long memberId
+            @CurrentMemberId Long memberId,
+            @PathVariable Long attractionId
     ) {
         boolean isBookmarked = bookmarkService.isBookmarked(memberId, attractionId);
         return ApiResponse.onSuccess(BookmarkCheckResponse.of(isBookmarked));
@@ -25,8 +28,8 @@ public class BookmarkController {
 
     @PostMapping("/attraction/{attractionId}")
     public ApiResponse<Void> addBookmark(
-            @PathVariable Long attractionId,
-            @CurrentMemberId Long memberId
+            @CurrentMemberId Long memberId,
+            @PathVariable Long attractionId
     ) {
         bookmarkService.addBookmark(memberId, attractionId);
         return ApiResponse.onSuccess(null);
@@ -34,12 +37,24 @@ public class BookmarkController {
 
     @DeleteMapping("/attraction/{attractionId}")
     public ApiResponse<Void> deleteBookmark(
-            @PathVariable Long attractionId,
-            @CurrentMemberId Long memberId
+            @CurrentMemberId Long memberId,
+            @PathVariable Long attractionId
     ) {
         bookmarkService.deleteBookmark(memberId, attractionId);
         return ApiResponse.onSuccess(null);
     }
 
+    @GetMapping("/me")
+    public ApiResponse<PageResponse<BookmarkedAttractionResponse>> getMyBookmarks(
+            @CurrentMemberId Long memberId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+
+        PageResponse<BookmarkedAttractionInfo> serviceResponse = bookmarkService.getMyBookmarks(memberId, page, size);
+        PageResponse<BookmarkedAttractionResponse> response = serviceResponse.map(BookmarkedAttractionResponse::of);
+
+        return ApiResponse.onSuccess(response);
+    }
 
 }

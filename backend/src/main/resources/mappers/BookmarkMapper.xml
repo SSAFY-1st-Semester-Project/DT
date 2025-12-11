@@ -29,4 +29,29 @@
         WHERE attraction_id = #{attractionId}
     </select>
 
+    <select id="findMyBookmarkedAttractions" resultType="com.ssafy.backend.domain.bookmark.service.dto.response.BookmarkedAttractionInfo">
+        SELECT
+            a.id           AS attractionId,
+            a.name         AS attractionName,
+            a.photo        AS photo,
+            CONCAT(s.name, ' ', g.name) AS address,
+            (SELECT COUNT(*) FROM bookmark WHERE attraction_id = a.id) AS bookmarkCount
+
+        FROM bookmark b
+            JOIN attraction a ON b.attraction_id = a.id
+            LEFT JOIN sido s ON a.sido_id = s.id
+            LEFT JOIN gugun g ON a.gugun_id = g.id
+
+        WHERE b.member_id = #{memberId}
+        ORDER BY b.created_at DESC
+        LIMIT #{limit}
+        OFFSET #{offset}
+    </select>
+
+    <select id="countBookmarkedAttractionsByMemberId" resultType="long">
+        SELECT COUNT(*)
+        FROM bookmark
+        WHERE member_id = #{memberId}
+    </select>
+
 </mapper>
