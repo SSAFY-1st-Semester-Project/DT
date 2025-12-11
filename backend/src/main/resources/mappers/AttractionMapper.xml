@@ -39,7 +39,23 @@
         </constructor>
     </resultMap>
 
-    <!-- INSERT: 여행지 등록 -->
+    <resultMap id="SearchResultMap" type="com.ssafy.backend.domain.attraction.controller.dto.item.AttractionSearchItem">
+        <constructor>
+            <arg column="id"              javaType="long"/>
+            <arg column="content_type_id" javaType="long"/>
+            <arg column="emotion_type_id" javaType="long"/>
+            <arg column="name"            javaType="string"/>
+            <arg column="photo"           javaType="string"/>
+            <arg column="address"         javaType="string"/>
+            <arg column="latitude"        javaType="java.math.BigDecimal"/>
+            <arg column="longitude"       javaType="java.math.BigDecimal"/>
+            <arg column="is_bookmarked"   javaType="boolean"/>
+            <arg column="bookmark_count"  javaType="int"/>
+            <arg column="diary_count"     javaType="int"/>
+        </constructor>
+    </resultMap>
+
+    <!-- 여행지 등록 -->
     <insert id="save" parameterType="com.ssafy.backend.domain.attraction.entity.Attraction"
             useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         INSERT INTO attraction (
@@ -73,6 +89,7 @@
                  )
     </insert>
 
+    <!-- 여행지 상세 정보 조회 -->
     <select id="findAttractionDetail" resultMap="AttractionDetailMap">
         SELECT
             m.id                    AS member_id,
@@ -99,6 +116,7 @@
           AND a.is_deleted = 0
     </select>
 
+    <!-- 여행지 삭제 -->
     <update id="softDelete">
         UPDATE attraction
         SET is_deleted = true,
@@ -107,6 +125,152 @@
           AND id = #{attractionId}
           AND is_deleted = false
     </update>
+
+    <!-- 검색 목록 개수 구하기 -->
+    <select id="countSearchList" parameterType="com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand" resultType="int">
+        SELECT COUNT(*)
+        FROM attraction a
+
+        <where>
+            a.is_deleted = false
+
+            <if test="!contentTypeIds.isEmpty()">
+                AND a.content_type_id IN
+                <foreach item="item" collection="contentTypeIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+            <if test="!emotionTypeIds.isEmpty()">
+                AND a.emotion_type_id IN
+                <foreach item="item" collection="emotionTypeIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+            AND a.latitude BETWEEN #{minLat} AND #{maxLat}
+            AND a.longitude BETWEEN #{minLng} AND #{maxLng}
+
+            -- 빈 문자열('')이 아닐 때만 검색 수행
+            <if test="keyword != ''">
+                AND a.name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+
+            <if test="onlyMine">
+                AND a.member_id = #{memberId}
+            </if>
+        </where>
+    </select>
+
+    <!-- 검색 목록 찾기 -->
+    <select id="findSearchList" parameterType="com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand" resultMap="SearchResultMap">
+        SELECT
+        a.id,
+        a.content_type_id,
+        a.emotion_type_id,
+        a.name,
+        a.photo,
+        CONCAT(s.name, ' ', g.name, ' ', a.address) AS address,
+        a.latitude,
+        a.longitude,
+
+        -- 북마크 여부 (로그인 사용자 기준)
+        (EXISTS (
+        SELECT 1
+        FROM bookmark b
+        WHERE b.attraction_id = a.id
+        AND b.member_id = #{memberId}
+        )) AS is_bookmarked,
+
+        --  총 개수 (인기순 정렬 및 표시용)
+        (
+        SELECT COUNT(*)
+        FROM bookmark b
+        WHERE b.attraction_id = a.id
+        ) AS bookmark_count,
+
+        -- 일기 총 개수 (표시용)
+        (
+        SELECT COUNT(*)
+        FROM diary d
+        WHERE d.attraction_id = a.id
+        ) AS diary_count
+
+        FROM attraction a
+        JOIN sido s ON a.sido_id = s.id
+        JOIN gugun g ON a.gugun_id = g.id
+
+        <where>
+            a.is_deleted = false
+
+            -- [필수] 컨텐츠 타입 (request DTO 검증 통과 전제 -> 무조건 실행)
+            <if test="!contentTypeIds.isEmpty()">
+                AND a.content_type_id IN
+                <foreach item="item" collection="contentTypeIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+            -- [선택] 감성 타입 (값이 있을 때만 실행)
+            <if test="!emotionTypeIds.isEmpty()">
+                AND a.emotion_type_id IN
+                <foreach item="item" collection="emotionTypeIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+            AND a.latitude BETWEEN #{minLat} AND #{maxLat}
+            AND a.longitude BETWEEN #{minLng} AND #{maxLng}
+
+            -- [선택] 키워드 검색
+            <if test="keyword != ''">
+                AND a.name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+
+            -- [선택] 내가 등록한 장소만 보기
+            <if test="onlyMine">
+                AND a.member_id = #{memberId}
+            </if>
+
+            -- [중요] 커서 기반 페이지네이션 (No-Offset)
+            -- 첫 페이지(lastCursorId == null)일 때는 실행 안 함
+            <if test="lastCursorId != null">
+                AND (
+                <choose>
+                    <when test="sortBy.name() == 'POPULAR'">
+                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) &lt; #{lastBookmarkCount}
+                        OR (
+                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) = #{lastBookmarkCount}
+                        AND a.id &lt; #{lastCursorId}
+                        )
+                    </when>
+
+                    <when test="sortBy.name() == 'NAME'">
+                        a.name &gt; #{lastName}
+                        OR (
+                        a.name = #{lastName}
+                        AND a.id &lt; #{lastCursorId}
+                        )
+                    </when>
+                </choose>
+                )
+            </if>
+        </where>
+
+        -- 정렬 조건 (커서 로직과 반드시 일치해야 함)
+        ORDER BY
+        <choose>
+            <when test="sortBy.name() == 'POPULAR'">
+                bookmark_count DESC, a.id DESC
+            </when>
+            <when test="sortBy.name() == 'NAME'">
+                a.name ASC, a.id DESC
+            </when>
+        </choose>
+
+        -- hasNext 확인을 위해 요청 개수보다 1개 더 조회
+        LIMIT ${size + 1}
+    </select>
 
     <select id="findTopNByBookmarkCount" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse">
         SELECT
