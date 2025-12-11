@@ -14,6 +14,13 @@
         </constructor>
     </resultMap>
 
+    <resultMap id="CalendarDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse">
+        <constructor>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="diary_count" javaType="_int"/>
+        </constructor>
+    </resultMap>
+
     <select id="findLatestPublicDiaries" resultMap="LatestDiaryResultMap">
         SELECT
             d.id            AS diary_id,
@@ -36,4 +43,19 @@
         LIMIT #{limit}
     </select>
 
+    <select id="findDiaryCountByYearMonth" resultMap="CalendarDiaryResultMap">
+        SELECT
+            d.visit_date,
+            COUNT(*)        AS diary_count
+        FROM diary d
+        WHERE
+            d.member_id = #{memberId}
+        AND d.is_deleted = 0
+        AND YEAR(d.visit_date) = #{year}
+        AND MONTH(d.visit_date) = #{month}
+        GROUP BY
+            d.visit_date
+        ORDER BY
+            d.visit_date ASC
+    </select>
 </mapper>
