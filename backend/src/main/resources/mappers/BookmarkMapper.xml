@@ -4,6 +4,16 @@
 
 <mapper namespace="com.ssafy.backend.domain.bookmark.repository.BookmarkRepository">
 
+    <insert id="save">
+        INSERT INTO bookmark (member_id, attraction_id, created_at)
+        VALUES (#{memberId}, #{attractionId}, NOW())
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM bookmark
+        WHERE member_id = #{memberId} AND attraction_id = #{attractionId}
+    </delete>
+
     <select id="existsByMemberIdAndAttractionId" resultType="boolean">
         SELECT EXISTS (
             SELECT 1
