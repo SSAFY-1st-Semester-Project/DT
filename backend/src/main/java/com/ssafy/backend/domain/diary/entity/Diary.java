@@ -17,4 +17,13 @@ public class Diary extends BaseEntity {
     private LocalDate visitDate;
     private boolean isPublic;
 	private boolean isAnalyzed;
+
+    public Diary(Long memberId, Long attractionId, String photoUrl, String content, LocalDate visitDate, boolean isPublic) {
+        this.memberId = memberId;
+        this.attractionId = attractionId;
+        this.photo = photoUrl;
+        this.content = content;
+        this.visitDate = visitDate;
+        this.isPublic = isPublic;
+    }
 }

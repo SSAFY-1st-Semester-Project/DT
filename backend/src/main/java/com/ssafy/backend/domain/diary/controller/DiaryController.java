@@ -1,19 +1,20 @@
 package com.ssafy.backend.domain.diary.controller;
 
 import com.ssafy.backend.domain.diary.controller.dto.request.DiaryCalendarRequest;
+import com.ssafy.backend.domain.diary.controller.dto.request.DiaryCreateRequest;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse;
+import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCreateResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse;
 import com.ssafy.backend.domain.diary.service.DiaryService;
 import com.ssafy.backend.domain.diary.service.dto.request.DiaryCalendarCommand;
+import com.ssafy.backend.domain.diary.service.dto.request.DiaryCreateCommand;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -37,6 +38,17 @@ public class DiaryController {
         DiaryCalendarCommand command = request.toCommand(memberId);
 
         List<DiaryCalendarResponse> response = diaryService.getDiaryCalendar(command);
+
+        return ApiResponse.onSuccess(response);
+    }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse<DiaryCreateResponse> writeDiary(@CurrentMemberId Long memberId,
+                                                       @ModelAttribute @Valid DiaryCreateRequest request) {
+        DiaryCreateCommand command = request.toCommand(memberId);
+
+        Long diaryId = diaryService.writeDiary(command);
+        DiaryCreateResponse response = DiaryCreateResponse.from(diaryId);
 
         return ApiResponse.onSuccess(response);
     }

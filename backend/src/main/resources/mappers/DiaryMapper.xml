@@ -58,4 +58,30 @@
         ORDER BY
             d.visit_date ASC
     </select>
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO diary (
+            member_id,
+            attraction_id,
+            photo,
+            content,
+            visit_date,
+            is_public,
+            is_analyzed,
+            is_deleted,
+            created_at,
+            updated_at
+        ) VALUES (
+                  #{memberId},
+                  #{attractionId},
+                  #{photo},
+                  #{content},
+                  #{visitDate},
+                  #{isPublic},
+                  false,
+                  false,
+                  NOW(),
+                  NOW()
+                    )
+    </insert>
 </mapper>
