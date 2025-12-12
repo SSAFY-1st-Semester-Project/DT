@@ -1,5 +1,6 @@
 package com.ssafy.backend.domain.bookmark.controller;
 
+import com.ssafy.backend.domain.bookmark.controller.dto.request.BookmarkPageRequest;
 import com.ssafy.backend.domain.bookmark.controller.dto.response.BookmarkCheckResponse;
 import com.ssafy.backend.domain.bookmark.controller.dto.response.BookmarkedAttractionResponse;
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
@@ -7,6 +8,7 @@ import com.ssafy.backend.domain.bookmark.service.dto.response.BookmarkedAttracti
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import com.ssafy.backend.global.response.PageResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,11 +49,14 @@ public class BookmarkController {
     @GetMapping("/me")
     public ApiResponse<PageResponse<BookmarkedAttractionResponse>> getMyBookmarks(
             @CurrentMemberId Long memberId,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size
-    ) {
+            @Valid BookmarkPageRequest pageRequest
+            ) {
+        PageResponse<BookmarkedAttractionInfo> serviceResponse = bookmarkService.getMyBookmarks(
+                memberId,
+                pageRequest.page(),
+                pageRequest.size()
+        );
 
-        PageResponse<BookmarkedAttractionInfo> serviceResponse = bookmarkService.getMyBookmarks(memberId, page, size);
         PageResponse<BookmarkedAttractionResponse> response = serviceResponse.map(BookmarkedAttractionResponse::of);
 
         return ApiResponse.onSuccess(response);
