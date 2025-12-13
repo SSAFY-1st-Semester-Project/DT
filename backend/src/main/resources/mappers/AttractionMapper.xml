@@ -272,7 +272,7 @@
         LIMIT ${size + 1}
     </select>
 
-    <select id="findTopNByBookmarkCount" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse">
+    <select id="findTopNByBookmarkCount" resultType="com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo">
         SELECT
             a.id           AS attractionId,
             a.name         AS attractionName,
@@ -294,7 +294,7 @@
             t.bookmarkCount DESC
     </select>
 
-    <select id="findRecentAttractions" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse">
+    <select id="findRecentAttractions" resultType="com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo">
         SELECT
             a.id           AS attractionId,
             a.name         AS attractionName,

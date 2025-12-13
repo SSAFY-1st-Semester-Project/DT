@@ -5,13 +5,14 @@ import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionCrea
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionSearchRequest;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionCreateResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionDetailResponse;
-import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse;
+import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionTrendResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionSearchPageResponse;
 import com.ssafy.backend.domain.attraction.service.AttractionService;
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionSliceResult;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo;
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
@@ -73,15 +74,24 @@ public class AttractionController {
     }
 
     @GetMapping("/popular")
-    public ApiResponse<List<AttractionPopularResponse>> getPopularAttractions() {
-        List<AttractionPopularResponse> response = attractionService.getPopularAttractions();
+    public ApiResponse<List<AttractionTrendResponse>> getPopularAttractions() {
+        List<AttractionTrendInfo> result = attractionService.getPopularAttractions();
+
+        List<AttractionTrendResponse> response = result.stream()
+                .map(AttractionTrendResponse::of)
+                .toList();
 
         return ApiResponse.onSuccess(response);
     }
 
     @GetMapping("/recent")
-    public ApiResponse<List<AttractionPopularResponse>> getRecentAttractions() {
-        List<AttractionPopularResponse> response = attractionService.getRecentAttractions();
+    public ApiResponse<List<AttractionTrendResponse>> getRecentAttractions() {
+        List<AttractionTrendInfo> result = attractionService.getRecentAttractions();
+
+        List<AttractionTrendResponse> response = result.stream()
+                .map(AttractionTrendResponse::of)
+                .toList();
+
         return ApiResponse.onSuccess(response);
     }
 }

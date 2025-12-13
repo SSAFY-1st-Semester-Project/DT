@@ -1,7 +1,6 @@
 package com.ssafy.backend.domain.attraction.service;
 
 import com.ssafy.backend.domain.attraction.controller.dto.item.AttractionSearchItem;
-import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionPopularResponse;
 import com.ssafy.backend.domain.attraction.entity.Attraction;
 import com.ssafy.backend.domain.attraction.exception.NotFoundAttractionDetailException;
 import com.ssafy.backend.domain.attraction.repository.AttractionRepository;
@@ -9,6 +8,7 @@ import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateC
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionSliceResult;
+import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,11 +56,11 @@ public class AttractionService {
         return AttractionSliceResult.of(data, hasNext, totalCount);
     }
 
-    public List<AttractionPopularResponse> getPopularAttractions() {
+    public List<AttractionTrendInfo> getPopularAttractions() {
         return attractionRepository.findTopNByBookmarkCount(10);
     }
 
-    public List<AttractionPopularResponse> getRecentAttractions() {
+    public List<AttractionTrendInfo> getRecentAttractions() {
         return attractionRepository.findRecentAttractions(10); // 10개 제한
     }
 }
