@@ -21,6 +21,20 @@
         </constructor>
     </resultMap>
 
+
+    <resultMap id="MyDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryMyResponse">
+        <constructor>
+            <idArg column="diary_id" javaType="java.lang.Long"/>
+            <arg column="attraction_id" javaType="java.lang.Long"/>
+            <arg column="attraction_name" javaType="java.lang.String"/>
+            <arg column="address" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="photo" javaType="java.lang.String"/>
+            <arg column="is_public" javaType="_boolean"/>
+        </constructor>
+    </resultMap>
+
     <select id="findLatestPublicDiaries" resultMap="LatestDiaryResultMap">
         SELECT
             d.id            AS diary_id,
@@ -109,4 +123,37 @@
           AND id = #{diaryId}
           AND is_deleted = false
     </update>
+
+    <select id="findMyDiariesWithPaging" resultMap="MyDiaryResultMap">
+        SELECT
+            d.id            AS diary_id,
+            d.attraction_id,
+            a.name          AS attraction_name,
+            a.address       AS address,
+            d.content,
+            d.visit_date,
+            d.photo,
+            d.is_public
+        FROM diary d
+                 INNER JOIN attraction a ON d.attraction_id = a.id
+        WHERE
+            d.member_id = #{memberId}
+          AND d.is_deleted = 0
+          AND a.is_deleted = 0
+          AND d.visit_date = #{date}
+        ORDER BY
+            d.created_at DESC, -- 최신 작성순 (또는 visit_date 순)
+            d.id DESC
+        LIMIT #{size}
+        OFFSET #{offset}
+    </select>
+
+    <select id="countMyDiaries" resultType="_int">
+        SELECT COUNT(*)
+        FROM diary d
+        WHERE
+            d.member_id = #{memberId}
+          AND d.is_deleted = 0
+          AND d.visit_date = #{date}
+    </select>
 </mapper>
