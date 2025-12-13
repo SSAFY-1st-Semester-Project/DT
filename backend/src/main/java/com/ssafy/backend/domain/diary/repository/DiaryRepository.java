@@ -16,4 +16,6 @@ public interface DiaryRepository {
     void save(Diary diary);
     Optional<Diary> findById(Long diaryId);
     void update(Diary diary);
+
+    void softDelete(Long memberId, Long diaryId);
 }

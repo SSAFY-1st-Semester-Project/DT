@@ -100,4 +100,13 @@
             updated_at = NOW()
         WHERE id = #{id} AND member_id = #{memberId}
     </update>
+
+    <update id="softDelete">
+        UPDATE diary
+        SET is_deleted = true,
+            updated_at = NOW()
+        WHERE member_id = #{memberId}
+          AND id = #{diaryId}
+          AND is_deleted = false
+    </update>
 </mapper>

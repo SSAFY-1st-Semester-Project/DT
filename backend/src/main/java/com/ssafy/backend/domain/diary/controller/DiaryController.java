@@ -65,4 +65,11 @@ public class DiaryController {
 
         return ApiResponse.onSuccess(null);
     }
+
+    @DeleteMapping("/{diaryId}")
+    public ApiResponse<Void> deleteDiary(@CurrentMemberId Long memberId, @PathVariable Long diaryId) {
+        diaryService.deleteDiary(memberId, diaryId );
+
+        return ApiResponse.onSuccess(null);
+    }
 }

@@ -71,4 +71,16 @@ public class DiaryService {
 
         diaryRepository.update(updateDiary);
     }
+
+    @Transactional
+    public void deleteDiary(Long memberId, Long diaryId) {
+        Diary existingDiary = diaryRepository.findById(diaryId)
+                .orElseThrow(NotFoundDiaryException::new);
+
+        if (!existingDiary.getMemberId().equals(memberId)) {
+            throw new DiaryForbiddenException();
+        }
+
+        diaryRepository.softDelete(memberId, diaryId);
+    }
 }
