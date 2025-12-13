@@ -84,4 +84,20 @@
                   NOW()
                     )
     </insert>
+
+    <select id="findById" resultType="com.ssafy.backend.domain.diary.entity.Diary">
+        SELECT * FROM diary WHERE id = #{diaryId} AND is_deleted = 0
+    </select>
+
+    <update id="update">
+        UPDATE diary
+        SET
+            attraction_id = #{attractionId},
+            photo = #{photo},
+            content = #{content},
+            visit_date = #{visitDate},
+            is_public = #{isPublic},
+            updated_at = NOW()
+        WHERE id = #{id} AND member_id = #{memberId}
+    </update>
 </mapper>

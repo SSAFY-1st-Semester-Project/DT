@@ -3,9 +3,12 @@ package com.ssafy.backend.domain.diary.service;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse;
 import com.ssafy.backend.domain.diary.entity.Diary;
+import com.ssafy.backend.domain.diary.exception.DiaryForbiddenException;
+import com.ssafy.backend.domain.diary.exception.NotFoundDiaryException;
 import com.ssafy.backend.domain.diary.repository.DiaryRepository;
 import com.ssafy.backend.domain.diary.service.dto.request.DiaryCalendarCommand;
 import com.ssafy.backend.domain.diary.service.dto.request.DiaryCreateCommand;
+import com.ssafy.backend.domain.diary.service.dto.request.DiaryUpdateCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,5 +40,35 @@ public class DiaryService {
         diaryRepository.save(diary);
 
         return diary.getId();
+    }
+
+    @Transactional
+    public void editDiary(DiaryUpdateCommand command) {
+        Long diaryId = command.diaryId();
+        Diary existingDiary = diaryRepository.findById(diaryId)
+                .orElseThrow(NotFoundDiaryException::new);
+
+        if (!existingDiary.getMemberId().equals(command.memberId())) {
+            throw new DiaryForbiddenException();
+        }
+
+        String photoUrl = existingDiary.getPhoto();
+
+        if (command.photo() != null) {
+            // 추후에 AWS S3를 사용하여 URL 반환하도록 변경 필요
+            photoUrl = "https://picsum.photos/" + (int) (200 + Math.random() * 10);
+        }
+
+        Diary updateDiary = Diary.builder()
+                .id(command.diaryId())
+                .memberId(command.memberId())
+                .attractionId(command.attractionId())
+                .photo(photoUrl)
+                .content(command.content())
+                .visitDate(command.visitDate())
+                .isPublic(command.isPublic())
+                .build();
+
+        diaryRepository.update(updateDiary);
     }
 }
