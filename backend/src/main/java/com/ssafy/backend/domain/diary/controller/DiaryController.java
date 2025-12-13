@@ -1,18 +1,9 @@
 package com.ssafy.backend.domain.diary.controller;
 
-import com.ssafy.backend.domain.diary.controller.dto.request.DiaryCalendarRequest;
-import com.ssafy.backend.domain.diary.controller.dto.request.DiaryCreateRequest;
-import com.ssafy.backend.domain.diary.controller.dto.request.DiaryMyRequest;
-import com.ssafy.backend.domain.diary.controller.dto.request.DiaryUpdateRequest;
-import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse;
-import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCreateResponse;
-import com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse;
-import com.ssafy.backend.domain.diary.controller.dto.response.DiaryMyResponse;
+import com.ssafy.backend.domain.diary.controller.dto.request.*;
+import com.ssafy.backend.domain.diary.controller.dto.response.*;
 import com.ssafy.backend.domain.diary.service.DiaryService;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryCalendarCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryCreateCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryUpdateCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryMyCommand;
+import com.ssafy.backend.domain.diary.service.dto.request.*;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import com.ssafy.backend.global.response.PageResponse;
@@ -81,7 +72,18 @@ public class DiaryController {
     public ApiResponse<PageResponse<DiaryMyResponse>> getMyDiaries(@CurrentMemberId Long memberId,
                                                                    @ModelAttribute @Valid DiaryMyRequest request) {
         DiaryMyCommand command = request.toCommand(memberId);
+
         PageResponse<DiaryMyResponse> response = diaryService.getMyDiaries(command);
+
+        return ApiResponse.onSuccess(response);
+    }
+
+    @GetMapping("/attraction/{attractionId}")
+    public ApiResponse<PageResponse<DiaryAttractionResponse>> getAttractionDiaries(@PathVariable Long attractionId,
+                                                                                   @ModelAttribute @Valid DiaryAttractionRequest request) {
+        DiaryAttractionCommand command = request.toCommand(attractionId);
+
+        PageResponse<DiaryAttractionResponse> response = diaryService.getAttractionDiaries(command);
 
         return ApiResponse.onSuccess(response);
     }

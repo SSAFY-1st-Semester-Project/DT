@@ -1,5 +1,6 @@
 package com.ssafy.backend.domain.diary.repository;
 
+import com.ssafy.backend.domain.diary.controller.dto.response.DiaryAttractionResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryMyResponse;
@@ -18,8 +19,9 @@ public interface DiaryRepository {
     void save(Diary diary);
     Optional<Diary> findById(Long diaryId);
     void update(Diary diary);
-
     void softDelete(Long memberId, Long diaryId);
     List<DiaryMyResponse> findMyDiariesWithPaging(Long memberId, LocalDate date, int size, int offset);
     int countMyDiaries(Long memberId, LocalDate date);
+    List<DiaryAttractionResponse>  findAttractionDiariesWithPaging(Long attractionId, int size, int offset);
+    int countAttractionDiaries(Long attractionId);
 }

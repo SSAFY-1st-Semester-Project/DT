@@ -1,5 +1,6 @@
 package com.ssafy.backend.domain.diary.service;
 
+import com.ssafy.backend.domain.diary.controller.dto.response.DiaryAttractionResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse;
 import com.ssafy.backend.domain.diary.controller.dto.response.DiaryMyResponse;
@@ -7,10 +8,7 @@ import com.ssafy.backend.domain.diary.entity.Diary;
 import com.ssafy.backend.domain.diary.exception.DiaryForbiddenException;
 import com.ssafy.backend.domain.diary.exception.NotFoundDiaryException;
 import com.ssafy.backend.domain.diary.repository.DiaryRepository;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryCalendarCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryCreateCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryUpdateCommand;
-import com.ssafy.backend.domain.diary.service.dto.request.DiaryMyCommand;
+import com.ssafy.backend.domain.diary.service.dto.request.*;
 import com.ssafy.backend.global.response.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -88,8 +86,6 @@ public class DiaryService {
         diaryRepository.softDelete(memberId, diaryId);
     }
 
-    // DiaryService.java
-    @Transactional(readOnly = true)
     public PageResponse<DiaryMyResponse> getMyDiaries(DiaryMyCommand command) {
         Long memberId = command.memberId();
         LocalDate date = command.date();
@@ -99,6 +95,20 @@ public class DiaryService {
 
         List<DiaryMyResponse> content = diaryRepository.findMyDiariesWithPaging(memberId, date, size, offset);
         int totalElements = diaryRepository.countMyDiaries(memberId, date);
+
+        return PageResponse.of(content, page, size, totalElements);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<DiaryAttractionResponse> getAttractionDiaries(DiaryAttractionCommand command) {
+        Long attractionId = command.attractionId();
+        int page = command.page();
+        int size = command.size();
+        int offset = (command.page() - 1) * size;
+
+        List<DiaryAttractionResponse> content = diaryRepository.findAttractionDiariesWithPaging(attractionId, size, offset);
+
+        int totalElements = diaryRepository.countAttractionDiaries(attractionId);
 
         return PageResponse.of(content, page, size, totalElements);
     }

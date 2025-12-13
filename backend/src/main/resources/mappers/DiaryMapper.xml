@@ -35,6 +35,17 @@
         </constructor>
     </resultMap>
 
+    <resultMap id="AttractionDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryAttractionResponse">
+        <constructor>
+            <idArg column="diary_id" javaType="java.lang.Long"/>
+            <arg column="member_id" javaType="java.lang.Long"/>
+            <arg column="member_name" javaType="java.lang.String"/>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="photo" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+
     <select id="findLatestPublicDiaries" resultMap="LatestDiaryResultMap">
         SELECT
             d.id            AS diary_id,
@@ -155,5 +166,35 @@
             d.member_id = #{memberId}
           AND d.is_deleted = 0
           AND d.visit_date = #{date}
+    </select>
+
+    <select id="findAttractionDiariesWithPaging" resultMap="AttractionDiaryResultMap">
+        SELECT
+            d.id            AS diary_id,
+            d.member_id,
+            m.name          AS member_name,
+            d.visit_date,
+            d.photo,
+            d.content
+        FROM diary d
+                 INNER JOIN member m ON d.member_id = m.id
+        WHERE
+            d.attraction_id = #{attractionId}
+          AND d.is_public = 1   AND d.is_deleted = 0
+          AND m.is_deleted = 0
+        ORDER BY
+            d.visit_date DESC, d.id DESC
+            LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAttractionDiaries" resultType="_int">
+        SELECT COUNT(*)
+        FROM diary d
+                 INNER JOIN member m ON d.member_id = m.id
+        WHERE
+            d.attraction_id = #{attractionId}
+          AND d.is_public = 1
+          AND d.is_deleted = 0
+          AND m.is_deleted = 0
     </select>
 </mapper>
