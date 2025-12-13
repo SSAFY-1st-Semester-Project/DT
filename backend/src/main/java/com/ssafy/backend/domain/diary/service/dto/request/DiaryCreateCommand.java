@@ -14,13 +14,13 @@ public record DiaryCreateCommand(
         boolean isPublic
 ) {
     public Diary toEntity(String photoUrl) {
-        return new Diary(
-                memberId,
-                attractionId,
-                photoUrl,
-                content,
-                visitDate,
-                isPublic
-        );
+        return Diary.builder()
+                .memberId(memberId)
+                .attractionId(attractionId)
+                .photo(photoUrl)
+                .content(content)
+                .visitDate(visitDate)
+                .isPublic(isPublic)
+                .build();
     }
 }
