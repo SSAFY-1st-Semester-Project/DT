@@ -1,6 +1,7 @@
 package com.ssafy.backend.domain.attraction.service.dto.request;
 
 import com.ssafy.backend.domain.attraction.SortType;
+import com.ssafy.backend.domain.attraction.controller.dto.cursor.AttractionCursor;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -17,7 +18,5 @@ public record AttractionSearchPageCommand(
         String keyword,
         SortType sortBy,
         int size,
-        Integer lastCursorId,
-        String lastName,
-        Integer lastBookmarkCount
+        AttractionCursor cursor
 ) {}

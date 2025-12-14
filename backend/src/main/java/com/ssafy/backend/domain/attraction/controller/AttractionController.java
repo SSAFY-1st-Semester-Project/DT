@@ -1,12 +1,13 @@
 package com.ssafy.backend.domain.attraction.controller;
 
+import com.ssafy.backend.domain.attraction.SortType;
+import com.ssafy.backend.domain.attraction.controller.dto.cursor.AttractionCursor;
 import com.ssafy.backend.domain.attraction.controller.dto.item.AttractionSearchItem;
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionCreateRequest;
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionSearchRequest;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionCreateResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionDetailResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionTrendResponse;
-import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionSearchPageResponse;
 import com.ssafy.backend.domain.attraction.service.AttractionService;
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionCreateCommand;
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand;
@@ -16,6 +17,7 @@ import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendI
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
+import com.ssafy.backend.global.response.SliceResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -60,17 +62,24 @@ public class AttractionController {
     }
 
     @PostMapping("/search")
-    public ApiResponse<AttractionSearchPageResponse> searchAttractions(@CurrentMemberId Long memberId,
-                                                                       @RequestBody @Valid AttractionSearchRequest request) {
+    public ApiResponse<SliceResponse<AttractionSearchItem, AttractionCursor>> searchAttractions(
+            @CurrentMemberId Long memberId,
+            @RequestBody @Valid AttractionSearchRequest request
+    ) {
         AttractionSearchPageCommand command = request.toCommand(memberId);
 
         AttractionSliceResult result = attractionService.searchAttractions(command);
 
-        AttractionSearchItem lastItem = result.data().isEmpty()
-                ? null
-                : result.data().get(result.data().size() - 1);
+        return ApiResponse.onSuccess(
+                SliceResponse.of(
+                        result.data(),
+                        result.hasNext(),
+                        result.totalCount(),
 
-        return ApiResponse.onSuccess(AttractionSearchPageResponse.of(result, lastItem));
+                        // ★ 훨씬 깔끔해졌지?
+                        item -> AttractionCursor.of(item, SortType.from(request.sortBy()))
+                )
+        );
     }
 
     @GetMapping("/popular")

@@ -165,40 +165,41 @@
     <!-- 검색 목록 찾기 -->
     <select id="findSearchList" parameterType="com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand" resultMap="SearchResultMap">
         SELECT
-        a.id,
-        a.content_type_id,
-        a.emotion_type_id,
-        a.name,
-        a.photo,
-        CONCAT(s.name, ' ', g.name, ' ', a.address) AS address,
-        a.latitude,
-        a.longitude,
+            a.id,
+            a.content_type_id,
+            a.emotion_type_id,
+            a.name,
+            a.photo,
+            CONCAT(s.name, ' ', g.name, ' ', a.address) AS address,
+            a.latitude,
+            a.longitude,
 
-        -- 북마크 여부 (로그인 사용자 기준)
-        (EXISTS (
-        SELECT 1
-        FROM bookmark b
-        WHERE b.attraction_id = a.id
-        AND b.member_id = #{memberId}
-        )) AS is_bookmarked,
+            -- 북마크 여부 (로그인 사용자 기준)
+            (EXISTS (
+                SELECT 1
+                FROM bookmark b
+                WHERE b.attraction_id = a.id
+                AND b.member_id = #{memberId}
+            )) AS is_bookmarked,
 
-        --  총 개수 (인기순 정렬 및 표시용)
-        (
-        SELECT COUNT(*)
-        FROM bookmark b
-        WHERE b.attraction_id = a.id
-        ) AS bookmark_count,
+            --  총 개수 (인기순 정렬 및 표시용)
+            (
+                SELECT COUNT(*)
+                FROM bookmark b
+                WHERE b.attraction_id = a.id
+            ) AS bookmark_count,
 
-        -- 일기 총 개수 (표시용)
-        (
-        SELECT COUNT(*)
-        FROM diary d
-        WHERE d.attraction_id = a.id
-        ) AS diary_count
+            -- 일기 총 개수 (표시용)
+            (
+                SELECT COUNT(*)
+                FROM diary d
+                WHERE d.attraction_id = a.id
+            ) AS diary_count
 
-        FROM attraction a
-        JOIN sido s ON a.sido_id = s.id
-        JOIN gugun g ON a.gugun_id = g.id
+        FROM
+            attraction a
+            JOIN sido s ON a.sido_id = s.id
+            JOIN gugun g ON a.gugun_id = g.id
 
         <where>
             a.is_deleted = false
@@ -234,24 +235,24 @@
 
             -- [중요] 커서 기반 페이지네이션 (No-Offset)
             -- 첫 페이지(lastCursorId == null)일 때는 실행 안 함
-            <if test="lastCursorId != null">
+            <if test="cursor != null">
                 AND (
                 <choose>
                     <when test="sortBy.name() == 'POPULAR'">
-                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) &lt; #{lastBookmarkCount}
+                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) &lt; #{cursor.bookmarkCount}
                         OR (
-                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) = #{lastBookmarkCount}
-                        AND a.id &lt; #{lastCursorId}
+                        (SELECT COUNT(*) FROM bookmark b WHERE b.attraction_id = a.id) = #{cursor.bookmarkCount}
+                        AND a.id &lt; #{cursor.id}
                         )
                     </when>
 
-                    <when test="sortBy.name() == 'NAME'">
-                        a.name &gt; #{lastName}
+                    <otherwise>
+                        a.name &gt; #{cursor.name}
                         OR (
-                        a.name = #{lastName}
-                        AND a.id &lt; #{lastCursorId}
+                        a.name = #{cursor.name}
+                        AND a.id &lt; #{cursor.id}
                         )
-                    </when>
+                    </otherwise>
                 </choose>
                 )
             </if>
