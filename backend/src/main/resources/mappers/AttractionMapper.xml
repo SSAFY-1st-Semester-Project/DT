@@ -119,8 +119,7 @@
     <!-- 여행지 삭제 -->
     <update id="softDelete">
         UPDATE attraction
-        SET is_deleted = true,
-            updated_at = NOW()
+        SET is_deleted = true
         WHERE member_id = #{memberId}
           AND id = #{attractionId}
           AND is_deleted = false
