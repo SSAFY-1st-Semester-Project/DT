@@ -6,6 +6,7 @@ import com.ssafy.backend.global.entity.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.util.Assert;
 
 @Getter
 @NoArgsConstructor
@@ -25,5 +26,10 @@ public class Member extends BaseEntity {
         this.provider = provider;
         this.role = role;
         this.isDeleted = isDeleted;
+    }
+
+    public void updateProfile(String newName) {
+        Assert.hasText(name, "이름은 비어있을 수 없습니다.");
+        this.name = newName;
     }
 }

@@ -45,16 +45,10 @@ public class MemberService {
     // 내 정보 수정 (이름 + 프로필 사진)
     @Transactional
     public MemberInfoResponse updateProfile(Long memberId, MemberUpdateRequest request) {
-        Member foundMember = findMemberByIdOrThrow(memberId);
 
-        Member member = new Member(
-                foundMember.getId(),
-                request.name(),
-                foundMember.getProviderId(),
-                foundMember.getProvider(),
-                foundMember.getRole(),
-                foundMember.isDeleted()
-        );
+        Member member = findMemberByIdOrThrow(memberId);
+
+        member.updateProfile(request.name());
 
         if (request.profileImage() != null && !request.profileImage().isEmpty()) {
             byte[] imageBytes = ImageUtils.convertToJpg(request.profileImage());
