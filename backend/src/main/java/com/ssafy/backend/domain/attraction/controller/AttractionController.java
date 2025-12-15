@@ -1,6 +1,5 @@
 package com.ssafy.backend.domain.attraction.controller;
 
-import com.ssafy.backend.domain.attraction.SortType;
 import com.ssafy.backend.domain.attraction.controller.dto.cursor.AttractionCursor;
 import com.ssafy.backend.domain.attraction.controller.dto.item.AttractionSearchItem;
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionCreateRequest;
@@ -75,9 +74,7 @@ public class AttractionController {
                         result.data(),
                         result.hasNext(),
                         result.totalCount(),
-
-                        // ★ 훨씬 깔끔해졌지?
-                        item -> AttractionCursor.of(item, SortType.from(request.sortBy()))
+                        AttractionCursor.generator(request.sortBy())
                 )
         );
     }

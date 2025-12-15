@@ -9,7 +9,12 @@ public record SliceResponse<T, C extends SliceResponse.Cursor>(
 ) {
     // ★ 1. Cursor 인터페이스를 내부에 정의
     public interface Cursor {
-        // 마커 인터페이스 (필요시 toEncodedString() 같은 공통 스펙 정의 가능)
+        @FunctionalInterface
+        interface Generator<T, C extends Cursor> extends Function<T, C> {
+            default C generate(T item) {
+                return apply(item);
+            }
+        }
     }
 
     // ★ 2. Meta 정보 (Generic C는 위의 내부 인터페이스를 상속받아야 함)
@@ -25,12 +30,13 @@ public record SliceResponse<T, C extends SliceResponse.Cursor>(
             List<T> content,
             boolean hasNext,
             long totalElements,
-            Function<T, C> cursorExtractor
+            Cursor.Generator<T, C> generator
     ) {
         C nextCursor = null;
+
         if (content != null && !content.isEmpty()) {
             T lastItem = content.get(content.size() - 1);
-            nextCursor = cursorExtractor.apply(lastItem);
+            nextCursor = generator.generate(lastItem);
         }
 
         return new SliceResponse<>(
