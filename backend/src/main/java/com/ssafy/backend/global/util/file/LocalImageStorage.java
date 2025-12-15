@@ -1,14 +1,16 @@
 package com.ssafy.backend.global.util.file;
 
 import com.ssafy.backend.global.config.FileProperties;
+import com.ssafy.backend.global.exception.BusinessException;
+import com.ssafy.backend.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-import java.io.File;
-import java.io.FileOutputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 
 @Component
 @Profile("dev")
@@ -22,18 +24,19 @@ public class LocalImageStorage implements ImageStorage {
         try {
             Path uploadPath = Paths.get(fileProperties.dir()).toAbsolutePath().normalize();
 
-            File targetFile = new File(uploadPath.toFile(), filename);
-
-            File parentDir = targetFile.getParentFile();
-            if (!parentDir.exists()) {
-                parentDir.mkdirs();
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
             }
 
-            try (FileOutputStream fos = new FileOutputStream(targetFile)) {
-                fos.write(content);
+            Path targetPath = uploadPath.resolve(filename).normalize();
+
+            if (!targetPath.startsWith(uploadPath)) {
+                throw new BusinessException(ErrorCode.FILE_UPLOAD_FAIL);
             }
+
+            Files.write(targetPath, content, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (Exception e) {
-            throw new RuntimeException("파일 저장 실패", e);
+            throw new BusinessException(ErrorCode.FILE_UPLOAD_FAIL);
         }
     }
 

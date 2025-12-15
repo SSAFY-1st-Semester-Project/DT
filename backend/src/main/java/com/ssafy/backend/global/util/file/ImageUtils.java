@@ -1,5 +1,7 @@
 package com.ssafy.backend.global.util.file;
 
+import com.ssafy.backend.global.exception.BusinessException;
+import com.ssafy.backend.global.exception.ErrorCode;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
@@ -18,6 +20,10 @@ public class ImageUtils {
         try {
             BufferedImage originalImage = ImageIO.read(file.getInputStream());
 
+            if (originalImage == null) {
+                throw new BusinessException(ErrorCode.INVALID_FILE_TYPE);
+            }
+
             BufferedImage newImage = new BufferedImage(
                     originalImage.getWidth(), originalImage.getHeight(), BufferedImage.TYPE_INT_RGB);
             newImage.createGraphics().drawImage(originalImage, 0, 0, java.awt.Color.WHITE, null);
@@ -27,7 +33,7 @@ public class ImageUtils {
                 return baos.toByteArray();
             }
         } catch (IOException e) {
-            throw new RuntimeException("이미지 변환 실패", e);
+            throw new BusinessException(ErrorCode.IMAGE_CONVERT_FAIL);
         }
     }
 
