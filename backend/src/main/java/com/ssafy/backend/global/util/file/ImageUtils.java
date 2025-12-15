@@ -31,16 +31,20 @@ public class ImageUtils {
         }
     }
 
-    public static String generateUrl(String baseUrl, ImageTarget target, String filename, long timestamp) {
-        return baseUrl + "/" + target.getDirectory() + "/" + filename + "?v=" + timestamp;
+    private static String generateBasePath(String baseUrl, ImageTarget target, String filename) {
+        return baseUrl + "/" + target.getDirectory() + "/" + filename;
     }
 
-    public static String generateProfileUrl(String baseUrl, Long memberId, long timestamp) {
+    public static String generateImageUrl(String baseUrl, ImageTarget target, String filename) {
+        return generateBasePath(baseUrl, target, filename);
+    }
+
+    public static String generateProfileImageUrl(String baseUrl, Long memberId, long timestamp) {
         String filename = memberId + "." + PROFILE_EXT;
-        return generateUrl(baseUrl, ImageTarget.PROFILE, filename, timestamp);
+        return generateBasePath(baseUrl, ImageTarget.PROFILE, filename) + "?v=" + timestamp;
     }
 
-    // ★ 3. [일반 콘텐츠용] 확장자 추출 (예: "image.png" -> "png")
+    // 확장자 추출 (예: "image.png" -> "png")
     public static String extractExtension(String originalFilename) {
         int pos = originalFilename.lastIndexOf(".");
         if (pos == -1) {
@@ -49,7 +53,7 @@ public class ImageUtils {
         return originalFilename.substring(pos + 1);
     }
 
-    // ★ 4. [일반 콘텐츠용] 중복 방지 파일명 생성 (UUID 사용)
+    // 중복 방지 파일명 생성 (UUID 사용)
     public static String generateUniqueFilename(String originalFilename) {
         String extension = extractExtension(originalFilename);
         String uuid = UUID.randomUUID().toString();

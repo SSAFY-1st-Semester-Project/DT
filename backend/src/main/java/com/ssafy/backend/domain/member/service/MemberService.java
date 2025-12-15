@@ -37,7 +37,7 @@ public class MemberService {
                 ? member.getUpdatedAt().toEpochSecond(ZoneOffset.UTC)
                 : 0;
 
-        String imageUrl = ImageUtils.generateProfileUrl(fileProperties.baseUrl(), member.getId(), timestamp);
+        String imageUrl = ImageUtils.generateProfileImageUrl(fileProperties.baseUrl(), member.getId(), timestamp);
 
         return MemberInfoResponse.of(member, imageUrl);
     }
@@ -59,7 +59,7 @@ public class MemberService {
 
         memberRepository.update(member);
 
-        String newUrl = ImageUtils.generateProfileUrl(
+        String newUrl = ImageUtils.generateProfileImageUrl(
                 fileProperties.baseUrl(),
                 memberId,
                 System.currentTimeMillis()
@@ -72,13 +72,5 @@ public class MemberService {
     private Member findMemberByIdOrThrow(Long id) {
         return memberRepository.findById(id)
                 .orElseThrow(NotFoundMemberException::new);
-    }
-
-    // URL 생성
-    private String generateProfileImageUrl(Member member) {
-        long timestamp = (member.getUpdatedAt() != null)
-                ? member.getUpdatedAt().toEpochSecond(ZoneOffset.UTC) : 0;
-
-        return fileProperties.baseUrl() + "/profile/" + member.getId() + ".jpg?v=" + timestamp;
     }
 }
