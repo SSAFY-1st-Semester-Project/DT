@@ -8,7 +8,6 @@ import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendI
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Mapper
@@ -20,6 +19,4 @@ public interface AttractionRepository {
     List<AttractionSearchItem> findSearchList(AttractionSearchPageCommand command);
     List<AttractionTrendInfo> findTopNByBookmarkCount(int limit);
     List<AttractionTrendInfo> findRecentAttractions(int limit);
-
-    List<Map<String, Object>> findSearchListForDebug(AttractionSearchPageCommand command);
 }
