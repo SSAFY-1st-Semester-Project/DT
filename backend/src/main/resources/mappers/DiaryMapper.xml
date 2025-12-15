@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.backend.domain.diary.repository.DiaryRepository">
+    <resultMap id="LatestDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryLatestResponse">
+        <constructor>
+            <idArg column="diary_id" javaType="java.lang.Long"/>
+            <arg column="attraction_name" javaType="java.lang.String"/>
+            <arg column="member_name" javaType="java.lang.String"/>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="photo" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+
+    <resultMap id="CalendarDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryCalendarResponse">
+        <constructor>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="diary_count" javaType="_int"/>
+        </constructor>
+    </resultMap>
+
+
+    <resultMap id="MyDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryMyResponse">
+        <constructor>
+            <idArg column="diary_id" javaType="java.lang.Long"/>
+            <arg column="attraction_id" javaType="java.lang.Long"/>
+            <arg column="attraction_name" javaType="java.lang.String"/>
+            <arg column="address" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="photo" javaType="java.lang.String"/>
+            <arg column="is_public" javaType="_boolean"/>
+        </constructor>
+    </resultMap>
+
+    <resultMap id="AttractionDiaryResultMap" type="com.ssafy.backend.domain.diary.controller.dto.response.DiaryAttractionResponse">
+        <constructor>
+            <idArg column="diary_id" javaType="java.lang.Long"/>
+            <arg column="member_id" javaType="java.lang.Long"/>
+            <arg column="member_name" javaType="java.lang.String"/>
+            <arg column="visit_date" javaType="java.time.LocalDate"/>
+            <arg column="photo" javaType="java.lang.String"/>
+            <arg column="content" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+
+    <select id="findLatestPublicDiaries" resultMap="LatestDiaryResultMap">
+        SELECT
+            d.id            AS diary_id,
+            a.name          AS attraction_name,
+            m.name          AS member_name,
+            d.visit_date,
+            d.photo,
+            d.content
+        FROM diary d
+        INNER JOIN member m ON d.member_id = m.id
+        INNER JOIN attraction a ON d.attraction_id = a.id
+        WHERE
+            d.is_public = 1
+        AND d.is_deleted = 0
+        AND m.is_deleted = 0
+        AND a.is_deleted = 0
+        ORDER BY
+            d.created_at DESC,
+            d.id DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findDiaryCountByYearMonth" resultMap="CalendarDiaryResultMap">
+        SELECT
+            d.visit_date,
+            COUNT(*)        AS diary_count
+        FROM diary d
+        WHERE
+            d.member_id = #{memberId}
+        AND d.is_deleted = 0
+        AND YEAR(d.visit_date) = #{year}
+        AND MONTH(d.visit_date) = #{month}
+        GROUP BY
+            d.visit_date
+        ORDER BY
+            d.visit_date ASC
+    </select>
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO diary (
+            member_id,
+            attraction_id,
+            photo,
+            content,
+            visit_date,
+            is_public,
+            is_analyzed,
+            is_deleted
+        ) VALUES (
+                     #{memberId},
+                     #{attractionId},
+                     #{photo},
+                     #{content},
+                     #{visitDate},
+                     #{isPublic},
+                     false,
+                     false
+                 )
+    </insert>
+
+    <select id="findById" resultType="com.ssafy.backend.domain.diary.entity.Diary">
+        SELECT * FROM diary WHERE id = #{diaryId} AND is_deleted = 0
+    </select>
+
+    <update id="update">
+        UPDATE diary
+        SET
+            attraction_id = #{attractionId},
+            photo = #{photo},
+            content = #{content},
+            visit_date = #{visitDate},
+            is_public = #{isPublic}
+        WHERE id = #{id} AND member_id = #{memberId}
+    </update>
+
+    <update id="softDelete">
+        UPDATE diary
+        SET is_deleted = true
+        WHERE member_id = #{memberId}
+          AND id = #{diaryId}
+          AND is_deleted = false
+    </update>
+
+    <select id="findMyDiariesWithPaging" resultMap="MyDiaryResultMap">
+        SELECT
+            d.id            AS diary_id,
+            d.attraction_id,
+            a.name          AS attraction_name,
+            a.address       AS address,
+            d.content,
+            d.visit_date,
+            d.photo,
+            d.is_public
+        FROM diary d
+                 INNER JOIN attraction a ON d.attraction_id = a.id
+        WHERE
+            d.member_id = #{memberId}
+          AND d.is_deleted = 0
+          AND a.is_deleted = 0
+          AND d.visit_date = #{date}
+        ORDER BY
+            d.created_at DESC, -- 최신 작성순 (또는 visit_date 순)
+            d.id DESC
+        LIMIT #{size}
+        OFFSET #{offset}
+    </select>
+
+    <select id="countMyDiaries" resultType="_int">
+        SELECT COUNT(*)
+        FROM diary d
+        WHERE
+            d.member_id = #{memberId}
+          AND d.is_deleted = 0
+          AND d.visit_date = #{date}
+    </select>
+
+    <select id="findAttractionDiariesWithPaging" resultMap="AttractionDiaryResultMap">
+        SELECT
+            d.id            AS diary_id,
+            d.member_id,
+            m.name          AS member_name,
+            d.visit_date,
+            d.photo,
+            d.content
+        FROM diary d
+                 INNER JOIN member m ON d.member_id = m.id
+        WHERE
+            d.attraction_id = #{attractionId}
+          AND d.is_public = 1   AND d.is_deleted = 0
+          AND m.is_deleted = 0
+        ORDER BY
+            d.visit_date DESC, d.id DESC
+            LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAttractionDiaries" resultType="_int">
+        SELECT COUNT(*)
+        FROM diary d
+                 INNER JOIN member m ON d.member_id = m.id
+        WHERE
+            d.attraction_id = #{attractionId}
+          AND d.is_public = 1
+          AND d.is_deleted = 0
+          AND m.is_deleted = 0
+    </select>
+</mapper>
