@@ -93,21 +93,17 @@
             visit_date,
             is_public,
             is_analyzed,
-            is_deleted,
-            created_at,
-            updated_at
+            is_deleted
         ) VALUES (
-                  #{memberId},
-                  #{attractionId},
-                  #{photo},
-                  #{content},
-                  #{visitDate},
-                  #{isPublic},
-                  false,
-                  false,
-                  NOW(),
-                  NOW()
-                    )
+                     #{memberId},
+                     #{attractionId},
+                     #{photo},
+                     #{content},
+                     #{visitDate},
+                     #{isPublic},
+                     false,
+                     false
+                 )
     </insert>
 
     <select id="findById" resultType="com.ssafy.backend.domain.diary.entity.Diary">
@@ -121,15 +117,13 @@
             photo = #{photo},
             content = #{content},
             visit_date = #{visitDate},
-            is_public = #{isPublic},
-            updated_at = NOW()
+            is_public = #{isPublic}
         WHERE id = #{id} AND member_id = #{memberId}
     </update>
 
     <update id="softDelete">
         UPDATE diary
-        SET is_deleted = true,
-            updated_at = NOW()
+        SET is_deleted = true
         WHERE member_id = #{memberId}
           AND id = #{diaryId}
           AND is_deleted = false

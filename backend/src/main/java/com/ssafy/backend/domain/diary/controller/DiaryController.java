@@ -10,13 +10,11 @@ import com.ssafy.backend.global.response.PageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RequiredArgsConstructor
-@Validated
 @RestController
 @RequestMapping("/api/v1/diary")
 public class DiaryController {
