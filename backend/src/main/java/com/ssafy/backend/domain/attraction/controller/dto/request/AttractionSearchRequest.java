@@ -1,6 +1,7 @@
 package com.ssafy.backend.domain.attraction.controller.dto.request;
 
 import com.ssafy.backend.domain.attraction.SortType;
+import com.ssafy.backend.domain.attraction.controller.dto.cursor.AttractionCursor;
 import com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchPageCommand;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -28,11 +29,12 @@ public record AttractionSearchRequest(
         String sortBy,
         @Positive
         int size,
-        Integer lastCursorId,
-        String lastName,
-        Integer lastBookmarkCount
+
+        AttractionCursor cursor
 ) {
+
     public AttractionSearchPageCommand toCommand(Long memberId) {
+
         return new AttractionSearchPageCommand(
                 memberId,
                 minLat,
@@ -45,9 +47,8 @@ public record AttractionSearchRequest(
                 keyword,
                 SortType.from(sortBy),
                 size,
-                lastCursorId,
-                lastName,
-                lastBookmarkCount
+                cursor
         );
     }
+
 }
