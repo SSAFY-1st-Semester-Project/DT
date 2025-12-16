@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Place } from '../../types/domain'
 import { ChevronDown, XIcon } from 'lucide-vue-next'
-import { useKakaoMap } from '../../composables/useKakaoMap'
+import { useKakaoMap } from '@/shared/composables/useKakaoMap'
 import { useMapMarkers } from '../../composables/useMapMarkers'
 import { useDiscoverStore } from '../../store'
 import PlaceCard from '../common/PlaceCard.vue'

@@ -18,6 +18,7 @@ declare module 'vue' {
     CarouselNext: typeof import('./../../components/ui/Carousel/CarouselNext.vue')['default']
     CarouselPrevious: typeof import('./../../components/ui/Carousel/CarouselPrevious.vue')['default']
     Container: typeof import('./../../components/ui/Container.vue')['default']
+    DiaryCard: typeof import('./../../shared/ui/DiaryCard.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Tooltip: typeof import('./../../components/ui/Tooltip.vue')['default']

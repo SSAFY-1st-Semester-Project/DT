@@ -49,6 +49,7 @@ declare global {
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
   const getEmotionLabel: typeof import('../../shared/model/place/utils').getEmotionLabel
+  const getProfileImageUrl: typeof import('../../shared/model/member/utils').getProfileImageUrl
   const h: typeof import('vue').h
   const ignorableWatch: typeof import('@vueuse/core').ignorableWatch
   const inject: typeof import('vue').inject
@@ -337,7 +338,7 @@ declare global {
   export type { APIError, APIError } from '../../lib/api/error'
   import('../../lib/api/error')
   // @ts-ignore
-  export type { APIClientParams, TokenProvider } from '../../lib/api/types'
+  export type { APIClientParams, TokenProvider, ApiResponse, PageResponse } from '../../lib/api/types'
   import('../../lib/api/types')
 }
 
@@ -388,6 +389,7 @@ declare module 'vue' {
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getCurrentWatcher: UnwrapRef<typeof import('vue')['getCurrentWatcher']>
     readonly getEmotionLabel: UnwrapRef<typeof import('../../shared/model/place/utils')['getEmotionLabel']>
+    readonly getProfileImageUrl: UnwrapRef<typeof import('../../shared/model/member/utils')['getProfileImageUrl']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>

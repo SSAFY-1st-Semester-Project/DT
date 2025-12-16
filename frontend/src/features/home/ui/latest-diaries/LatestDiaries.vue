@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import DiaryCard from '@/shared/ui/DiaryCard.vue'
 import { useLatestDiariesQuery } from '../../queries/useLatestDiariesQuery'
-import DiaryCard from './DiaryCard.vue'
 
 const { data, isLoading } = useLatestDiariesQuery()
 </script>
