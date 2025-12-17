@@ -1,9 +1,11 @@
 package com.ssafy.backend.domain.attraction.controller;
 
+import com.ssafy.backend.domain.ai.service.AiService;
 import com.ssafy.backend.domain.attraction.controller.dto.cursor.AttractionCursor;
 import com.ssafy.backend.domain.attraction.controller.dto.item.AttractionSearchItem;
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionCreateRequest;
 import com.ssafy.backend.domain.attraction.controller.dto.request.AttractionSearchRequest;
+import com.ssafy.backend.domain.attraction.controller.dto.response.AiReportResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionCreateResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionDetailResponse;
 import com.ssafy.backend.domain.attraction.controller.dto.response.AttractionTrendResponse;
@@ -30,6 +32,7 @@ import java.util.List;
 public class AttractionController {
     private final AttractionService attractionService;
     private final BookmarkService bookmarkService;
+    private final AiService aiService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse<AttractionCreateResponse> registerAttraction(@CurrentMemberId Long memberId, @ModelAttribute AttractionCreateRequest request) {
@@ -97,6 +100,13 @@ public class AttractionController {
         List<AttractionTrendResponse> response = result.stream()
                 .map(AttractionTrendResponse::of)
                 .toList();
+
+        return ApiResponse.onSuccess(response);
+    }
+
+    @GetMapping("/{attractionId}/report")
+    public ApiResponse<AiReportResponse> getAiReport(@PathVariable("attractionId") Long attractionId) {
+        AiReportResponse response = aiService.getAiReport(attractionId);
 
         return ApiResponse.onSuccess(response);
     }

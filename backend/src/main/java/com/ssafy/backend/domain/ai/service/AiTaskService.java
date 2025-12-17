@@ -1,9 +1,9 @@
-package com.ssafy.backend.global.ai.service;
+package com.ssafy.backend.domain.ai.service;
 
+import com.ssafy.backend.domain.ai.repository.AiRepository;
 import com.ssafy.backend.domain.attraction.repository.AttractionRepository;
 import com.ssafy.backend.domain.diary.entity.Diary;
-import com.ssafy.backend.global.ai.dto.AnalysisResult;
-import com.ssafy.backend.global.ai.repository.AiRepository;
+import com.ssafy.backend.domain.ai.dto.AnalysisResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 @Slf4j
-@Service
 @RequiredArgsConstructor
+@Service
 public class AiTaskService {
 
     private final AiRepository aiRepository;

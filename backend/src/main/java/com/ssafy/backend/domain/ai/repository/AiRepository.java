@@ -1,5 +1,6 @@
-package com.ssafy.backend.global.ai.repository;
+package com.ssafy.backend.domain.ai.repository;
 
+import com.ssafy.backend.domain.attraction.controller.dto.response.AiReportResponse;
 import com.ssafy.backend.domain.diary.entity.Diary;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -25,4 +26,6 @@ public interface AiRepository {
     Long findDominantEmotion(Long attractionId);
     List<String> findDiaryContentsForReport(Long attractionId, Long emotionTypeId);
     void insertAiReport(Long attractionId, Long emotionTypeId, String reportContent);
+
+    AiReportResponse findLatestReportByAttractionId(Long attractionId);
 }

@@ -1,6 +1,6 @@
-package com.ssafy.backend.global.ai.scheduler;
+package com.ssafy.backend.domain.ai.scheduler;
 
-import com.ssafy.backend.global.ai.service.AiTaskService;
+import com.ssafy.backend.domain.ai.service.AiTaskService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

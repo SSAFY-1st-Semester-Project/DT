@@ -1,8 +1,8 @@
-package com.ssafy.backend.global.ai.service;
+package com.ssafy.backend.domain.ai.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ssafy.backend.global.ai.dto.AnalysisResult;
+import com.ssafy.backend.domain.ai.dto.AnalysisResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
