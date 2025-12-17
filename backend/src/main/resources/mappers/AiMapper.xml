@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.backend.global.ai.repository.AiRepository">
+
+    -- phase 1 --
+    <select id="findUnanalyzedDiaries" resultType="com.ssafy.backend.domain.diary.entity.Diary">
+        SELECT
+            id,
+            content,
+            attraction_id
+        FROM diary
+        WHERE is_analyzed = 0
+          AND is_deleted = 0
+        LIMIT #{limit}
+        FOR UPDATE SKIP LOCKED
+    </select>
+
+    <insert id="insertAnalysisLog">
+        INSERT INTO diary_emotion_analysis (diary_id, emotion_type_id, created_at)
+        VALUES (#{diaryId}, #{emotionTypeId}, NOW())
+    </insert>
+
+    <update id="updateDiaryAnalysisStatus">
+        UPDATE diary
+        SET is_analyzed = 1,
+            updated_at = NOW()
+        WHERE id = #{diaryId}
+    </update>
+
+    <insert id="upsertAttractionStat">
+        INSERT INTO attraction_emotion_stat
+            (attraction_id, emotion_type_id, count, score, created_at, updated_at)
+        VALUES
+            (#{attractionId}, #{emotionTypeId}, 1, #{score}, NOW(), NOW())
+            ON DUPLICATE KEY UPDATE
+                                 score = ((score * count) + #{score}) / (count + 1),
+                                 count = count + 1,
+                                 updated_at = NOW()
+    </insert>
+</mapper>
