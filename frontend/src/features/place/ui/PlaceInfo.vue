@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PlaceDetail } from '../types/domain'
 import { useBookmarkMutation } from '../queries/useBookmarkMutation'
+import AiReport from './AiReport.vue'
 import LatestDiaries from './LatestDiaries.vue'
 import MapContainer from './MapContainer.vue'
 
@@ -90,6 +91,8 @@ function handleBookmark() {
       <div class="text-lg leading-relaxed text-gray-700 whitespace-pre-wrap tracking-wide">
         {{ place.description }}
       </div>
+
+      <AiReport :place-id="place.id" />
 
       <LatestDiaries :place-id="place.id" />
     </div>

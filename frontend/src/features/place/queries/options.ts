@@ -1,8 +1,8 @@
-import type { AttractionDiary, PlaceDetail } from '../types/domain'
-import type { AttractionDiaryDto, AttractionDiaryPageResponse, PlaceDetailDto, PlaceDetailResponse } from '../types/dto'
+import type { AttractionAnalysis, AttractionDiary, PlaceDetail } from '../types/domain'
+import type { AttractionAnalysisDto, AttractionAnalysisResponse, AttractionDiaryDto, AttractionDiaryPageResponse, PlaceDetailDto, PlaceDetailResponse } from '../types/dto'
 import { queryOptions } from '@tanstack/vue-query'
-import { api } from '@/lib/api'
-import { getCategoryLabel, getEmotionLabel } from '@/shared/model/place/utils'
+import { HTTPError } from 'ky'
+import { api, APIError } from '@/lib/api'
 
 export function toPlaceDetailDomain(dto: PlaceDetailDto): PlaceDetail {
   return {
@@ -17,8 +17,8 @@ export function toPlaceDetailDomain(dto: PlaceDetailDto): PlaceDetail {
     description: dto.overview,
     address: dto.address,
 
-    category: getCategoryLabel(dto.contentTypeId),
-    emotion: getEmotionLabel(dto.emotionTypeId, { allowNull: true }),
+    categoryId: dto.contentTypeId,
+    emotionId: dto.emotionTypeId,
 
     latitude: dto.latitude,
     longitude: dto.longitude,
@@ -30,18 +30,20 @@ export function toPlaceDetailDomain(dto: PlaceDetailDto): PlaceDetail {
 
 export function getPlaceDetailQueryOptions(placeId: number) {
   return queryOptions({
-    queryKey: ['place', 'detail', placeId],
+    queryKey: computed(() => ['place', 'detail', placeId]),
 
-    queryFn: () => api<PlaceDetailResponse>({
-      url: `attraction/${placeId}`,
-      method: 'get',
-    }),
+    queryFn: async () => {
+      return api<PlaceDetailResponse>({
+        url: `attraction/${placeId}`,
+        method: 'get',
+      })
+    },
 
     select: response => toPlaceDetailDomain(response.data),
-
     staleTime: 1000 * 60 * 10,
-
-    enabled: !!placeId && !Number.isNaN(placeId),
+    enabled: computed(() => {
+      return !!placeId && !Number.isNaN(placeId)
+    }),
   })
 }
 
@@ -61,10 +63,8 @@ export function getAttractionDiariesQueryOptions(placeId: number) {
     queryKey: computed(() => ['place', 'detail', placeId, 'diary', 'preview'] as const),
 
     queryFn: async () => {
-      const id = unref(placeId)
-
       const { data } = await api<AttractionDiaryPageResponse>({
-        url: `/diary/attraction/${id}`,
+        url: `/diary/attraction/${placeId}`,
         method: 'get',
         options: {
           searchParams: {
@@ -74,13 +74,61 @@ export function getAttractionDiariesQueryOptions(placeId: number) {
         },
       })
 
-      const pageData = data
-
       return {
-        diaries: pageData.content.map(toAttractionDiaryDomain),
-        hasNext: pageData.hasNext,
-        totalCount: pageData.totalElements,
+        diaries: data.content.map(toAttractionDiaryDomain),
+        hasNext: data.hasNext,
+        totalCount: data.totalElements,
       }
+    },
+
+    enabled: computed(() => {
+      return !!placeId && !Number.isNaN(placeId)
+    }),
+  })
+}
+
+export function toAttractionAnalysis(dto: AttractionAnalysisDto): AttractionAnalysis {
+  return {
+    emotionTypeId: dto.emotionTypeId,
+    content: dto.content,
+    createdAt: new Date(dto.createdAt),
+  }
+}
+
+export function getAttractionAnalysisQueryOptions(placeId: number) {
+  return queryOptions({
+    queryKey: computed(() => ['place', 'detail', placeId, 'analysis'] as const),
+
+    queryFn: async () => {
+      try {
+        return await api<AttractionAnalysisResponse>({
+          url: `/attraction/${placeId}/report`,
+          method: 'get',
+        })
+      }
+      catch (error) {
+        if (error instanceof APIError && error.status === 404) {
+          return null
+        }
+        throw error
+      }
+    },
+
+    select: (response) => {
+      if (!response || !response.data)
+        return null
+      return toAttractionAnalysis(response.data)
+    },
+
+    staleTime: 1000 * 60 * 10,
+
+    enabled: computed(() => !!placeId && !Number.isNaN(placeId)),
+
+    retry: (failureCount, error) => {
+      if (error instanceof APIError && error.status === 404) {
+        return false
+      }
+      return failureCount < 3
     },
   })
 }

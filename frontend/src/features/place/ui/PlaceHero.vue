@@ -22,10 +22,10 @@ defineProps<{
       <Container>
         <div class="flex gap-2 mb-4">
           <span class="px-3 py-1 rounded-full text-sm font-medium text-white bg-white/20 backdrop-blur-md border border-white/10">
-            {{ place.category }}
+            {{ getCategoryLabel(place.categoryId) }}
           </span>
-          <span v-if="place.emotion" class="px-3 py-1 rounded-full text-sm font-medium text-white bg-indigo-600/80 backdrop-blur-md border border-indigo-500/30">
-            {{ place.emotion }}
+          <span v-if="place.emotionId !== null" class="px-3 py-1 rounded-full text-sm font-medium text-white bg-indigo-600/80 backdrop-blur-md border border-indigo-500/30">
+            {{ getEmotionLabel(place.emotionId) }}
           </span>
         </div>
 

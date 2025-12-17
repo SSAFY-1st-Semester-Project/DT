@@ -7,13 +7,13 @@ export interface PlaceDetail {
   address: string
 
   // 메타 정보
-  category: string
-  emotion: string | null
+  categoryId: number
+  emotionId: number | null
   registrantId: number
   registrantName: string
   registrantImage: string
 
-  // 위치 정보 (지도 컴포넌트에 넘기기 좋게)
+  // 위치 정보
   latitude: number
   longitude: number
 
@@ -35,4 +35,10 @@ export interface AttractionDiaryPage {
   diaries: AttractionDiary[]
   hasNext: boolean
   totalCount: number
+}
+
+export interface AttractionAnalysis {
+  emotionTypeId: number
+  content: string
+  createdAt: Date
 }

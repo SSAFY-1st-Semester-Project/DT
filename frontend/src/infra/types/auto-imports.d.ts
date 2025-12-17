@@ -48,6 +48,7 @@ declare global {
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
+  const getEmotionDetail: typeof import('../../shared/model/place/utils').getEmotionDetail
   const getEmotionLabel: typeof import('../../shared/model/place/utils').getEmotionLabel
   const getProfileImageUrl: typeof import('../../shared/model/member/utils').getProfileImageUrl
   const h: typeof import('vue').h
@@ -388,6 +389,7 @@ declare module 'vue' {
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
     readonly getCurrentWatcher: UnwrapRef<typeof import('vue')['getCurrentWatcher']>
+    readonly getEmotionDetail: UnwrapRef<typeof import('../../shared/model/place/utils')['getEmotionDetail']>
     readonly getEmotionLabel: UnwrapRef<typeof import('../../shared/model/place/utils')['getEmotionLabel']>
     readonly getProfileImageUrl: UnwrapRef<typeof import('../../shared/model/member/utils')['getProfileImageUrl']>
     readonly h: UnwrapRef<typeof import('vue')['h']>

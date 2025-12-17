@@ -31,3 +31,11 @@ export interface AttractionDiaryDto {
 }
 
 export type AttractionDiaryPageResponse = ApiResponse<PageResponse<AttractionDiaryDto>>
+
+export interface AttractionAnalysisDto {
+  emotionTypeId: number
+  content: string
+  createdAt: string
+}
+
+export type AttractionAnalysisResponse = ApiResponse<AttractionAnalysisDto>
