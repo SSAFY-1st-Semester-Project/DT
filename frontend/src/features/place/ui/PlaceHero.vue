@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PlaceDetail } from '../types/domain'
-import Container from '@/components/ui/Container.vue' // ✨ Container 임포트
+import { ChevronLeftIcon } from 'lucide-vue-next'
+import Container from '@/components/ui/Container.vue'
 
 defineProps<{
   place: PlaceDetail
@@ -15,7 +16,19 @@ defineProps<{
         :alt="place.name"
         class="w-full h-full object-cover"
       >
-      <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+      <div class="absolute inset-0 bg-linear-to-b from-black/30 via-transparent to-black/80" />
+    </div>
+
+    <div class="absolute top-0 left-0 w-full pt-8 z-10">
+      <Container>
+        <RouterLink
+          to="/discover"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white/90 hover:text-white transition-all text-sm font-medium border border-white/10 group"
+        >
+          <ChevronLeftIcon class="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+          <span>여행지 목록</span>
+        </RouterLink>
+      </Container>
     </div>
 
     <div class="absolute bottom-0 left-0 w-full pb-12">
@@ -29,7 +42,7 @@ defineProps<{
           </span>
         </div>
 
-        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-sm">
           {{ place.name }}
         </h1>
 
