@@ -19,4 +19,7 @@ public interface AttractionRepository {
     List<AttractionSearchItem> findSearchList(AttractionSearchPageCommand command);
     List<AttractionTrendInfo> findTopNByBookmarkCount(int limit);
     List<AttractionTrendInfo> findRecentAttractions(int limit);
+    String findAttractionName(Long attractionId);
+    Long findCurrentAttractionEmotion(Long attractionId);
+    void updateAttractionEmotion(Long attractionId, Long emotionTypeId);
 }

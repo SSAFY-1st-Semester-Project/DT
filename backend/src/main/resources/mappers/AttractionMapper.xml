@@ -311,4 +311,22 @@
             #{limit}
     </select>
 
+    <select id="findAttractionName" resultType="String">
+        SELECT name
+        FROM attraction
+        WHERE id = #{attractionId}
+    </select>
+
+    <select id="findCurrentAttractionEmotion" resultType="Long">
+        SELECT emotion_type_id
+        FROM attraction
+        WHERE id = #{attractionId}
+    </select>
+
+    <update id="updateAttractionEmotion">
+        UPDATE attraction
+        SET emotion_type_id = #{emotionTypeId},
+            updated_at = NOW()
+        WHERE id = #{attractionId}
+    </update>
 </mapper>

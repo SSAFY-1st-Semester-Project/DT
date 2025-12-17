@@ -4,7 +4,7 @@
 
 <mapper namespace="com.ssafy.backend.global.ai.repository.AiRepository">
 
-    -- phase 1 --
+    <!-- phase 1 -->
     <select id="findUnanalyzedDiaries" resultType="com.ssafy.backend.domain.diary.entity.Diary">
         SELECT
             id,
@@ -38,5 +38,35 @@
                                  score = ((score * count) + #{score}) / (count + 1),
                                  count = count + 1,
                                  updated_at = NOW()
+    </insert>
+
+    <!-- phase 2 -->
+    <select id="findUpdatedAttractions" resultType="Long">
+        SELECT DISTINCT attraction_id
+        FROM attraction_emotion_stat
+        WHERE updated_at > DATE_SUB(NOW(), INTERVAL 1 HOUR)
+    </select>
+
+    <select id="findDominantEmotion" resultType="Long">
+        SELECT emotion_type_id
+        FROM attraction_emotion_stat
+        WHERE attraction_id = #{attractionId}
+        ORDER BY score DESC, count DESC
+            LIMIT 1
+    </select>
+
+    <select id="findDiaryContentsForReport" resultType="String">
+        SELECT d.content
+        FROM diary d
+                 JOIN diary_emotion_analysis dea ON d.id = dea.diary_id
+        WHERE d.attraction_id = #{attractionId}
+          AND dea.emotion_type_id = #{emotionTypeId}
+        ORDER BY RAND()
+            LIMIT 10
+    </select>
+
+    <insert id="insertAiReport">
+        INSERT INTO ai_report (attraction_id, emotion_type_id, content, created_at)
+        VALUES (#{attractionId}, #{emotionTypeId}, #{reportContent}, NOW())
     </insert>
 </mapper>

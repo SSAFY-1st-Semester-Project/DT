@@ -28,6 +28,7 @@ public class OpenAIService {
 
     private final ObjectMapper objectMapper;
 
+    // [Phase 1] 개별 일기 감정 분석
     public AnalysisResult analyzeDiary(String diaryContent) {
 
         // 1. 시스템 프롬프트 (developer 역할에게 줄 내용)
@@ -94,6 +95,65 @@ public class OpenAIService {
         } catch (Exception e) {
             log.error("AI 분석 실패 (Developer 역할 테스트): {}", e.getMessage());
             return new AnalysisResult(5L, 0.0);
+        }
+    }
+
+    // [Phase 2] 여행지 감정 리포트 생성
+    public String generateReport(String attractionName, String emotionName, List<String> diaryContents) {
+        String combinedDiaries = String.join("\n- ", diaryContents);
+
+        String instructions = """
+            당신은 감성적인 여행 에세이 작가이자 데이터 분석가입니다.
+            사람들이 '%s'에서 가장 많이 느낀 감정은 '%s'입니다.
+            
+            아래 [방문객 일기 모음]을 꼼꼼히 읽고, 이곳이 왜 그런 감정을 주는지 분석하여 '2~3문장 이내의 매력적인 소개글'을 작성해주세요.
+            
+            [작성 가이드]
+            1. 톤앤매너: 
+               - 부드럽고 정중한 '해요'체 또는 '합니다'체를 사용하세요. (예: "매력적이라는 의견이 많습니다.", "완벽한 장소입니다.")
+               - 너무 딱딱한 보고서 말투보다는, 여행 잡지의 소개글처럼 감성적인 표현을 섞어주세요.
+            2. 필수 포함 내용:
+               - 방문객들이 공통적으로 언급하는 구체적인 포인트 (예: 햇살, 바람, 야경, 특정 메뉴 등)를 자연스럽게 녹여내세요.
+               - 이 장소가 해당 감정('%s')을 느끼기에 왜 완벽한지 설명해주세요.
+            3. 분량: 반드시 2~3문장, 공백 포함 150자 내로 간결하게 요약하세요.
+            4. 절대 금지: "일기 내용에 따르면", "데이터를 분석해보니" 같은 기계적인 서두는 빼고, 자연스럽게 시작하세요.
+            """.formatted(attractionName, emotionName, emotionName);
+
+        String userContent = instructions + "\n\n[방문객 일기 모음]\n- " + combinedDiaries;
+
+        Map<String, Object> requestMap = Map.of(
+                "model", model,
+                "messages", List.of(
+                        // Phase 2도 developer 역할 분리 (일관성 유지)
+                        Map.of("role", "developer", "content", "당신은 감성적인 여행 리포트 작가입니다."),
+                        Map.of("role", "user", "content", userContent)
+                )
+        );
+
+        try {
+            String jsonBody = objectMapper.writeValueAsString(requestMap);
+
+            RestClient restClient = RestClient.builder()
+                    .baseUrl(apiUrl)
+                    .defaultHeader("Authorization", "Bearer " + apiKey)
+                    .defaultHeader("Content-Type", "application/json")
+                    .defaultHeader("User-Agent", "Mozilla/5.0")
+                    .build();
+
+            String responseString = restClient.post()
+                    .body(jsonBody)
+                    .retrieve()
+                    .body(String.class);
+
+            JsonNode rootNode = objectMapper.readTree(responseString);
+            String report = rootNode.path("choices").get(0).path("message").path("content").asText();
+
+            // 마크다운 제거 및 앞뒤 공백 제거
+            return report.replaceAll("```json", "").replaceAll("```", "").trim();
+
+        } catch (Exception e) {
+            log.error("리포트 생성 중 오류: {}", e.getMessage());
+            return "방문객들의 소중한 추억이 모여, 이곳만의 특별한 분위기를 만들고 있습니다.";
         }
     }
 }

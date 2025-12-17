@@ -1,49 +1,29 @@
 package com.ssafy.backend.global.ai.scheduler;
 
-import com.ssafy.backend.domain.diary.entity.Diary;
-import com.ssafy.backend.global.ai.dto.AnalysisResult;
-import com.ssafy.backend.global.ai.repository.AiRepository;
-import com.ssafy.backend.global.ai.service.OpenAIService;
+import com.ssafy.backend.global.ai.service.AiTaskService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class AiPipelineScheduler {
+    private final AiTaskService aiTaskService;
 
-    private final AiRepository aiRepository;
-    private final OpenAIService openAIService;
+    @Scheduled(fixedDelay = 60000)
+    public void runFullPipeline() {
 
-    @Scheduled(fixedDelay = 60000) // 1분마다
-    public void runPhase1() {
-        // 1. [Reader] DB에서 일기 꺼내오기
-        List<Diary> diaries = aiRepository.findUnanalyzedDiaries(10);
-        
-        if (diaries.isEmpty()) return; // 일기 없으면 퇴근
+        // [Step 1] 일기 분석 실행
+        boolean hasWorkDone = aiTaskService.executePhase1();
 
-        for (Diary diary : diaries) {
-            // 2. [Processor] AI에게 물어보기
-            AnalysisResult result = openAIService.analyzeDiary(diary.getContent());
-
-            // 3. [Writer] 결과 저장하기
-            // (트랜잭션 처리는 나중에 고민하고 일단 메서드 호출 흐름부터)
-            saveResult(diary, result);
-        }
-    }
-
-    private void saveResult(Diary diary, AnalysisResult result) {
-        aiRepository.insertAnalysisLog(diary.getId(), result.emotionTypeId());
-        aiRepository.updateDiaryAnalysisStatus(diary.getId());
-        
-        if (diary.getAttractionId() != null) {
-            aiRepository.upsertAttractionStat(
-                diary.getAttractionId(), 
-                result.emotionTypeId(),
-                result.score()
-            );
+        // [Step 2] 분석된 일기가 있을 때만 -> 통계 갱신 및 리포트 작성 실행
+        if (hasWorkDone) {
+            log.info(">> Phase 1 완료. 이어서 Phase 2를 실행합니다.");
+            aiTaskService.executePhase2();
+        } else {
+            // 분석할 일기가 없으면 Phase 2도 실행 안 함 (자원 절약)
         }
     }
 }
