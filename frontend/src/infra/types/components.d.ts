@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Avatar: typeof import('./../../components/ui/Avatar.vue')['default']
     Button: typeof import('./../../components/ui/Button.vue')['default']
     Carousel: typeof import('./../../components/ui/Carousel/Carousel.vue')['default']
     CarouselContent: typeof import('./../../components/ui/Carousel/CarouselContent.vue')['default']
@@ -19,7 +20,9 @@ declare module 'vue' {
     CarouselPrevious: typeof import('./../../components/ui/Carousel/CarouselPrevious.vue')['default']
     Container: typeof import('./../../components/ui/Container.vue')['default']
     DiaryCard: typeof import('./../../shared/ui/DiaryCard.vue')['default']
+    DiaryPost: typeof import('./../../shared/ui/DiaryPost.vue')['default']
     EmotionBadge: typeof import('./../../shared/ui/EmotionBadge.vue')['default']
+    Pagination: typeof import('./../../components/ui/Pagination.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Tooltip: typeof import('./../../components/ui/Tooltip.vue')['default']

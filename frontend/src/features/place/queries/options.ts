@@ -1,7 +1,6 @@
 import type { AttractionAnalysis, AttractionDiary, PlaceDetail } from '../types/domain'
 import type { AttractionAnalysisDto, AttractionAnalysisResponse, AttractionDiaryDto, AttractionDiaryPageResponse, PlaceDetailDto, PlaceDetailResponse } from '../types/dto'
-import { queryOptions } from '@tanstack/vue-query'
-import { HTTPError } from 'ky'
+import { keepPreviousData, queryOptions } from '@tanstack/vue-query'
 import { api, APIError } from '@/lib/api'
 
 export function toPlaceDetailDomain(dto: PlaceDetailDto): PlaceDetail {
@@ -58,35 +57,6 @@ function toAttractionDiaryDomain(dto: AttractionDiaryDto): AttractionDiary {
   }
 }
 
-export function getAttractionDiariesQueryOptions(placeId: number) {
-  return queryOptions({
-    queryKey: computed(() => ['place', 'detail', placeId, 'diary', 'preview'] as const),
-
-    queryFn: async () => {
-      const { data } = await api<AttractionDiaryPageResponse>({
-        url: `/diary/attraction/${placeId}`,
-        method: 'get',
-        options: {
-          searchParams: {
-            page: 1,
-            size: 2,
-          },
-        },
-      })
-
-      return {
-        diaries: data.content.map(toAttractionDiaryDomain),
-        hasNext: data.hasNext,
-        totalCount: data.totalElements,
-      }
-    },
-
-    enabled: computed(() => {
-      return !!placeId && !Number.isNaN(placeId)
-    }),
-  })
-}
-
 export function toAttractionAnalysis(dto: AttractionAnalysisDto): AttractionAnalysis {
   return {
     emotionTypeId: dto.emotionTypeId,
@@ -130,5 +100,34 @@ export function getAttractionAnalysisQueryOptions(placeId: number) {
       }
       return failureCount < 3
     },
+  })
+}
+
+export function getAttractionDiariesQueryOptions(placeId: number, page: number, size: number) {
+  return queryOptions({
+    queryKey: ['place', 'diaries', 'list', placeId, { page, size }] as const,
+
+    queryFn: async () => {
+      const { data } = await api<AttractionDiaryPageResponse>({
+        url: `/diary/attraction/${placeId}`,
+        method: 'get',
+        options: {
+          searchParams: { page, size },
+        },
+      })
+
+      return {
+        content: data.content.map(toAttractionDiaryDomain),
+        currentPage: data.currentPage,
+        totalPages: data.totalPages,
+        totalElements: data.totalElements,
+        hasNext: data.hasNext,
+        hasPrev: data.hasPrev,
+        size: data.size,
+      }
+    },
+
+    placeholderData: keepPreviousData,
+    enabled: !!placeId && !Number.isNaN(placeId),
   })
 }

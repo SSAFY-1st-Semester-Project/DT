@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ChevronRightIcon } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
 import DiaryCard from '@/shared/ui/DiaryCard.vue'
 import { useAttractionDiariesQuery } from '../queries/useAttractionDiariesQuery'
@@ -8,7 +8,7 @@ const props = defineProps<{
   placeId: number
 }>()
 
-const { data, isPending } = useAttractionDiariesQuery(computed(() => props.placeId))
+const { data, isPending } = useAttractionDiariesQuery(props.placeId, 1, 2)
 </script>
 
 <template>
@@ -20,11 +20,17 @@ const { data, isPending } = useAttractionDiariesQuery(computed(() => props.place
       </h3>
 
       <RouterLink
-        v-if="data?.totalCount"
-        :to="`/place/${placeId}`"
-        class="text-sm font-medium text-gray-500 hover:text-primary transition-colors"
+        v-if="data?.totalElements"
+        :to="`/place/${placeId}/diary`"
+        class="text-sm font-medium text-gray-500 hover:text-primary transition-colors h-fit"
       >
-        전체보기 →
+        <Button
+          variant="ghost"
+          class="group flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors group"
+        >
+          <span>더보기</span>
+          <ChevronRightIcon class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </Button>
       </RouterLink>
     </div>
 
@@ -37,7 +43,7 @@ const { data, isPending } = useAttractionDiariesQuery(computed(() => props.place
     </div>
 
     <div
-      v-else-if="!data?.totalCount"
+      v-else-if="!data?.totalElements"
       class="flex flex-col items-center justify-center py-10 px-4 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50"
     >
       <p class="text-gray-900 font-medium mb-1">
@@ -56,7 +62,7 @@ const { data, isPending } = useAttractionDiariesQuery(computed(() => props.place
 
     <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-6">
       <RouterLink
-        v-for="diary in data.diaries"
+        v-for="diary in data.content"
         :key="diary.diaryId"
         :to="`/diary/${diary.diaryId}`"
         class="block"
