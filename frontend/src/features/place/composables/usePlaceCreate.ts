@@ -1,14 +1,8 @@
-/* eslint-disable no-console */
-/* eslint-disable no-alert */
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { useKakaoMap } from '@/shared/composables/useKakaoMap'
 import { findGugunId, findSidoIdByCode } from '@/shared/model/place/utils'
+import { usePlaceCreateMutation } from '../queries/usePlaceCreateMutation'
 
 export function usePlaceCreate() {
-  const router = useRouter()
-
-  // 1. Kakao Map 훅 가져오기
   const {
     mapContainer,
     isLoaded: isMapLoaded,
@@ -18,143 +12,112 @@ export function usePlaceCreate() {
     addMapClickListener,
   } = useKakaoMap()
 
-  // 2. 상태 관리
+  const { mutate, isPending } = usePlaceCreateMutation()
+
+  // 1. Form 상태
   const form = reactive({
     sidoId: null as number | null,
     gugunId: null as number | null,
     contentTypeId: null as number | null,
     name: '',
     overview: '',
-    address: '', // 최종 제출용
+    address: '',
     latitude: null as number | null,
     longitude: null as number | null,
   })
 
-  // 주소 UI 분리 (View용)
+  // 2. UI 전용 상태
   const baseAddress = ref('')
   const detailAddress = ref('')
-
-  // 파일 관련
   const photoFile = ref<File | null>(null)
   const photoPreview = ref<string | null>(null)
   const fileInputRef = ref<HTMLInputElement | null>(null)
-
-  // 유효성 검사
-  const isOverviewValid = computed(() => form.overview.length >= 10)
   const overviewError = ref(false)
 
+  // 3. Validation Computed
+  const isOverviewValid = computed(() => form.overview.length >= 10)
+
+  // 모든 필드가 채워졌는지 확인 (버튼 활성화용)
+  const isFormValid = computed(() => {
+    return (
+      !!photoFile.value // 사진 필수
+      && !!form.name.trim() // 이름 필수
+      && form.contentTypeId !== null // 카테고리 필수
+      && form.sidoId !== null // 시/도 필수
+      && form.gugunId !== null // 구/군 필수
+      && form.latitude !== null // 좌표(지도클릭) 필수
+      && !!detailAddress.value.trim() // 상세 주소 필수
+      && isOverviewValid.value // 상세설명 10자 이상
+    )
+  })
+
   // ----------------------------------------------------------------------
-  // 내부 로직 함수들 (Private-like)
+  // 로직 함수
   // ----------------------------------------------------------------------
 
-  // 공통: 주소/좌표 정보를 받아 상태 업데이트
   function syncLocationState(
     sidoCode: string,
     region1: string,
     region2: string,
     lat: number,
     lng: number,
-    fullAddress: string, // 전체 주소 문자열 받기
-    buildingName?: string,
+    fullAddress: string,
   ) {
-    // 1. ID 매핑
     const foundSidoId = findSidoIdByCode(sidoCode)
     form.sidoId = foundSidoId
     if (foundSidoId) {
       form.gugunId = findGugunId(region2, foundSidoId)
     }
 
-    // 2. 좌표 업데이트
     form.latitude = lat
     form.longitude = lng
 
-    // 3. 주소 문자열 분리 로직
-    const prefix = `${region1} ${region2}` // 예: "서울특별시 동작구"
+    const prefix = `${region1} ${region2}`
     baseAddress.value = prefix
 
-    // 상세 주소 자동 채우기 logic:
-    // 전체 주소에서 앞부분(시/도 구/군)을 제거하고 나머지를 detail에 넣음
-    // 예: "서울특별시 동작구 사당동" -> "사당동"
     if (fullAddress.startsWith(prefix)) {
       detailAddress.value = fullAddress.replace(prefix, '').trim()
     }
-    else {
-      // 혹시 형식이 다르면 전체 주소의 뒷부분이나 건물명을 사용
-      detailAddress.value = buildingName || ''
-    }
   }
 
-  // ----------------------------------------------------------------------
-  // 공개 핸들러 (Public Handlers)
-  // ----------------------------------------------------------------------
-
-  // [Handler] 지도 클릭 시
   async function handleMapClick(lat: number, lng: number) {
     try {
-      const {
-        address_name, // "서울특별시 동작구 사당동"
-        region_1depth_name,
-        region_2depth_name,
-        code,
-      } = await getAddressFromCoords(lat, lng)
-
-      syncLocationState(
-        code,
-        region_1depth_name,
-        region_2depth_name,
-        lat,
-        lng,
-        address_name, // 전체 주소 전달
-      )
+      const { address_name, region_1depth_name, region_2depth_name, code } = await getAddressFromCoords(lat, lng)
+      syncLocationState(code, region_1depth_name, region_2depth_name, lat, lng, address_name)
     }
     catch {
       baseAddress.value = '위치 정보 없음'
-      detailAddress.value = '' // 실패 시 초기화
       form.latitude = lat
       form.longitude = lng
     }
   }
 
-  // [Handler] 주소 검색
   function openAddressSearch() {
-    if (!window.daum || !window.daum.Postcode)
+    if (!window.daum.Postcode)
       return
 
     new window.daum.Postcode({
       oncomplete: async (data: any) => {
         const addr = data.roadAddress || data.jibunAddress
-
         try {
           const { lat, lng } = await searchAddress(addr)
-
-          syncLocationState(
-            data.bcode,
-            data.sido,
-            data.sigungu,
-            lat,
-            lng,
-            addr,
-            data.buildingName,
-          )
+          syncLocationState(data.bcode, data.sido, data.sigungu, lat, lng, addr)
+          if (data.buildingName)
+            detailAddress.value = data.buildingName
         }
-        catch (e) {
-          console.error('Coordinate search failed', e)
-        }
+        catch (e) { console.error(e) }
       },
     }).open()
   }
 
-  // [Handler] 파일 선택
   function handleFileChange(event: Event) {
     const target = event.target as HTMLInputElement
-    if (target.files && target.files[0]) {
-      const file = target.files[0]
-      photoFile.value = file
-      photoPreview.value = URL.createObjectURL(file)
+    if (target.files?.[0]) {
+      photoFile.value = target.files[0]
+      photoPreview.value = URL.createObjectURL(target.files[0])
     }
   }
 
-  // [Handler] 파일 삭제
   function removePhoto() {
     photoFile.value = null
     photoPreview.value = null
@@ -162,49 +125,61 @@ export function usePlaceCreate() {
       fileInputRef.value.value = ''
   }
 
-  // [Handler] 제출
   async function handleSubmit() {
-    if (!isOverviewValid.value) {
-      overviewError.value = true
-      alert('상세 설명은 최소 10자 이상 입력해야 합니다.')
+    // 1. 주소 합치기
+    form.address = `${baseAddress.value} ${detailAddress.value}`.trim()
+
+    if (
+      !photoFile.value
+      || form.sidoId === null
+      || form.gugunId === null
+      || form.contentTypeId === null
+      || form.latitude === null
+      || form.longitude === null
+    ) {
+      // eslint-disable-next-line no-alert
+      alert('필수 정보를 확인해주세요.')
       return
     }
 
-    form.address = `${baseAddress.value} ${detailAddress.value}`.trim()
+    // 3. 요청 데이터 구성 (PlaceCreateRequest 타입)
+    const requestData = {
+      sidoId: form.sidoId,
+      gugunId: form.gugunId,
+      contentTypeId: form.contentTypeId,
+      name: form.name,
+      overview: form.overview,
+      address: form.address,
+      latitude: form.latitude,
+      longitude: form.longitude,
+    }
 
-    // 실제 API 연동은 여기서 수행
-    console.log('Final Payload:', { ...form, photo: photoFile.value })
-
-    alert('여행지가 성공적으로 등록되었습니다!')
-    router.push('/place')
+    // 4. Mutation 실행 (보내기!)
+    mutate({
+      data: requestData,
+      file: photoFile.value,
+    })
   }
 
-  // 초기화
   onMounted(() => {
-    initMap(() => {
-      addMapClickListener(handleMapClick)
-    })
+    initMap(() => addMapClickListener(handleMapClick))
   })
 
   return {
-    // State
     form,
     baseAddress,
     detailAddress,
-    photoFile,
     photoPreview,
     fileInputRef,
     isOverviewValid,
     overviewError,
-
-    // Map related
+    isFormValid,
     mapContainer,
     isMapLoaded,
-
-    // Actions
     handleFileChange,
     removePhoto,
     openAddressSearch,
     handleSubmit,
+    isPending,
   }
 }
