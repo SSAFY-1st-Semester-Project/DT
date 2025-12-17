@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import type { Diary } from '../../types/domain'
+import { computed } from 'vue'
+
+export interface DiaryCardProps {
+  diaryId: number
+  photo: string
+  content: string
+  memberName: string
+  visitDate: Date | string
+  attractionName?: string
+}
 
 const props = defineProps<{
-  diary: Diary
+  diary: DiaryCardProps
 }>()
 
-// 날짜 포맷팅 (YYYY.MM.DD)
 const formattedDate = computed(() => {
   if (!props.diary.visitDate)
     return ''
@@ -15,14 +23,19 @@ const formattedDate = computed(() => {
 </script>
 
 <template>
-  <div class="group flex flex-col gap-3 cursor-pointer w-full max-w-[280px]">
+  <div class="group flex flex-col gap-3 cursor-pointer w-full">
     <div class="relative aspect-4/3 overflow-hidden rounded-xl bg-gray-100">
       <img
         :src="diary.photo || 'https://via.placeholder.com/400x300'"
-        :alt="diary.attractionName"
+        alt="diary thumbnail"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
       >
-      <div class="absolute bottom-2 left-2 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] text-white font-medium flex items-center gap-1">
+
+      <div
+        v-if="diary.attractionName"
+        class="absolute bottom-2 left-2 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] text-white font-medium flex items-center gap-1"
+      >
         📍 {{ diary.attractionName }}
       </div>
     </div>

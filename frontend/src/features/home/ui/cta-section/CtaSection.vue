@@ -16,13 +16,15 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <Button
-            variant="primary"
-            size="lg"
-            class="shadow-lg shadow-primary/20"
-          >
-            소셜 로그인으로 시작하기
-          </Button>
+          <RouterLink to="/login">
+            <Button
+              variant="primary"
+              size="lg"
+              class="shadow-lg shadow-primary/20"
+            >
+              소셜 로그인으로 시작하기
+            </Button>
+          </RouterLink>
 
           <Button
             variant="outline"
