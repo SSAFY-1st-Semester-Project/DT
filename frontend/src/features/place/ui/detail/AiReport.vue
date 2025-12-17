@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAttractionAnalysisQuery } from '../queries/useAttractionAnalysisQuery'
+import { useAttractionAnalysisQuery } from '../../queries/useAttractionAnalysisQuery'
 
 const props = defineProps<{
   placeId: number

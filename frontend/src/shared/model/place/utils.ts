@@ -29,3 +29,22 @@ export function getEmotionDetail(id: number) {
     },
   }
 }
+
+// "서울", "서울특별시" -> 1 (sidoId)
+export function findSidoIdByCode(code: string): number | null {
+  if (!code)
+    return null
+  const prefix = code.substring(0, 2)
+  const found = SIDO_OPTIONS.find(sido => sido.adminCode === prefix)
+  return found ? found.code : null
+}
+
+// "동작구", sidoId: 1 -> gugunId
+export function findGugunId(regionName: string, sidoId: number): number | null {
+  if (!regionName || !sidoId)
+    return null
+  const found = GUGUN_OPTIONS.find(gugun =>
+    gugun.sidoCode === sidoId && regionName.includes(gugun.name),
+  )
+  return found ? found.code : null
+}

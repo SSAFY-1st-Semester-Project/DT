@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { ChevronLeftIcon, MapPinIcon } from 'lucide-vue-next' // 아이콘 (설치된 라이브러리에 맞게)
+import { ChevronLeftIcon, MapPinIcon } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAttractionDiariesQuery } from '@/features/place/queries/useAttractionDiariesQuery'
-// 1. 여행지 상세 정보 쿼리 가져오기 (이미 만든 것 재사용!)
 import { usePlaceDetailQuery } from '@/features/place/queries/usePlaceDetailQuery'
 
 const route = useRoute()

@@ -2,7 +2,7 @@
 import { ChevronRightIcon } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
 import DiaryCard from '@/shared/ui/DiaryCard.vue'
-import { useAttractionDiariesQuery } from '../queries/useAttractionDiariesQuery'
+import { useAttractionDiariesQuery } from '../../queries/useAttractionDiariesQuery'
 
 const props = defineProps<{
   placeId: number
