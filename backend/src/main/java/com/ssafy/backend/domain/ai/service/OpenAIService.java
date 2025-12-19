@@ -49,11 +49,10 @@ public class OpenAIService {
             
             [분석 방법]
             1. 일기의 내용, 단어, 분위기를 분석하여 위 목록 중 가장 일치하는 감정 ID를 하나 고르세요.
-            2. 그 감정이 얼마나 강하게 드러나는지 0~100 사이의 점수(score)로 매기세요.
             
             [응답 형식]
             반드시 아래 JSON 형식으로만 응답하세요. (마크다운 금지)
-            예시: {"emotionTypeId": 2, "score": 88.5}
+            예시: {"emotionTypeId": 2}
             """;
 
         // 2. 메시지 구성 (Developer 역할 분리)
@@ -94,7 +93,7 @@ public class OpenAIService {
 
         } catch (Exception e) {
             log.error("AI 분석 실패 (Developer 역할 테스트): {}", e.getMessage());
-            return new AnalysisResult(5L, 0.0);
+            return new AnalysisResult(5L);
         }
     }
 

@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.ssafy.backend.domain.ai.repository.AiRepository">
 
-    <!-- phase 1 -->
     <select id="findUnanalyzedDiaries" resultType="com.ssafy.backend.domain.diary.entity.Diary">
         SELECT
             id,
@@ -13,34 +12,37 @@
         FROM diary
         WHERE is_analyzed = 0
           AND is_deleted = 0
-        LIMIT #{limit}
-        FOR UPDATE SKIP LOCKED
+            LIMIT #{limit}
+            FOR UPDATE SKIP LOCKED
     </select>
 
     <insert id="insertAnalysisLog">
-        INSERT INTO diary_emotion_analysis (diary_id, emotion_type_id, created_at)
-        VALUES (#{diaryId}, #{emotionTypeId}, NOW())
+        INSERT INTO diary_emotion_analysis (diary_id, emotion_type_id)
+        VALUES (#{diaryId}, #{emotionTypeId})
     </insert>
 
     <update id="updateDiaryAnalysisStatus">
         UPDATE diary
-        SET is_analyzed = 1,
-            updated_at = NOW()
+        SET is_analyzed = 1
         WHERE id = #{diaryId}
     </update>
 
     <insert id="upsertAttractionStat">
         INSERT INTO attraction_emotion_stat
-            (attraction_id, emotion_type_id, count, score, created_at, updated_at)
+            (attraction_id, emotion_type_id, count, score)
         VALUES
-            (#{attractionId}, #{emotionTypeId}, 1, #{score}, NOW(), NOW())
+            (
+                #{attractionId},
+                #{emotionTypeId},
+                1,
+                (1.0 / (1.0 + 1000.0)) * 100
+            )
             ON DUPLICATE KEY UPDATE
-                                 score = ((score * count) + #{score}) / (count + 1),
                                  count = count + 1,
-                                 updated_at = NOW()
+                                 -- count가 변하므로 updated_at은 DB가 알아서 갱신함
+                                 score = ( (count + 1) / ( (count + 1) + 1000.0 ) ) * 100
     </insert>
 
-    <!-- phase 2 -->
     <select id="findUpdatedAttractions" resultType="Long">
         SELECT DISTINCT attraction_id
         FROM attraction_emotion_stat
@@ -66,8 +68,8 @@
     </select>
 
     <insert id="insertAiReport">
-        INSERT INTO ai_report (attraction_id, emotion_type_id, content, created_at)
-        VALUES (#{attractionId}, #{emotionTypeId}, #{reportContent}, NOW())
+        INSERT INTO ai_report (attraction_id, emotion_type_id, content)
+        VALUES (#{attractionId}, #{emotionTypeId}, #{reportContent})
     </insert>
 
     <select id="findLatestReportByAttractionId" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AiReportResponse">

@@ -19,7 +19,7 @@ public interface AiRepository {
     void updateDiaryAnalysisStatus(Long diaryId);
 
     // 여행지별 감정 통계 Upsert (attraction_emotion_stat)
-    void upsertAttractionStat(Long attractionId, Long emotionTypeId, double score);
+    void upsertAttractionStat(Long attractionId, Long emotionTypeId);
 
     // phase 2
     List<Long> findUpdatedAttractions();

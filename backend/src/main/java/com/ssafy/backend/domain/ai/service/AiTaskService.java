@@ -49,8 +49,7 @@ public class AiTaskService {
                     if (diary.getAttractionId() != null) {
                         aiRepository.upsertAttractionStat(
                             diary.getAttractionId(), 
-                            result.emotionTypeId(), 
-                            result.score()
+                            result.emotionTypeId()
                         );
                     }
                 });
