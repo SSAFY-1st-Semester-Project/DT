@@ -3,7 +3,7 @@ import { PlusIcon } from 'lucide-vue-next'
 </script>
 
 <template>
-  <RouterLink to="/">
+  <RouterLink to="/place/contribute">
     <div class="group relative w-full p-4 transition-all duration-300">
       <div
         class="flex gap-x-4 pr-8 items-center justify-center py-4 text-center rounded-xl border border-dashed transition-all duration-300

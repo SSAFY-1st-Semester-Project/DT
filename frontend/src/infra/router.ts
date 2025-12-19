@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { authRoutes } from '@/features/auth/routes'
+import { diaryRoutes } from '@/features/diary/routes'
 import { discoverRoutes } from '@/features/discover/routes'
 import { placeRoutes } from '@/features/place/routes'
 
@@ -14,6 +15,7 @@ const router = createRouter({
     ...authRoutes,
     ...discoverRoutes,
     ...placeRoutes,
+    ...diaryRoutes,
   ],
 })
 

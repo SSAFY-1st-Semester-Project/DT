@@ -11,10 +11,12 @@ const props = defineProps<{
   isLoading: boolean
   hasNextPage: boolean
   isFetchingNextPage: boolean
+  selectedId?: number | null
 }>()
 
 const emit = defineEmits<{
   (e: 'loadMore'): void
+  (e: 'select', place: Place): void
 }>()
 
 const store = useDiscoverStore()
@@ -61,14 +63,20 @@ defineExpose({ scrollToTop })
     <TransitionGroup
       name="list"
       tag="div"
-      class="flex flex-col gap-6"
+      class="flex flex-col gap-4"
       appear
     >
-      <PlaceCard
+      <div
         v-for="place in places"
         :key="place.id"
-        :place="place"
-      />
+        class="rounded-xl transition-all duration-200 cursor-pointer border border-transparent relative"
+        :class="selectedId === place.id
+          ? 'before:content-[\'\'] before:absolute before:inset-0 before:bg-primary/10 before:rounded-xl before:scale-105 before:-z-10'
+          : ''"
+        @click="emit('select', place)"
+      >
+        <PlaceCard :place="place" />
+      </div>
     </TransitionGroup>
 
     <div ref="triggerRef" class="py-6 flex justify-center min-h-10">
@@ -97,4 +105,6 @@ defineExpose({ scrollToTop })
   opacity: 0;
   transform: translateY(20px);
 }
+
+/* 기존 gap-6이 너무 넓을 수 있어 gap-4로 조정했습니다. 취향에 따라 gap-6 유지 가능 */
 </style>
