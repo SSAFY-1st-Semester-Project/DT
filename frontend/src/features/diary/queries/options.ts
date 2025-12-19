@@ -25,12 +25,10 @@ export function getMyDiariesQueryOptions(
           searchParams: {
             page: currentPage,
             size,
-            ...(currentDate ? { date: currentDate } : {}),
+            date: currentDate ?? new Date().toISOString(),
           },
         },
       })
-
-      console.log('API Response:', response)
 
       const data = response.data
 

@@ -28,10 +28,12 @@ export function useDiaryCreateMutation() {
         },
       })
     },
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['diary'] })
-      alert('일기가 등록되었습니다.')
-      router.push('/diary')
+      router.push({
+        path: '/me/diary',
+        query: { date: variables.data.visitDate },
+      })
     },
     onError: (error) => {
       console.error(error)

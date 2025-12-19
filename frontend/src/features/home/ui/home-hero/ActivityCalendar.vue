@@ -64,9 +64,11 @@ const {
     </div>
 
     <div class="mt-8">
-      <Button variant="primary" size="lg" full-width>
-        오늘의 기록 남기기
-      </Button>
+      <RouterLink to="/diary/write">
+        <Button variant="primary" size="lg" full-width>
+          오늘의 기록 남기기
+        </Button>
+      </RouterLink>
     </div>
   </div>
 </template>

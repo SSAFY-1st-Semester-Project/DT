@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarIcon } from 'lucide-vue-next'
+import { ArrowRightIcon, CalendarIcon, GhostIcon } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Pagination from '@/components/ui/Pagination.vue'
@@ -16,25 +16,32 @@ const page = computed({
 })
 
 const dateFilter = computed({
-  get: () => route.query.date as string || null,
+  get: () => {
+    if (route.query.date) {
+      return route.query.date as string
+    }
+
+    const now = new Date()
+    const year = now.getFullYear()
+    const month = String(now.getMonth() + 1).padStart(2, '0')
+    const day = String(now.getDate()).padStart(2, '0')
+
+    return `${year}-${month}-${day}`
+  },
   set: (val) => {
-    // 날짜 변경 시 1페이지로 리셋
-    router.replace({ query: { ...route.query, date: val || undefined, page: 1 } })
+    router.replace({
+      query: { ...route.query, date: val || undefined, page: 1 },
+    })
   },
 })
 
 const PAGE_SIZE = 10
 
-// 2. Data Fetching
 const { data: diariesData, isLoading, isError } = useMyDiariesQuery(dateFilter, page, PAGE_SIZE)
 
 function handlePageChange(newPage: number) {
   page.value = newPage
   window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-function clearDateFilter() {
-  dateFilter.value = null
 }
 </script>
 
@@ -60,13 +67,6 @@ function clearDateFilter() {
               class="pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm font-medium outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/10 transition-all cursor-pointer text-gray-700"
             >
           </div>
-          <button
-            v-if="dateFilter"
-            class="text-xs font-bold text-gray-400 hover:text-red-500 underline ml-1 transition-colors"
-            @click="clearDateFilter"
-          >
-            필터 해제
-          </button>
         </div>
       </div>
     </header>
@@ -92,15 +92,15 @@ function clearDateFilter() {
       기록을 불러오는 중 문제가 발생했습니다.
     </div>
 
-    <div v-else-if="!diariesData || diariesData?.content.length === 0" class="py-32 text-center bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
-      <p class="text-gray-400 mb-6 font-medium">
-        {{ dateFilter ? '해당 날짜에 작성된 일기가 없습니다.' : '아직 작성된 여행 기록이 없습니다.' }}
+    <div v-else-if="!diariesData || diariesData?.content.length === 0" class="py-16 flex flex-col items-center">
+      <p class="mb-4 text-gray-400">
+        <GhostIcon :size="64" />
       </p>
-      <router-link
-        to="/diary/create"
-        class="inline-flex items-center px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transform hover:-translate-y-0.5 duration-200"
-      >
-        첫 번째 여행기 남기러 가기
+      <p class="mb-6 text-sm">
+        이 날은 일기를 작성하지 않았습니다.
+      </p>
+      <router-link to="/me" class="text-primary font-medium hover:underline">
+        내 정보로 돌아가기
       </router-link>
     </div>
 
