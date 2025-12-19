@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.backend.domain.ai.repository.AiRepository">
+
+    <select id="findUnanalyzedDiaries" resultType="com.ssafy.backend.domain.diary.entity.Diary">
+        SELECT
+            id,
+            content,
+            attraction_id
+        FROM diary
+        WHERE is_analyzed = 0
+          AND is_deleted = 0
+            LIMIT #{limit}
+            FOR UPDATE SKIP LOCKED
+    </select>
+
+    <insert id="insertAnalysisLog">
+        INSERT INTO diary_emotion_analysis (diary_id, emotion_type_id)
+        VALUES (#{diaryId}, #{emotionTypeId})
+    </insert>
+
+    <update id="updateDiaryAnalysisStatus">
+        UPDATE diary
+        SET is_analyzed = 1
+        WHERE id = #{diaryId}
+    </update>
+
+    <insert id="upsertAttractionStat">
+        INSERT INTO attraction_emotion_stat
+            (attraction_id, emotion_type_id, count, score)
+        VALUES
+            (
+                #{attractionId},
+                #{emotionTypeId},
+                1,
+                (1.0 / (1.0 + 1000.0)) * 100
+            )
+            ON DUPLICATE KEY UPDATE
+                                 count = count + 1,
+                                 -- count가 변하므로 updated_at은 DB가 알아서 갱신함
+                                 score = ( (count + 1) / ( (count + 1) + 1000.0 ) ) * 100
+    </insert>
+
+    <select id="findUpdatedAttractions" resultType="Long">
+        SELECT DISTINCT attraction_id
+        FROM attraction_emotion_stat
+        WHERE updated_at > DATE_SUB(NOW(), INTERVAL 1 HOUR)
+    </select>
+
+    <select id="findDominantEmotion" resultType="Long">
+        SELECT emotion_type_id
+        FROM attraction_emotion_stat
+        WHERE attraction_id = #{attractionId}
+        ORDER BY score DESC, count DESC
+            LIMIT 1
+    </select>
+
+    <select id="findDiaryContentsForReport" resultType="String">
+        SELECT d.content
+        FROM diary d
+                 JOIN diary_emotion_analysis dea ON d.id = dea.diary_id
+        WHERE d.attraction_id = #{attractionId}
+          AND dea.emotion_type_id = #{emotionTypeId}
+        ORDER BY RAND()
+            LIMIT 10
+    </select>
+
+    <insert id="insertAiReport">
+        INSERT INTO ai_report (attraction_id, emotion_type_id, content)
+        VALUES (#{attractionId}, #{emotionTypeId}, #{reportContent})
+    </insert>
+
+    <select id="findLatestReportByAttractionId" resultType="com.ssafy.backend.domain.attraction.controller.dto.response.AiReportResponse">
+        SELECT
+            emotion_type_id AS emotionTypeId,
+            content,
+            created_at      AS createdAt
+        FROM ai_report
+        WHERE attraction_id = #{attractionId}
+        ORDER BY created_at DESC
+            LIMIT 1
+    </select>
+</mapper>
