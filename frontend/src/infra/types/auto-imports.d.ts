@@ -10,6 +10,8 @@ declare global {
   const CATEGORY_OPTIONS: typeof import('../../shared/model/place/constants').CATEGORY_OPTIONS
   const EMOTION_OPTIONS: typeof import('../../shared/model/place/constants').EMOTION_OPTIONS
   const EffectScope: typeof import('vue').EffectScope
+  const GUGUN_OPTIONS: typeof import('../../shared/model/place/constants').GUGUN_OPTIONS
+  const SIDO_OPTIONS: typeof import('../../shared/model/place/constants').SIDO_OPTIONS
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
   const api: typeof import('../../lib/api/client').api
   const asyncComputed: typeof import('@vueuse/core').asyncComputed
@@ -43,6 +45,9 @@ declare global {
   const eagerComputed: typeof import('@vueuse/core').eagerComputed
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
+  const findGugunId: typeof import('../../shared/model/place/utils').findGugunId
+  const findSidoId: typeof import('../../shared/model/place/utils').findSidoId
+  const findSidoIdByCode: typeof import('../../shared/model/place/utils').findSidoIdByCode
   const getActivePinia: typeof import('pinia').getActivePinia
   const getCategoryLabel: typeof import('../../shared/model/place/utils').getCategoryLabel
   const getCurrentInstance: typeof import('vue').getCurrentInstance
@@ -352,6 +357,8 @@ declare module 'vue' {
     readonly CATEGORY_OPTIONS: UnwrapRef<typeof import('../../shared/model/place/constants')['CATEGORY_OPTIONS']>
     readonly EMOTION_OPTIONS: UnwrapRef<typeof import('../../shared/model/place/constants')['EMOTION_OPTIONS']>
     readonly EffectScope: UnwrapRef<typeof import('vue')['EffectScope']>
+    readonly GUGUN_OPTIONS: UnwrapRef<typeof import('../../shared/model/place/constants')['GUGUN_OPTIONS']>
+    readonly SIDO_OPTIONS: UnwrapRef<typeof import('../../shared/model/place/constants')['SIDO_OPTIONS']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly api: UnwrapRef<typeof import('../../lib/api/client')['api']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
@@ -384,6 +391,8 @@ declare module 'vue' {
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
+    readonly findGugunId: UnwrapRef<typeof import('../../shared/model/place/utils')['findGugunId']>
+    readonly findSidoIdByCode: UnwrapRef<typeof import('../../shared/model/place/utils')['findSidoIdByCode']>
     readonly getActivePinia: UnwrapRef<typeof import('pinia')['getActivePinia']>
     readonly getCategoryLabel: UnwrapRef<typeof import('../../shared/model/place/utils')['getCategoryLabel']>
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>

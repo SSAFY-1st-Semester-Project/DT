@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { PlaceDetail } from '../types/domain'
-import { useBookmarkMutation } from '../queries/useBookmarkMutation'
+import type { PlaceDetail } from '../../types/domain'
+import { useBookmarkMutation } from '../../queries/useBookmarkMutation'
 import AiReport from './AiReport.vue'
 import LatestDiaries from './LatestDiaries.vue'
 import MapContainer from './MapContainer.vue'

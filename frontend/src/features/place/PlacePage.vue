@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePlaceDetailQuery } from './queries/usePlaceDetailQuery'
-import PlaceHero from './ui/PlaceHero.vue'
-import PlaceInfo from './ui/PlaceInfo.vue'
+import PlaceHero from './ui/detail/PlaceHero.vue'
+import PlaceInfo from './ui/detail/PlaceInfo.vue'
 
 const route = useRoute()
 const placeId = computed(() => Number(route.params.id))

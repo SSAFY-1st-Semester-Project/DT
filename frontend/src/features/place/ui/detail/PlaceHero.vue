@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PlaceDetail } from '../types/domain'
+import type { PlaceDetail } from '../../types/domain'
 import { ChevronLeftIcon } from 'lucide-vue-next'
 import Container from '@/components/ui/Container.vue'
 
