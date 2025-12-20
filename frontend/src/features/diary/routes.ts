@@ -5,10 +5,16 @@ export const diaryRoutes: RouteRecordRaw[] = [
     path: '/diary/write',
     name: 'Write Diary',
     component: () => import('./ui/DiaryCreatePage.vue'),
+    meta: {
+      authorize: 'USER',
+    },
   },
   {
     path: '/me/diary',
     name: 'My Diary',
     component: () => import('./ui/MyDiaryPage.vue'),
+    meta: {
+      authorize: 'USER',
+    },
   },
 ]

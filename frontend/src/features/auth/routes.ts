@@ -12,7 +12,7 @@ export const authRoutes: RouteRecordRaw[] = [
     path: '/auth/callback',
     name: 'OAuthCallback',
     component: () => import('./ui/OAuthCallbackPage.vue'),
-    meta: { layout: 'empty' },
+    meta: { authorize: 'GUEST', layout: 'empty' },
     beforeEnter: async (to, _from, next) => {
       const accessToken = Cookies.get('accessToken')
       const { error } = to.query
