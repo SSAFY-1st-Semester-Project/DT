@@ -11,6 +11,8 @@ import { useAuthStore } from '@/shared/model/auth/useAuthStore'
 declare module 'vue-router' {
   interface RouteMeta {
     authorize?: 'GUEST' | 'USER' | 'ADMIN'
+    hideLayout?: boolean
+    hideFooter?: boolean
   }
 }
 

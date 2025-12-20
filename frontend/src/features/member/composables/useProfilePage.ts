@@ -1,5 +1,4 @@
 /* eslint-disable no-alert */
-/* eslint-disable no-console */
 
 import { useQueryClient } from '@tanstack/vue-query'
 import { storeToRefs } from 'pinia'
@@ -13,12 +12,6 @@ export function useProfilePage() {
 
   // State
   const { user } = storeToRefs(authStore)
-
-  // Actions
-  function handleEditProfile() {
-    console.log('프로필 수정 로직')
-    // router.push('/me/edit')
-  }
 
   function handleAppSetting() {
     alert('추후 개발 예정입니다.')
@@ -36,7 +29,6 @@ export function useProfilePage() {
 
   return {
     user,
-    handleEditProfile,
     handleAppSetting,
     handleLogout,
   }

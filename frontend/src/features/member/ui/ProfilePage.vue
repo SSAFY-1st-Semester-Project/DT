@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   BookOpenIcon,
-  CameraIcon,
   ChevronRightIcon,
   LogOutIcon,
   MapPinIcon,
@@ -10,15 +9,14 @@ import {
 } from 'lucide-vue-next'
 import { useProfilePage } from '../composables/useProfilePage'
 
-// ✨ 로직 주입 (한 줄로 끝)
-const { user, handleEditProfile, handleAppSetting, handleLogout } = useProfilePage()
+const { user, handleAppSetting, handleLogout } = useProfilePage()
 </script>
 
 <template>
-  <div class="min-h-screen bg-white py-12 px-6">
-    <div v-if="user" class="max-w-xl mx-auto space-y-12">
+  <div v-if="user" class="min-h-screen bg-white py-12 px-6">
+    <div class="max-w-xl mx-auto space-y-12">
       <section class="flex flex-col items-center text-center">
-        <div class="relative mb-6 group cursor-pointer" @click="handleEditProfile">
+        <div class="relative mb-6 group">
           <div class="w-28 h-28 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden relative ring-1 ring-gray-100">
             <img
               v-if="user.profileImageUrl"
@@ -27,9 +25,6 @@ const { user, handleEditProfile, handleAppSetting, handleLogout } = useProfilePa
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             >
             <UserIcon v-else class="w-12 h-12 text-gray-300" />
-            <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <CameraIcon class="w-8 h-8 text-white" />
-            </div>
           </div>
         </div>
 
@@ -38,15 +33,13 @@ const { user, handleEditProfile, handleAppSetting, handleLogout } = useProfilePa
             {{ user.name }}<span class="text-lg"> 님</span>
           </h1>
 
-          <button
-
+          <router-link
+            to="/me/edit"
             class="text-sm font-medium text-gray-400 hover:text-primary transition-colors flex items-center justify-center gap-1 mx-auto"
-
-            @click="handleEditProfile"
           >
             <SettingsIcon class="w-3.5 h-3.5" />
-            프로필 변경
-          </button>
+            프로필 편집
+          </router-link>
         </div>
       </section>
 
@@ -89,7 +82,6 @@ const { user, handleEditProfile, handleAppSetting, handleLogout } = useProfilePa
           <li>
             <button class="cursor-pointer w-full flex items-center justify-between p-4 hover:bg-gray-50 rounded-xl transition-colors group text-left" @click="handleAppSetting">
               <span class="text-base font-medium text-gray-600 group-hover:text-gray-900">앱 설정</span>
-
               <ChevronRightIcon class="w-4 h-4 text-gray-300 group-hover:text-gray-500" />
             </button>
           </li>
@@ -97,7 +89,6 @@ const { user, handleEditProfile, handleAppSetting, handleLogout } = useProfilePa
           <li>
             <button class="cursor-pointer w-full flex items-center justify-between p-4 hover:bg-red-50 rounded-xl transition-colors group text-left" @click="handleLogout">
               <span class="text-base font-medium text-gray-600 group-hover:text-red-500">로그아웃</span>
-
               <LogOutIcon class="w-4 h-4 text-gray-300 group-hover:text-red-400" />
             </button>
           </li>

@@ -11,7 +11,7 @@ function handleSelect(place: Place) {
 </script>
 
 <template>
-  <div class="w-full h-screen">
+  <div class="w-full h-[calc(100vh-4rem-1px)]">
     <PlaceExplorer
       :is-selection-mode="true"
       @select="handleSelect"

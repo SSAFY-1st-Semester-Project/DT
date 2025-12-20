@@ -19,12 +19,15 @@ declare module 'vue' {
     CarouselNext: typeof import('./../../components/ui/Carousel/CarouselNext.vue')['default']
     CarouselPrevious: typeof import('./../../components/ui/Carousel/CarouselPrevious.vue')['default']
     Container: typeof import('./../../components/ui/Container.vue')['default']
+    DefaultLayout: typeof import('./../../shared/ui/layout/DefaultLayout.vue')['default']
     DiaryCard: typeof import('./../../shared/ui/DiaryCard.vue')['default']
     DiaryPost: typeof import('./../../shared/ui/DiaryPost.vue')['default']
     EmotionBadge: typeof import('./../../shared/ui/EmotionBadge.vue')['default']
     Pagination: typeof import('./../../components/ui/Pagination.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TheFooter: typeof import('./../../shared/ui/layout/TheFooter.vue')['default']
+    TheHeader: typeof import('./../../shared/ui/layout/TheHeader.vue')['default']
     Tooltip: typeof import('./../../components/ui/Tooltip.vue')['default']
   }
 }

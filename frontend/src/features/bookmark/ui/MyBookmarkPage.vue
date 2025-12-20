@@ -53,7 +53,7 @@ function handlePageChange(newPage: number) {
         아직 저장한 장소가 없습니다.
       </p>
       <router-link
-        to="/discover"
+        to="/place"
         class="inline-flex items-center px-6 py-3 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200"
       >
         여행지 둘러보러 가기

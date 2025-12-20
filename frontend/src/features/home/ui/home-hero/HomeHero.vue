@@ -31,14 +31,16 @@ defineProps<{
         </p>
 
         <div v-if="!isLoggedIn" class="pt-4">
-          <Button
-            variant="primary"
-            size="xl"
-            rounded="full"
-            class="shadow-lg"
-          >
-            시작하기
-          </Button>
+          <RouterLink to="/login">
+            <Button
+              variant="primary"
+              size="xl"
+              rounded="full"
+              class="shadow-lg"
+            >
+              시작하기
+            </Button>
+          </RouterLink>
         </div>
       </div>
 

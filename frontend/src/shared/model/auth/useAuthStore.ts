@@ -12,6 +12,7 @@ export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(localStorage.getItem('accessToken'))
 
   const isAuthenticated = computed(() => !!token.value)
+  const isInitialized = ref(false)
 
   function setAccessToken(accessToken: string) {
     token.value = accessToken
@@ -29,8 +30,10 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function initialize() {
-    if (!token.value)
+    if (!token.value) {
+      isInitialized.value = true
       return
+    }
 
     try {
       const userData = await getMe()
@@ -38,6 +41,14 @@ export const useAuthStore = defineStore('auth', () => {
     }
     catch {
       logout()
+    }
+
+    isInitialized.value = true
+  }
+
+  function updateUser(updatedData: User) {
+    if (user) {
+      user.value = updatedData
     }
   }
 
@@ -49,5 +60,7 @@ export const useAuthStore = defineStore('auth', () => {
     setUser,
     logout,
     initialize,
+    isInitialized,
+    updateUser,
   }
 })

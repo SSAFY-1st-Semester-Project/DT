@@ -29,7 +29,7 @@ const authStore = useAuthStore()
             </Button>
           </RouterLink>
 
-          <RouterLink v-else to="/discover">
+          <RouterLink v-else to="/place">
             <Button
               variant="outline"
               size="lg"
