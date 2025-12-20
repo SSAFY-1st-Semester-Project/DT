@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ActivityCalendar from './ActivityCalendar.vue'
+import ActivityCalendar from '@/features/diary/ui/calendar/ActivityCalendar.vue'
 
 defineProps<{
   isLoggedIn: boolean

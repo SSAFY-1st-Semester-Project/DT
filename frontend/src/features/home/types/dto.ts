@@ -1,10 +1,5 @@
 import type { ApiResponse } from '@/lib/api'
 
-export type ActivityResponse = ApiResponse<{
-  visitDate: string
-  count: number
-}[]>
-
 export type AttractionResponse = ApiResponse<{
   attractionId: number
   attractionName: string

@@ -5,12 +5,10 @@ defineProps<{
   item: DiaryLog
 }>()
 
-// 날짜 문자열을 받아서 'M월 D일' 형태로 변환하는 함수
 function formatDate(dateStr: string) {
   if (!dateStr)
     return ''
   const date = new Date(dateStr)
-  // getMonth()는 0부터 시작하니까 +1 해줘야 함
   return `${date.getMonth() + 1}월 ${date.getDate()}일`
 }
 </script>

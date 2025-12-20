@@ -1,9 +1,26 @@
 import type { MaybeRef } from 'vue'
-import type { MyDiaryPageResponse } from '../types/dto'
+import type { DiaryLog } from '../types/domain'
+import type { ActivityResponse, MyDiaryPageResponse } from '../types/dto'
 import { keepPreviousData, queryOptions } from '@tanstack/vue-query'
 import { toValue } from 'vue'
 import { api } from '@/lib/api'
 import { toMyDiaryDomain } from '../types/domain'
+
+export function getActivitiesOptions(year: number, month: number) {
+  const fetch = () => api<ActivityResponse>({
+    url: 'diary/me/calendar',
+    options: {
+      searchParams: { year, month },
+    },
+  })
+
+  return queryOptions({
+    queryKey: ['diary', 'me', 'calendar', year, month],
+    queryFn: fetch,
+    select: response => response.data.map<DiaryLog>(item => item satisfies DiaryLog),
+    staleTime: 1000 * 60 * 5,
+  })
+}
 
 export function getMyDiariesQueryOptions(
   date: MaybeRef<string | null>,

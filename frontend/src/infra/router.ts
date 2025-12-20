@@ -1,6 +1,7 @@
 import { jwtDecode } from 'jwt-decode'
 import { createRouter, createWebHistory } from 'vue-router'
 import { authRoutes } from '@/features/auth/routes'
+import { bookmarkRoutes } from '@/features/bookmark/routes'
 import { diaryRoutes } from '@/features/diary/routes'
 import { discoverRoutes } from '@/features/discover/routes'
 import { memberRoutes } from '@/features/member/routes'
@@ -79,6 +80,7 @@ const router = createRouter({
     ...placeRoutes,
     ...diaryRoutes,
     ...memberRoutes,
+    ...bookmarkRoutes,
   ],
 })
 

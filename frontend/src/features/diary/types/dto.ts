@@ -1,5 +1,10 @@
 import type { ApiResponse } from '@/lib/api'
 
+export type ActivityResponse = ApiResponse<{
+  visitDate: string
+  count: number
+}[]>
+
 export interface CreateDiaryRequest {
   attractionId: number
   content: string

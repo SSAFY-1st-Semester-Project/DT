@@ -1,5 +1,10 @@
 import type { MyDiaryDto } from './dto'
 
+export interface DiaryLog {
+  visitDate: string
+  count: number
+}
+
 export interface MyDiary {
   id: number
   placeId: number
