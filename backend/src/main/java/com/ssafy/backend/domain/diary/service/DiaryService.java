@@ -10,9 +10,13 @@ import com.ssafy.backend.domain.diary.exception.NotFoundDiaryException;
 import com.ssafy.backend.domain.diary.repository.DiaryRepository;
 import com.ssafy.backend.domain.diary.service.dto.request.*;
 import com.ssafy.backend.global.response.PageResponse;
+import com.ssafy.backend.global.util.file.ImageStorage;
+import com.ssafy.backend.global.util.file.ImageTarget;
+import com.ssafy.backend.global.util.file.ImageUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,6 +25,7 @@ import java.util.List;
 @Service
 public class DiaryService {
     private final DiaryRepository diaryRepository;
+    private final ImageStorage imageStorage;
 
     @Transactional(readOnly = true)
     public List<DiaryLatestResponse> getLatestPublicDiaries() {
@@ -35,10 +40,22 @@ public class DiaryService {
 
     @Transactional
     public Long writeDiary(DiaryCreateCommand command) {
-        // 추후에 AWS S3를 사용하여 URL 반환하도록 변경 필요
-        String photoUrl = "https://picsum.photos/" + (int) (200 + Math.random() * 10);
-        Diary diary = command.toEntity(photoUrl);
+        String photoUrl = null;
 
+        // 파일이 있을 경우
+        if (hasFile(command.photo())) {
+            String filename = ImageUtils.generateUniqueFilename();
+
+            imageStorage.save(filename, command.photo(), ImageTarget.DIARY);
+
+            photoUrl = imageStorage.getImageUrl(
+                    ImageTarget.DIARY,
+                    filename,
+                    System.currentTimeMillis()
+            );
+        }
+
+        Diary diary = command.toEntity(photoUrl);
         diaryRepository.save(diary);
 
         return diary.getId();
@@ -46,9 +63,7 @@ public class DiaryService {
 
     @Transactional
     public void editDiary(DiaryUpdateCommand command) {
-        Long diaryId = command.diaryId();
-        Diary existingDiary = diaryRepository.findById(diaryId)
-                .orElseThrow(NotFoundDiaryException::new);
+        Diary existingDiary = findDiaryByIdOrThrow(command.diaryId());
 
         if (!existingDiary.getMemberId().equals(command.memberId())) {
             throw new DiaryForbiddenException();
@@ -56,9 +71,17 @@ public class DiaryService {
 
         String photoUrl = existingDiary.getPhoto();
 
-        if (command.photo() != null) {
-            // 추후에 AWS S3를 사용하여 URL 반환하도록 변경 필요
-            photoUrl = "https://picsum.photos/" + (int) (200 + Math.random() * 10);
+        // 새 파일이 들어오면 교체
+        if (hasFile(command.photo())) {
+            String filename = ImageUtils.generateUniqueFilename();
+
+            imageStorage.save(filename, command.photo(), ImageTarget.DIARY);
+
+            photoUrl = imageStorage.getImageUrl(
+                    ImageTarget.DIARY,
+                    filename,
+                    System.currentTimeMillis()
+            );
         }
 
         Diary updateDiary = Diary.builder()
@@ -111,5 +134,14 @@ public class DiaryService {
         int totalElements = diaryRepository.countAttractionDiaries(attractionId);
 
         return PageResponse.of(content, page, size, totalElements);
+    }
+
+    private Diary findDiaryByIdOrThrow(Long id) {
+        return diaryRepository.findById(id)
+                .orElseThrow(NotFoundDiaryException::new);
+    }
+
+    private boolean hasFile(MultipartFile file) {
+        return file != null && !file.isEmpty();
     }
 }

@@ -9,9 +9,13 @@ import com.ssafy.backend.domain.attraction.service.dto.request.AttractionSearchP
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionSliceResult;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo;
+import com.ssafy.backend.global.util.file.ImageStorage;
+import com.ssafy.backend.global.util.file.ImageTarget;
+import com.ssafy.backend.global.util.file.ImageUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -19,11 +23,23 @@ import java.util.List;
 @Service
 public class AttractionService {
     private final AttractionRepository attractionRepository;
+    private final ImageStorage imageStorage;
 
     @Transactional
     public Long registerAttraction(AttractionCreateCommand command) {
-        // 추후에 AWS S3를 사용하여 URL 반환하도록 변경 필요
-        String photoUrl = "https://picsum.photos/" + (int) (200 + Math.random() * 10);
+        String photoUrl = null;
+
+        if (hasFile(command.photo())) {
+            String filename = ImageUtils.generateUniqueFilename();
+
+            imageStorage.save(filename, command.photo(), ImageTarget.ATTRACTION);
+
+            photoUrl = imageStorage.getImageUrl(
+                    ImageTarget.ATTRACTION,
+                    filename,
+                    System.currentTimeMillis()
+            );
+        }
 
         Attraction attraction = command.toEntity(photoUrl);
         attractionRepository.save(attraction);
@@ -62,5 +78,9 @@ public class AttractionService {
 
     public List<AttractionTrendInfo> getRecentAttractions() {
         return attractionRepository.findRecentAttractions(10); // 10개 제한
+    }
+
+    private boolean hasFile(MultipartFile file) {
+        return file != null && !file.isEmpty();
     }
 }
