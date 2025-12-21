@@ -164,31 +164,38 @@
 
     <select id="findAttractionDiariesWithPaging" resultMap="AttractionDiaryResultMap">
         SELECT
-            d.id            AS diary_id,
-            d.member_id,
-            m.name          AS member_name,
-            d.visit_date,
-            d.photo,
-            d.content
+        d.id            AS diary_id,
+        d.member_id,
+        m.name          AS member_name,
+        d.visit_date,
+        d.photo,
+        d.content
         FROM diary d
-                 INNER JOIN member m ON d.member_id = m.id
+        INNER JOIN member m ON d.member_id = m.id
         WHERE
-            d.attraction_id = #{attractionId}
-          AND d.is_public = 1   AND d.is_deleted = 0
-          AND m.is_deleted = 0
+        d.attraction_id = #{attractionId}
+        AND d.is_public = 1
+        AND d.is_deleted = 0
+        AND m.is_deleted = 0
+        <if test="diaryId != null">
+            AND d.id = #{diaryId}
+        </if>
         ORDER BY
-            d.visit_date DESC, d.id DESC
-            LIMIT #{size} OFFSET #{offset}
+        d.visit_date DESC, d.id DESC
+        LIMIT #{size} OFFSET #{offset}
     </select>
 
     <select id="countAttractionDiaries" resultType="_int">
         SELECT COUNT(*)
         FROM diary d
-                 INNER JOIN member m ON d.member_id = m.id
+        INNER JOIN member m ON d.member_id = m.id
         WHERE
-            d.attraction_id = #{attractionId}
-          AND d.is_public = 1
-          AND d.is_deleted = 0
-          AND m.is_deleted = 0
+        d.attraction_id = #{attractionId}
+        AND d.is_public = 1
+        AND d.is_deleted = 0
+        AND m.is_deleted = 0
+        <if test="diaryId != null">
+            AND d.id = #{diaryId}
+        </if>
     </select>
 </mapper>

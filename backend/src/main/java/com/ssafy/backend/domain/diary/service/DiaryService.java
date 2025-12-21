@@ -124,14 +124,16 @@ public class DiaryService {
 
     @Transactional(readOnly = true)
     public PageResponse<DiaryAttractionResponse> getAttractionDiaries(DiaryAttractionCommand command) {
+        Long diaryId = command.diaryId();
         Long attractionId = command.attractionId();
         int page = command.page();
         int size = command.size();
-        int offset = (command.page() - 1) * size;
+        int offset = (page - 1) * size;
 
-        List<DiaryAttractionResponse> content = diaryRepository.findAttractionDiariesWithPaging(attractionId, size, offset);
+        // [변경] Repository 호출 시 diaryId 전달
+        List<DiaryAttractionResponse> content = diaryRepository.findAttractionDiariesWithPaging(diaryId, attractionId, size, offset);
 
-        int totalElements = diaryRepository.countAttractionDiaries(attractionId);
+        int totalElements = diaryRepository.countAttractionDiaries(diaryId, attractionId);
 
         return PageResponse.of(content, page, size, totalElements);
     }
