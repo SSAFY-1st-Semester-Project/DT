@@ -1,49 +1,20 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia'
-import { useSearchMarkersQuery } from '../queries/useSearchMarkersQuery'
-import { useSearchPlacesQuery } from '../queries/useSearchPlacesQuery'
-import { useDiscoverStore } from '../store'
-import MapContainer from './map/MapContainer.vue'
-import AddPlaceButton from './sidebar/AddPlaceButton.vue'
-import FilterPanel from './sidebar/FilterPanel.vue'
-import PlaceList from './sidebar/PlaceList.vue'
+import type { Place } from '../types/domain'
+import { useRouter } from 'vue-router'
+import PlaceExplorer from './PlaceExplorer.vue'
 
-const placeListRef = ref<InstanceType<typeof PlaceList> | null>(null)
-const store = useDiscoverStore()
+const router = useRouter()
 
-const { filter } = storeToRefs(store)
-watch(filter, () => placeListRef.value?.scrollToTop(), { deep: true })
-
-const listQuery = useSearchPlacesQuery()
-const mapQuery = useSearchMarkersQuery()
+function handleSelect(place: Place) {
+  router.push(`/place/${place.id}`)
+}
 </script>
 
 <template>
-  <div class="flex w-full h-screen overflow-hidden bg-white font-sans text-main">
-    <aside class="flex flex-col w-[450px] h-full border-r border-gray-200 bg-white z-20 shadow-xl relative">
-      <FilterPanel />
-
-      <PlaceList
-        ref="placeListRef"
-        class="pb-24"
-        :places="listQuery.places.value"
-        :total-count="listQuery.totalCount.value"
-        :is-loading="listQuery.isLoading.value"
-        :has-next-page="listQuery.hasNextPage.value"
-        :is-fetching-next-page="listQuery.isFetchingNextPage.value"
-        :is-fetching="listQuery.isFetching.value"
-        @load-more="listQuery.fetchNextPage"
-      />
-
-      <div class="absolute bottom-0 left-0 w-full z-30">
-        <div class="absolute bottom-0 left-0 w-full h-[106px] pointer-events-none" />
-        <AddPlaceButton class="relative z-10" />
-      </div>
-    </aside>
-
-    <MapContainer
-      :places="mapQuery.data.value ?? []"
-      :is-loading="mapQuery.isLoading.value"
+  <div class="w-full h-[calc(100vh-4rem-1px)]">
+    <PlaceExplorer
+      :is-selection-mode="true"
+      @select="handleSelect"
     />
   </div>
 </template>

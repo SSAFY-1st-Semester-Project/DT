@@ -22,7 +22,7 @@ defineProps<{
     <div class="absolute top-0 left-0 w-full pt-8 z-10">
       <Container>
         <RouterLink
-          to="/discover"
+          to="/place"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white/90 hover:text-white transition-all text-sm font-medium border border-white/10 group"
         >
           <ChevronLeftIcon class="w-4 h-4 transition-transform group-hover:-translate-x-1" />

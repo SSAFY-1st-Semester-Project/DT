@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useAuthStore } from '@/shared/model/auth/useAuthStore'
+
+const authStore = useAuthStore()
 </script>
 
 <template>
@@ -16,7 +19,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <RouterLink to="/login">
+          <RouterLink v-if="!authStore.isAuthenticated" to="/login">
             <Button
               variant="primary"
               size="lg"
@@ -26,12 +29,14 @@
             </Button>
           </RouterLink>
 
-          <Button
-            variant="outline"
-            size="lg"
-          >
-            여행지 둘러보기
-          </Button>
+          <RouterLink v-else to="/place">
+            <Button
+              variant="outline"
+              size="lg"
+            >
+              여행지 둘러보기
+            </Button>
+          </RouterLink>
         </div>
 
         <p class="text-sm text-muted mt-4">

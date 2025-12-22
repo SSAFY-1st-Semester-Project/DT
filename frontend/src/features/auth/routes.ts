@@ -6,13 +6,13 @@ export const authRoutes: RouteRecordRaw[] = [
     path: '/login',
     name: 'Login',
     component: () => import('./ui/LoginPage.vue'),
-    meta: { authorize: 'GUEST', layout: 'empty' },
+    meta: { authorize: 'GUEST', hideLayout: true },
   },
   {
     path: '/auth/callback',
     name: 'OAuthCallback',
     component: () => import('./ui/OAuthCallbackPage.vue'),
-    meta: { layout: 'empty' },
+    meta: { authorize: 'GUEST', hideLayout: true },
     beforeEnter: async (to, _from, next) => {
       const accessToken = Cookies.get('accessToken')
       const { error } = to.query

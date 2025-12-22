@@ -125,6 +125,24 @@ export function useKakaoMap() {
     })
   }
 
+  function updateBoundsInfo(callback: (bounds: any, address: string) => void) {
+    if (!mapInstance.value)
+      return
+
+    const map = mapInstance.value
+    const geocoder = new window.kakao.maps.services.Geocoder()
+    const center = map.getCenter()
+    const bounds = map.getBounds()
+
+    geocoder.coord2RegionCode(center.getLng(), center.getLat(), (result: any[], status: any) => {
+      if (status === window.kakao.maps.services.Status.OK) {
+        const addr = result.find(r => r.region_type === 'H') || result[0]
+        const addressName = `${addr.region_1depth_name} ${addr.region_2depth_name}`
+        callback(bounds, addressName)
+      }
+    })
+  }
+
   return {
     mapContainer,
     isLoaded,
@@ -133,5 +151,7 @@ export function useKakaoMap() {
     displayMarker,
     getAddressFromCoords,
     addMapClickListener,
+    mapInstance,
+    updateBoundsInfo,
   }
 }

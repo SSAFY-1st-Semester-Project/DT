@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { RouterView } from 'vue-router'
+import DefaultLayout from '@/shared/ui/layout/DefaultLayout.vue'
 </script>
 
 <template>
-  <router-view />
+  <DefaultLayout>
+    <RouterView />
+  </DefaultLayout>
 </template>
 
 <style>

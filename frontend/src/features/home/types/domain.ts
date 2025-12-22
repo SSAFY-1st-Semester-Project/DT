@@ -1,10 +1,5 @@
 export type SortOption = 'popular' | 'recent'
 
-export interface DiaryLog {
-  visitDate: string
-  count: number
-}
-
 export interface Attraction {
   attractionId: number
   attractionName: string
