@@ -6,8 +6,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.math.BigDecimal;
 
 public record AttractionCreateRequest(
-        Long sidoId,
-        Long gugunId,
+        int sidoCode,
+        int gugunCode,
         Long contentTypeId,
         String name,
         MultipartFile photo,
@@ -16,7 +16,7 @@ public record AttractionCreateRequest(
         BigDecimal latitude,
         BigDecimal longitude
 ) {
-    public AttractionCreateCommand toCommand(Long memberId) {
+    public AttractionCreateCommand toCommand(Long memberId, Long sidoId, Long gugunId) {
         return new AttractionCreateCommand(
                 memberId,
                 sidoId,

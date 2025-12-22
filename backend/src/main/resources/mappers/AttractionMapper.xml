@@ -54,9 +54,7 @@
         </constructor>
     </resultMap>
 
-    <!-- 여행지 등록 -->
-    <insert id="save" parameterType="com.ssafy.backend.domain.attraction.entity.Attraction"
-            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    <insert id="save" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         INSERT INTO attraction (
             member_id,
             sido_id,
@@ -73,9 +71,7 @@
             updated_at
         ) VALUES (
                      #{memberId},
-                     #{sidoId},
-                     #{gugunId},
-                     #{contentTypeId},
+                     #{sidoId},       #{gugunId},      #{contentTypeId},
                      #{name},
                      #{photo},
                      #{latitude},

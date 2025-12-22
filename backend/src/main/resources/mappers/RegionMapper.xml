@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.backend.domain.region.repository.RegionRepository">
+    <select id="findSidoIdByCode" resultType="long">
+        SELECT id
+        FROM sido
+        WHERE code = #{sidoCode}
+    </select>
+
+    <select id="findGugunIdByCodes" resultType="long">
+        SELECT g.id
+        FROM gugun g
+        JOIN sido s ON g.sido_id = s.id
+        WHERE s.code = #{sidoCode}
+        AND g.code = #{gugunCode}
+    </select>
+</mapper>
