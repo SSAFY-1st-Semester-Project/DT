@@ -18,13 +18,11 @@ const { user, handleAppSetting, handleLogout } = useProfilePage()
       <section class="flex flex-col items-center text-center">
         <div class="relative mb-6 group">
           <div class="w-28 h-28 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden relative ring-1 ring-gray-100">
-            <img
-              v-if="user.profileImageUrl"
+            <Avatar
               :src="user.profileImageUrl"
-              alt="Profile"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            >
-            <UserIcon v-else class="w-12 h-12 text-gray-300" />
+              size="lg"
+              class="bg-gray-50 ring-1 ring-gray-100 hover:ring-primary/50 transition-all"
+            />
           </div>
         </div>
 

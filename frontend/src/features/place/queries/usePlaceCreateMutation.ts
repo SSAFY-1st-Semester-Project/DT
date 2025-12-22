@@ -6,7 +6,7 @@ export function usePlaceCreateMutation() {
   const router = useRouter()
 
   return useMutation({
-    mutationFn: async ({ data, file}: { data: PlaceCreateRequest, file: File }) => {
+    mutationFn: async ({ data, file }: { data: PlaceCreateRequest, file: File }) => {
       const formData = new FormData()
 
       Object.entries(data).forEach(([key, value]) => {
@@ -17,7 +17,7 @@ export function usePlaceCreateMutation() {
 
       formData.append('photo', file)
 
-      return await api<ApiResponse<AttractionCreateResponse>>({
+      return await api<AttractionCreateResponse>({
         url: 'attraction',
         method: 'post',
         options: {
@@ -27,7 +27,7 @@ export function usePlaceCreateMutation() {
     },
 
     onSuccess: (data) => {
-      router.push(`/place/${data.data.attractionId}`)
+      router.push(`/place/${data.data.id}`)
     },
 
     onError: () => {

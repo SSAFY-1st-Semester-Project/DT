@@ -16,6 +16,7 @@ import com.ssafy.backend.domain.attraction.service.dto.response.AttractionDetail
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionSliceResult;
 import com.ssafy.backend.domain.attraction.service.dto.response.AttractionTrendInfo;
 import com.ssafy.backend.domain.bookmark.service.BookmarkService;
+import com.ssafy.backend.domain.region.service.RegionService;
 import com.ssafy.backend.global.annotation.CurrentMemberId;
 import com.ssafy.backend.global.response.ApiResponse;
 import com.ssafy.backend.global.response.SliceResponse;
@@ -32,11 +33,15 @@ import java.util.List;
 public class AttractionController {
     private final AttractionService attractionService;
     private final BookmarkService bookmarkService;
+    private final RegionService regionService;
     private final AiService aiService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse<AttractionCreateResponse> registerAttraction(@CurrentMemberId Long memberId, @ModelAttribute AttractionCreateRequest request) {
-        AttractionCreateCommand command = request.toCommand(memberId);
+        Long sidoId = regionService.getSidoIdByCode(request.sidoCode());
+        Long gugunId = regionService.getGugunIdByCodes(request.sidoCode(), request.gugunCode());
+
+        AttractionCreateCommand command = request.toCommand(memberId, sidoId, gugunId);
 
         Long attractionId = attractionService.registerAttraction(command);
         AttractionCreateResponse response = AttractionCreateResponse.from(attractionId);

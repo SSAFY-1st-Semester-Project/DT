@@ -34,7 +34,7 @@ const API_URL = import.meta.env.VITE_API_URL
         </div>
 
         <div class="text-sm text-gray-500">
-          © 2025 TravelDiary. All rights reserved.
+          © 2025 Travel Diary. All rights reserved.
         </div>
       </div>
     </div>

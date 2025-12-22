@@ -6,6 +6,7 @@ import {
   XIcon,
 } from 'lucide-vue-next'
 import { useAuthStore } from '@/shared/model/auth/useAuthStore'
+import Avatar from '../Avatar.vue'
 
 const route = useRoute()
 const authStore = useAuthStore()
@@ -84,10 +85,11 @@ function closeMenu() {
               </p>
             </div>
             <div class="w-9 h-9 rounded-full bg-gray-100 ring-2 ring-transparent group-hover:ring-primary/20 transition-all overflow-hidden">
-              <img v-if="user.profileImageUrl" :src="user.profileImageUrl" class="w-full h-full object-cover">
-              <div v-else class="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-bold">
-                {{ user.name.charAt(0) }}
-              </div>
+              <Avatar
+                size="sm"
+                :src="user.profileImageUrl"
+                class="w-full h-full"
+              />
             </div>
           </router-link>
         </template>
@@ -145,7 +147,10 @@ function closeMenu() {
             @click="closeMenu"
           >
             <div class="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
-              <img v-if="user.profileImageUrl" :src="user.profileImageUrl" class="w-full h-full object-cover">
+              <Avatar
+                :src="user.profileImageUrl"
+                class="w-full h-full"
+              />
             </div>
             <span class="font-bold text-gray-900">마이페이지</span>
           </router-link>

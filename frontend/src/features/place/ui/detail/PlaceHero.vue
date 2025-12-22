@@ -48,11 +48,11 @@ defineProps<{
 
         <div class="flex items-center gap-4 pt-6 border-t border-white/30 text-white w-full max-w-xl">
           <div class="flex items-center gap-3">
-            <img
+            <Avatar
               :src="place.registrantImage"
-              alt="프로필"
-              class="w-10 h-10 rounded-full border border-white/50 object-cover"
-            >
+              :name="place.registrantName"
+              class="border border-white/50"
+            />
             <div class="flex flex-col">
               <span class="text-xs opacity-70 uppercase tracking-wider">Curated by</span>
               <span class="text-sm font-semibold">{{ place.registrantName }}</span>

@@ -1,5 +1,5 @@
 /* eslint-disable no-alert */
-import type { CreateDiaryRequest, CreateDiaryResponse } from '../types/dto'
+import type { CreateDiaryResponse } from '../types/dto'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { useRouter } from 'vue-router'
 
@@ -8,18 +8,7 @@ export function useDiaryCreateMutation() {
   const router = useRouter()
 
   return useMutation({
-    mutationFn: async (params: { data: CreateDiaryRequest, file?: File | null }) => {
-      const formData = new FormData()
-
-      const jsonBlob = new Blob([JSON.stringify(params.data)], {
-        type: 'application/json',
-      })
-      formData.append('data', jsonBlob)
-
-      if (params.file) {
-        formData.append('file', params.file)
-      }
-
+    mutationFn: async (formData: FormData) => {
       return api<CreateDiaryResponse>({
         url: '/diary',
         method: 'post',
@@ -28,16 +17,19 @@ export function useDiaryCreateMutation() {
         },
       })
     },
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['diary'] })
+
+      const visitDate = variables.get('visitDate') as string
+
       router.push({
         path: '/me/diary',
-        query: { date: variables.data.visitDate },
+        query: { date: visitDate },
       })
     },
     onError: (error) => {
       console.error(error)
-      alert('오류가 발생했습니다.')
+      alert('일기 작성 중 오류가 발생했습니다.')
     },
   })
 }

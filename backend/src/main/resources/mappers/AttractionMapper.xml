@@ -29,9 +29,8 @@
             <arg column="attraction_id"     javaType="long"/>
             <arg column="content_type_id"   javaType="long"/>
             <arg column="emotion_type_id"   javaType="long"/>
-            <arg column="attraction_name"   javaType="string"/>
-            <arg column="member_name"       javaType="string"/>
-            <arg column="photo"             javaType="string"/>
+
+            <arg column="member_name"       javaType="string"/> <arg column="attraction_name"   javaType="string"/> <arg column="photo"             javaType="string"/>
             <arg column="overview"          javaType="string"/>
             <arg column="address"           javaType="string"/>
             <arg column="latitude"          javaType="java.math.BigDecimal"/>
@@ -55,9 +54,7 @@
         </constructor>
     </resultMap>
 
-    <!-- 여행지 등록 -->
-    <insert id="save" parameterType="com.ssafy.backend.domain.attraction.entity.Attraction"
-            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+    <insert id="save" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         INSERT INTO attraction (
             member_id,
             sido_id,
@@ -74,9 +71,7 @@
             updated_at
         ) VALUES (
                      #{memberId},
-                     #{sidoId},
-                     #{gugunId},
-                     #{contentTypeId},
+                     #{sidoId},       #{gugunId},      #{contentTypeId},
                      #{name},
                      #{photo},
                      #{latitude},
@@ -108,9 +103,9 @@
             a.longitude
 
         FROM attraction a
-                 JOIN member m ON a.member_id = m.id
-                 JOIN sido s ON a.sido_id = s.id
-                 JOIN gugun g ON a.gugun_id = g.id
+            LEFT JOIN member m ON a.member_id = m.id
+            JOIN sido s ON a.sido_id = s.id
+            JOIN gugun g ON a.gugun_id = g.id
 
         WHERE a.id = #{attractionId}
           AND a.is_deleted = 0

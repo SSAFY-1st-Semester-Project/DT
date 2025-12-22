@@ -41,8 +41,8 @@ export interface AttractionAnalysisDto {
 export type AttractionAnalysisResponse = ApiResponse<AttractionAnalysisDto>
 
 export interface PlaceCreateRequest {
-  sidoId: number
-  gugunId: number
+  sidoCode: number
+  gugunCode: number
   contentTypeId: number
   name: string
   overview: string
@@ -51,6 +51,4 @@ export interface PlaceCreateRequest {
   longitude: number
 }
 
-export interface AttractionCreateResponse {
-  attractionId: number
-}
+export type AttractionCreateResponse = ApiResponse<{ id: number }>

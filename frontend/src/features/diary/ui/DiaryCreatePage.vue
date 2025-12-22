@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { PlaceBasic } from '../types/domain'
+import type { Place } from '@/features/discover/types/domain'
 import { CheckIcon, MapPinIcon, PencilIcon } from 'lucide-vue-next'
 import {
   StepperIndicator,
@@ -8,26 +10,52 @@ import {
   StepperTitle,
   StepperTrigger,
 } from 'reka-ui'
+import { usePlaceDetailQuery } from '@/features/place/queries/usePlaceDetailQuery'
 import Step1PlaceSearch from './write/Step1PlaceSearch.vue'
 import Step2DiaryForm from './write/Step2DiaryForm.vue'
 
+const route = useRoute()
 const currentStep = ref(1)
-const selectedPlace = ref<any>(null)
+const selectedPlace = ref<PlaceBasic | null>(null)
+
+// 1. Query String 감지
+const attractionIdParam = computed(() => {
+  const id = route.query.attractionId
+  return id ? Number(id) : 0
+})
+
+// 2. 데이터 페칭 (attractionId가 있을 때만 유효한 ID가 전달됨)
+const { data: placeData, isLoading: isPlaceLoading } = usePlaceDetailQuery(attractionIdParam)
+
+// 3. 데이터가 로드되면 Step 2로 이동
+watch(placeData, (newPlace) => {
+  if (newPlace) {
+    selectedPlace.value = { id: newPlace.id, name: newPlace.name } // 타입이 호환된다고 가정
+    currentStep.value = 2
+  }
+}, { immediate: true })
 
 const steps = [
   { step: 1, title: '장소 선택', icon: MapPinIcon },
   { step: 2, title: '일기 작성', icon: PencilIcon },
 ]
 
-function handlePlaceSelect(place: any) {
-  selectedPlace.value = place
+function handlePlaceSelect(place: Place) {
+  selectedPlace.value = { id: place.id, name: place.name }
   currentStep.value = 2
 }
 </script>
 
 <template>
-  <div class="h-screen bg-white flex flex-col overflow-hidden">
+  <div class="h-[calc(100vh-4rem-1px)] bg-white flex flex-col overflow-hidden">
+    <div v-if="attractionIdParam && isPlaceLoading" class="h-full w-full flex items-center justify-center">
+      <div class="text-gray-500 font-medium animate-pulse">
+        장소 정보를 불러오는 중...
+      </div>
+    </div>
+
     <StepperRoot
+      v-else
       v-model="currentStep"
       class="flex flex-col h-full w-full"
     >
@@ -57,19 +85,19 @@ function handlePlaceSelect(place: any) {
 
             <StepperSeparator
               v-if="item.step !== steps[steps.length - 1]!.step"
-              class="absolute left-[calc(50%+28px)] top-6 h-[2px] w-[calc(100%-56px)] bg-gray-100 group-data-[state=completed]:bg-indigo-600 transition-colors duration-500"
+              class="absolute left-[calc(50%+28px)] top-6 h-0.5 w-[calc(100%-56px)] bg-gray-100 group-data-[state=completed]:bg-indigo-600 transition-colors duration-500"
             />
           </StepperItem>
         </div>
       </div>
 
-      <div class="flex-1 w-full relative min-h-0">
+      <div class="flex-1 w-full relative min-h-0 overflow-hidden">
         <Transition mode="out-in" name="step-fade">
           <div v-if="currentStep === 1" key="step1" class="w-full h-full">
             <Step1PlaceSearch @select="handlePlaceSelect" />
           </div>
 
-          <div v-else-if="currentStep === 2" key="step2" class="w-full h-full overflow-y-auto bg-white">
+          <div v-else-if="currentStep === 2 && selectedPlace" key="step2" class="w-full h-full overflow-y-auto bg-white">
             <div class="max-w-3xl mx-auto px-4 py-8 md:py-12">
               <Step2DiaryForm
                 :place="selectedPlace"
@@ -84,6 +112,7 @@ function handlePlaceSelect(place: any) {
 </template>
 
 <style scoped>
+/* 스타일 동일 유지 */
 .step-fade-enter-active,
 .step-fade-leave-active {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);

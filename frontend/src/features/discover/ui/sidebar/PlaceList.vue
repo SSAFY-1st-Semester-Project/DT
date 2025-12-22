@@ -38,7 +38,10 @@ defineExpose({ scrollToTop })
 </script>
 
 <template>
-  <div ref="containerRef" class="flex-1 overflow-y-auto p-5 space-y-8 custom-scrollbar relative">
+  <div
+    ref="containerRef"
+    class="h-full w-full flex-1 overflow-y-auto space-y-8 custom-scrollbar relative"
+  >
     <div class="flex items-center justify-between">
       <div class="flex items-center space-x-2">
         <h2 class="text-lg font-bold text-main">

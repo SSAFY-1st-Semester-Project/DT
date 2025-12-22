@@ -11,13 +11,13 @@ import { useKakaoMap } from '@/shared/composables/useKakaoMap'
 const props = defineProps<{
   isLoading: boolean
   places: Place[]
-  selectedPlace?: any | null
+  selectedPlace?: Place | null
   actionLabel?: string
 }>()
 
 const emit = defineEmits<{
   (e: 'update:bounds', bounds: any, address: string): void
-  (e: 'select', place: any | null): void
+  (e: 'select', place: Place | null): void
   (e: 'confirm'): void
 }>()
 
@@ -64,7 +64,7 @@ watch(() => props.selectedPlace, (newPlace) => {
 
 // [Internal -> External] 마커 클릭 시 부모에게 알림
 watch(internalSelectedPlace, (newPlace) => {
-  const currentId = props.selectedPlace?.id || props.selectedPlace?.attractionId
+  const currentId = props.selectedPlace?.id
   const newId = newPlace?.id
 
   if (newId !== currentId) {
@@ -122,7 +122,7 @@ function openRegionSelector() {
 </script>
 
 <template>
-  <div class="flex-1 relative bg-gray-50 h-full w-full overflow-hidden">
+  <div class="absolute inset-0 bg-gray-50 w-full h-full overflow-hidden">
     <div ref="mapContainer" class="w-full h-full z-0 outline-none" tabindex="0" />
 
     <Transition name="fade">

@@ -24,7 +24,7 @@ export function useSearchPlacesQuery() {
   })
 
   const totalCount = computed(() => {
-    return data.value?.pages[0]?.meta.totalCount || 0
+    return data.value?.pages[0]?.meta.totalCount ?? 0
   })
 
   return {

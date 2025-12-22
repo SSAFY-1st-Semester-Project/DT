@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MyDiary } from '@/features/diary/types/domain'
 import { LockIcon, MapPinIcon, UnlockIcon } from 'lucide-vue-next'
+import { RouterLink } from 'vue-router'
 
 defineProps<{
   diary: MyDiary
@@ -30,7 +31,9 @@ const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short' })
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2 text-indigo-600">
           <MapPinIcon class="w-4 h-4 shrink-0" />
-          <span class="text-sm font-bold truncate">{{ diary.placeName }}</span>
+          <RouterLink :to="`/place/${diary.placeId}`">
+            <span class="text-sm font-bold truncate">{{ diary.placeName }}</span>
+          </RouterLink>
           <span class="text-xs text-gray-400 hidden sm:inline-block truncate max-w-[200px]">
             · {{ diary.address }}
           </span>

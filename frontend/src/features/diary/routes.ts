@@ -7,6 +7,7 @@ export const diaryRoutes: RouteRecordRaw[] = [
     component: () => import('./ui/DiaryCreatePage.vue'),
     meta: {
       authorize: 'USER',
+      hideFooter: true,
     },
   },
   {

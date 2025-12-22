@@ -8,8 +8,10 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <PlaceExplorer
-    is-selection-mode
-    @select="(place) => emit('select', place)"
-  />
+  <div class="w-full h-full">
+    <PlaceExplorer
+      is-selection-mode
+      @select="(place) => emit('select', place)"
+    />
+  </div>
 </template>

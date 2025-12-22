@@ -1,4 +1,3 @@
-import type { CreateDiaryRequest } from '../types/dto'
 import { computed, reactive, ref } from 'vue'
 import { useDiaryCreateMutation } from '../queries/useDiaryCreateMutation'
 
@@ -49,33 +48,26 @@ export function useDiaryCreate(placeId: number) {
   }
 
   function handleSubmit() {
-    // 1. 유효성 검사 실패 시 중단
     if (!isFormValid.value) {
       contentError.value = true
       return
     }
 
-    // 2. 타입 가드: visitDate가 없으면 중단 (Typescript 에러 방지용)
     if (!form.visitDate) {
       // eslint-disable-next-line no-alert
       alert('방문 날짜를 선택해주세요.')
       return
     }
 
-    // 3. Request DTO 생성
-    // 위에서 null check를 했으므로 visitDate는 string임이 보장됨
-    const requestData: CreateDiaryRequest = {
-      attractionId: placeId,
-      content: form.content,
-      visitDate: form.visitDate,
-      isPublic: form.isPublic,
+    const formData = new FormData()
+    formData.append('attractionId', String(placeId))
+    formData.append('content', form.content)
+    formData.append('visitDate', form.visitDate)
+    formData.append('isPublic', String(form.isPublic))
+    if (photoFile.value) {
+      formData.append('photo', photoFile.value)
     }
-
-    // 4. Mutation 실행
-    mutate({
-      data: requestData,
-      file: photoFile.value,
-    })
+    mutate(formData)
   }
 
   return {
