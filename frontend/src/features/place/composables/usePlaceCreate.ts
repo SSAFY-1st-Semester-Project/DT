@@ -16,8 +16,8 @@ export function usePlaceCreate() {
 
   // 1. Form 상태
   const form = reactive({
-    sidoId: null as number | null,
-    gugunId: null as number | null,
+    sidoCode: null as number | null,
+    gugunCode: null as number | null,
     contentTypeId: null as number | null,
     name: '',
     overview: '',
@@ -43,8 +43,8 @@ export function usePlaceCreate() {
       !!photoFile.value // 사진 필수
       && !!form.name.trim() // 이름 필수
       && form.contentTypeId !== null // 카테고리 필수
-      && form.sidoId !== null // 시/도 필수
-      && form.gugunId !== null // 구/군 필수
+      && form.sidoCode !== null // 시/도 필수
+      && form.gugunCode !== null // 구/군 필수
       && form.latitude !== null // 좌표(지도클릭) 필수
       && !!detailAddress.value.trim() // 상세 주소 필수
       && isOverviewValid.value // 상세설명 10자 이상
@@ -64,9 +64,9 @@ export function usePlaceCreate() {
     fullAddress: string,
   ) {
     const foundSidoId = findSidoIdByCode(sidoCode)
-    form.sidoId = foundSidoId
+    form.sidoCode = foundSidoId
     if (foundSidoId) {
-      form.gugunId = findGugunId(region2, foundSidoId)
+      form.gugunCode = findGugunId(region2, foundSidoId)
     }
 
     form.latitude = lat
@@ -127,12 +127,12 @@ export function usePlaceCreate() {
 
   async function handleSubmit() {
     // 1. 주소 합치기
-    form.address = `${baseAddress.value} ${detailAddress.value}`.trim()
+    form.address = detailAddress.value.trim()
 
     if (
       !photoFile.value
-      || form.sidoId === null
-      || form.gugunId === null
+      || form.sidoCode === null
+      || form.gugunCode === null
       || form.contentTypeId === null
       || form.latitude === null
       || form.longitude === null
@@ -144,8 +144,8 @@ export function usePlaceCreate() {
 
     // 3. 요청 데이터 구성 (PlaceCreateRequest 타입)
     const requestData = {
-      sidoId: form.sidoId,
-      gugunId: form.gugunId,
+      sidoCode: form.sidoCode,
+      gugunCode: form.gugunCode,
       contentTypeId: form.contentTypeId,
       name: form.name,
       overview: form.overview,
