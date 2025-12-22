@@ -6,13 +6,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum ImageTarget {
-
     PROFILE("profile"),
-    DIARY("diary");
+    DIARY("diary"),
+    ATTRACTION("attraction");
 
     private final String directory;
-
-    public String createPath(String filename) {
-        return this.directory + "/" + filename;
-    }
 }

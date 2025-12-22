@@ -22,6 +22,6 @@ public interface DiaryRepository {
     void softDelete(Long memberId, Long diaryId);
     List<DiaryMyResponse> findMyDiariesWithPaging(Long memberId, LocalDate date, int size, int offset);
     int countMyDiaries(Long memberId, LocalDate date);
-    List<DiaryAttractionResponse>  findAttractionDiariesWithPaging(Long attractionId, int size, int offset);
-    int countAttractionDiaries(Long attractionId);
+    List<DiaryAttractionResponse>  findAttractionDiariesWithPaging(Long diaryId, Long attractionId, int size, int offset);
+    int countAttractionDiaries(Long diaryId, Long attractionId);
 }

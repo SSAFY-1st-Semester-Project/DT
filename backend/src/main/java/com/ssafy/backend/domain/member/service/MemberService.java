@@ -5,7 +5,6 @@ import com.ssafy.backend.domain.member.controller.dto.response.MemberInfoRespons
 import com.ssafy.backend.domain.member.entity.Member;
 import com.ssafy.backend.domain.member.exception.NotFoundMemberException;
 import com.ssafy.backend.domain.member.repository.MemberRepository;
-import com.ssafy.backend.global.config.FileProperties;
 import com.ssafy.backend.global.util.file.ImageStorage;
 import com.ssafy.backend.global.util.file.ImageTarget;
 import com.ssafy.backend.global.util.file.ImageUtils;
@@ -18,15 +17,8 @@ import java.time.ZoneOffset;
 @RequiredArgsConstructor
 @Service
 public class MemberService {
-
     private final MemberRepository memberRepository;
     private final ImageStorage imageStorage;
-    private final FileProperties fileProperties;
-
-    @Transactional
-    public void save(Member m) {
-        memberRepository.save(m);
-    }
 
     // 내 정보 조회
     @Transactional(readOnly = true)
@@ -37,31 +29,31 @@ public class MemberService {
                 ? member.getUpdatedAt().toEpochSecond(ZoneOffset.UTC)
                 : 0;
 
-        String imageUrl = ImageUtils.generateProfileImageUrl(fileProperties.baseUrl(), member.getId(), timestamp);
+        String filename = memberId + "." + ImageUtils.IMAGE_EXT;
+        String imageUrl = imageStorage.getImageUrl(ImageTarget.PROFILE, filename, timestamp);
 
         return MemberInfoResponse.of(member, imageUrl);
     }
 
-    // 내 정보 수정 (이름 + 프로필 사진)
     @Transactional
     public MemberInfoResponse updateProfile(Long memberId, MemberUpdateRequest request) {
-
         Member member = findMemberByIdOrThrow(memberId);
-
         member.updateProfile(request.name());
 
+        // 파일명 규칙 정의
+        String filename = memberId + "." + ImageUtils.IMAGE_EXT;
+
+        // 이미지 저장
         if (request.profileImage() != null && !request.profileImage().isEmpty()) {
-            byte[] imageBytes = ImageUtils.convertToJpg(request.profileImage());
-            String filename = memberId + "." + ImageUtils.PROFILE_EXT;
-            String fullPath = ImageTarget.PROFILE.createPath(filename);
-            imageStorage.save(fullPath, imageBytes);
+            imageStorage.save(filename, request.profileImage(), ImageTarget.PROFILE);
         }
 
         memberRepository.update(member);
 
-        String newUrl = ImageUtils.generateProfileImageUrl(
-                fileProperties.baseUrl(),
-                memberId,
+        // URL 조회
+        String newUrl = imageStorage.getImageUrl(
+                ImageTarget.PROFILE,
+                filename,
                 System.currentTimeMillis()
         );
 
