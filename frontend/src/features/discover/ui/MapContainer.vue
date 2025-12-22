@@ -122,7 +122,7 @@ function openRegionSelector() {
 </script>
 
 <template>
-  <div class="flex-1 relative bg-gray-50 h-full w-full overflow-hidden">
+  <div class="absolute inset-0 bg-gray-50 w-full h-full overflow-hidden">
     <div ref="mapContainer" class="w-full h-full z-0 outline-none" tabindex="0" />
 
     <Transition name="fade">

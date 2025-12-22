@@ -8,7 +8,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="w-full h-full max-h-[calc(100vh-9rem-4rem-1px)]">
+  <div class="w-full h-full">
     <PlaceExplorer
       is-selection-mode
       @select="(place) => emit('select', place)"

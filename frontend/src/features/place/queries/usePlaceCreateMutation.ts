@@ -6,7 +6,7 @@ export function usePlaceCreateMutation() {
   const router = useRouter()
 
   return useMutation({
-    mutationFn: async ({ data, file}: { data: PlaceCreateRequest, file: File }) => {
+    mutationFn: async ({ data, file }: { data: PlaceCreateRequest, file: File }) => {
       const formData = new FormData()
 
       Object.entries(data).forEach(([key, value]) => {

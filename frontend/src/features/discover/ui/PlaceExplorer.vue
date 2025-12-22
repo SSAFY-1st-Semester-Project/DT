@@ -59,31 +59,37 @@ function handleConfirm() {
 </script>
 
 <template>
-  <div class="flex w-full bg-white font-sans text-main overflow-hidden">
-    <aside class="flex flex-col w-[400px] md:w-[450px] h-full bg-white z-20 shadow-xl relative shrink-0 space-y-8">
-      <FilterPanel />
+  <div class="flex w-full h-full bg-white font-sans text-main overflow-hidden">
+    <aside class="flex flex-col w-[400px] md:w-[450px] h-full bg-white z-20 shadow-xl relative shrink-0">
+      <div class="p-6 pb-0">
+        <FilterPanel />
+      </div>
 
-      <PlaceList
-        ref="placeListRef"
-        class="pb-24"
-        :places="listQuery.places.value"
-        :total-count="listQuery.totalCount.value"
-        :is-loading="listQuery.isLoading.value"
-        :has-next-page="listQuery.hasNextPage.value"
-        :is-fetching-next-page="listQuery.isFetchingNextPage.value"
-        :is-fetching="listQuery.isFetching.value"
-        :selected-id="selectedPlace?.id"
-        @load-more="listQuery.fetchNextPage"
-        @select="handleSelectPlace"
-      />
+      <div class="flex-1 min-h-0 relative flex flex-col">
+        <PlaceList
+          ref="placeListRef"
+          class="h-full pb-24 px-6 pt-6"
+          :places="listQuery.places.value"
+          :total-count="listQuery.totalCount.value"
+          :is-loading="listQuery.isLoading.value"
+          :has-next-page="listQuery.hasNextPage.value"
+          :is-fetching-next-page="listQuery.isFetchingNextPage.value"
+          :is-fetching="listQuery.isFetching.value"
+          :selected-id="selectedPlace?.id"
+          @load-more="listQuery.fetchNextPage"
+          @select="handleSelectPlace"
+        />
+      </div>
 
-      <div class="absolute bottom-0 left-0 w-full z-30">
-        <div class="absolute bottom-0 left-0 w-full h-[106px] pointer-events-none bg-linear-to-t from-white via-white/80 to-transparent" />
-        <AddPlaceButton class="relative z-10" />
+      <div class="absolute bottom-0 left-0 w-full z-30 pointer-events-none">
+        <div class="absolute bottom-0 left-0 w-full h-[106px] bg-linear-to-t from-white via-white/80 to-transparent" />
+        <div class="relative z-10 w-full flex justify-center pb-6 pointer-events-auto">
+          <AddPlaceButton />
+        </div>
       </div>
     </aside>
 
-    <main class="flex-1 relative bg-gray-50">
+    <main class="flex-1 relative bg-gray-50 h-full">
       <MapContainer
         :places="mapQuery.data.value?.content ?? []"
         :selected-place="selectedPlace"

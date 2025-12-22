@@ -5,6 +5,13 @@ export function useKakaoMap() {
   const mapInstance = shallowRef<any>(null)
   const markerInstance = shallowRef<any>(null)
   const isLoaded = ref(false)
+  let resizeObserver: ResizeObserver | null = null
+
+  onUnmounted(() => {
+    if (resizeObserver) {
+      resizeObserver.disconnect()
+    }
+  })
 
   // 지도 초기화 (재시도 로직 포함)
   function initMap(onLoad?: (map: any) => void) {
@@ -23,6 +30,9 @@ export function useKakaoMap() {
   // 내부 로드 함수
   function loadMap(onLoad?: (map: any) => void) {
     window.kakao.maps.load(() => {
+      if (!mapContainer.value)
+        return
+
       const options = {
         center: new window.kakao.maps.LatLng(36.3504, 127.3845),
         level: 3,
@@ -30,6 +40,15 @@ export function useKakaoMap() {
       const map = new window.kakao.maps.Map(mapContainer.value, options)
       mapInstance.value = map
       isLoaded.value = true
+
+      resizeObserver = new ResizeObserver(() => {
+        map.relayout()
+
+        const center = map.getCenter()
+        map.setCenter(center)
+      })
+
+      resizeObserver.observe(mapContainer.value)
 
       if (onLoad)
         onLoad(map)

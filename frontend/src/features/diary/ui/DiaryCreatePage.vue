@@ -47,7 +47,7 @@ function handlePlaceSelect(place: Place) {
 </script>
 
 <template>
-  <div class="h-[100vh-9rem-1px] bg-white flex flex-col overflow-hidden">
+  <div class="h-[calc(100vh-4rem-1px)] bg-white flex flex-col overflow-hidden">
     <div v-if="attractionIdParam && isPlaceLoading" class="h-full w-full flex items-center justify-center">
       <div class="text-gray-500 font-medium animate-pulse">
         장소 정보를 불러오는 중...

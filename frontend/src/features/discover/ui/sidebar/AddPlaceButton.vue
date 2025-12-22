@@ -4,9 +4,9 @@ import { PlusIcon } from 'lucide-vue-next'
 
 <template>
   <RouterLink to="/place/contribute">
-    <div class="group relative w-full p-4 transition-all duration-300">
+    <div class="group relative w-full p-8 transition-all duration-300">
       <div
-        class="flex gap-x-4 pr-8 items-center justify-center py-4 text-center rounded-xl border border-dashed transition-all duration-300
+        class="flex gap-x-4 pr-10 pl-6 items-center justify-center py-4 text-center rounded-xl border border-dashed transition-all duration-300
              border-transparent bg-white/50 backdrop-blur-md
              group-hover:border-primary/30 group-hover:bg-white group-hover:shadow-[0_-8px_20px_-10px_rgba(0,0,0,0.1)]"
       >
