@@ -35,10 +35,12 @@ const dateObj = computed(() => {
 
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2 mb-6">
-        <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-600">
-          {{ props.diary.memberName.charAt(0) }}
-        </div>
-        <span class="text-sm font-semibold text-gray-700">{{ props.diary.memberName }}</span>
+        <Avatar
+          size="sm"
+          :name="diary.memberName"
+          class="bg-indigo-100 text-indigo-600"
+        />
+        <span class="text-sm font-semibold text-gray-700">{{ diary.memberName }}</span>
         <span class="text-xs text-gray-400">의 기록</span>
       </div>
 

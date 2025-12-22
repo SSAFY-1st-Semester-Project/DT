@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 public class AiPipelineScheduler {
     private final AiTaskService aiTaskService;
 
-    @Scheduled(fixedDelay = 60000)
+    @Scheduled(fixedDelay = 600000000)
     public void runFullPipeline() {
 
         // [Step 1] 일기 분석 실행

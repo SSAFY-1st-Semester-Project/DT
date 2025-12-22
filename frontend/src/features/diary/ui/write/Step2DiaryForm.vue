@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Place } from '@/features/discover/types/domain'
+import type { PlaceBasic } from '../../types/domain'
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -13,7 +13,7 @@ import {
 import { useDiaryCreate } from '../../composables/useDiaryCreate'
 
 const props = defineProps<{
-  place: Place
+  place: PlaceBasic
 }>()
 
 const emit = defineEmits<{
@@ -80,7 +80,7 @@ const {
 
       <section class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="group">
-          <label class="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
+          <label class="text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
             <CalendarIcon class="w-4 h-4" /> 방문 날짜 <span class="text-red-500">*</span>
           </label>
           <input

@@ -28,3 +28,8 @@ export function toMyDiaryDomain(dto: MyDiaryDto): MyDiary {
     isPublic: dto.isPublic,
   }
 }
+
+export interface PlaceBasic {
+  id: number
+  name: string
+}

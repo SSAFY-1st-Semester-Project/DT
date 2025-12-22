@@ -59,8 +59,8 @@ function handleConfirm() {
 </script>
 
 <template>
-  <div class="flex w-full h-full bg-white font-sans text-main overflow-hidden border border-gray-200">
-    <aside class="flex flex-col w-[400px] md:w-[450px] h-full border-r border-gray-200 bg-white z-20 shadow-xl relative shrink-0">
+  <div class="flex w-full bg-white font-sans text-main overflow-hidden">
+    <aside class="flex flex-col w-[400px] md:w-[450px] h-full bg-white z-20 shadow-xl relative shrink-0 space-y-8">
       <FilterPanel />
 
       <PlaceList
@@ -78,14 +78,14 @@ function handleConfirm() {
       />
 
       <div class="absolute bottom-0 left-0 w-full z-30">
-        <div class="absolute bottom-0 left-0 w-full h-[106px] pointer-events-none bg-gradient-to-t from-white via-white/80 to-transparent" />
+        <div class="absolute bottom-0 left-0 w-full h-[106px] pointer-events-none bg-linear-to-t from-white via-white/80 to-transparent" />
         <AddPlaceButton class="relative z-10" />
       </div>
     </aside>
 
     <main class="flex-1 relative bg-gray-50">
       <MapContainer
-        :places="mapQuery.data.value ?? []"
+        :places="mapQuery.data.value?.content ?? []"
         :selected-place="selectedPlace"
         :is-loading="mapQuery.isLoading.value"
         :action-label="isSelectionMode ? '이 장소 선택하기' : undefined"

@@ -5,7 +5,7 @@ import TheHeader from './TheHeader.vue'
 const route = useRoute()
 
 const showLayout = computed(() => !route.meta.hideLayout)
-const showFooter = computed(() => !route.meta.hideFooter)
+const showFooter = computed(() => showLayout.value && !route.meta.hideFooter)
 </script>
 
 <template>
@@ -16,6 +16,6 @@ const showFooter = computed(() => !route.meta.hideFooter)
       <slot />
     </main>
 
-    <TheFooter v-if="showLayout && showFooter" />
+    <TheFooter v-if="showFooter" />
   </div>
 </template>

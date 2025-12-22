@@ -1,7 +1,7 @@
 import type { User } from './types'
 
 function getMe() {
-  return api<User>({
+  return api<ApiResponse<User>>({
     url: 'member/me',
     method: 'get',
   })
@@ -37,7 +37,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       const userData = await getMe()
-      user.value = userData
+      user.value = userData.data
     }
     catch {
       logout()

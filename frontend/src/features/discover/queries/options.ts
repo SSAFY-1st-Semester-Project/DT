@@ -22,14 +22,14 @@ export function getSearchPlacesOptions(filter: PlaceSearchFilter) {
     queryFn: fetch,
     select: data => ({
       pages: data.pages.map(page => ({
-        ...page,
-        data: page.data.map<Place>(toPlaceDomain),
+        data: page.data.content.map<Place>(toPlaceDomain),
+        meta: page.data.meta,
       })),
       pageParams: data.pageParams,
     }),
     initialPageParam: undefined as PlaceCursorParams | undefined,
     getNextPageParam: (lastPage) => {
-      const { hasNext, ...rest } = lastPage.meta
+      const { hasNext, ...rest } = lastPage.data.meta
       return hasNext ? { ...rest, size: 3 } satisfies PlaceCursorParams : undefined
     },
     staleTime: 1000 * 60 * 5,
@@ -43,7 +43,7 @@ export function getSearchMarkersOptions(filter: PlaceSearchFilter) {
   }
 
   const fetch = () => api<Pick<SearchPlacesResponse, 'data'>>({
-    url: 'attraction/search/map',
+    url: 'attraction/search',
     method: 'post',
     options: { json: requestBody },
   })
@@ -51,7 +51,12 @@ export function getSearchMarkersOptions(filter: PlaceSearchFilter) {
   return queryOptions({
     queryKey: ['attraction', 'search', filter, 'marker'],
     queryFn: fetch,
-    select: response => response.data.map<Place>(toPlaceDomain),
+    select: (response) => {
+      return {
+        content: response.data.content.map<Place>(toPlaceDomain),
+        meta: response.data.meta,
+      }
+    },
     placeholderData: keepPreviousData,
   })
 }

@@ -1,4 +1,5 @@
 import type { SortBy } from './common'
+import type { ApiResponse } from '@/lib/api'
 
 // Request
 
@@ -54,7 +55,4 @@ export interface CursorMeta {
   lastBookmarkCount: number
 }
 
-export interface SearchPlacesResponse {
-  data: PlaceDto[]
-  meta: CursorMeta
-}
+export type SearchPlacesResponse = ApiResponse<{ content: PlaceDto[], meta: CursorMeta }>

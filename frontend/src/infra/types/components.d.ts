@@ -11,7 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Avatar: typeof import('./../../components/ui/Avatar.vue')['default']
+    Avatar: typeof import('./../../shared/ui/Avatar.vue')['default']
     Button: typeof import('./../../components/ui/Button.vue')['default']
     Carousel: typeof import('./../../components/ui/Carousel/Carousel.vue')['default']
     CarouselContent: typeof import('./../../components/ui/Carousel/CarouselContent.vue')['default']
