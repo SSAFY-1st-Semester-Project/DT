@@ -48,8 +48,6 @@ public class MemberService {
             imageStorage.save(filename, request.profileImage(), ImageTarget.PROFILE);
         }
 
-        memberRepository.update(member);
-
         // URL 조회
         String newUrl = imageStorage.getImageUrl(
                 ImageTarget.PROFILE,
@@ -62,7 +60,7 @@ public class MemberService {
 
     // 멤버 찾기
     private Member findMemberByIdOrThrow(Long id) {
-        return memberRepository.findById(id)
+        return memberRepository.findByIdAndNotDeleted(id)
                 .orElseThrow(NotFoundMemberException::new);
     }
 }

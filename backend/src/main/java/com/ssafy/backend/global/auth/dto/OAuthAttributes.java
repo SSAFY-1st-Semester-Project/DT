@@ -52,7 +52,6 @@ public class OAuthAttributes {
                 .provider(provider)
                 .providerId(providerId)
                 .role(Role.USER) // 가입 시 기본 권한 USER
-                .isDeleted(false)
                 .build();
     }
 }

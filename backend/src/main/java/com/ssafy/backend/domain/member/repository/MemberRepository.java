@@ -1,15 +1,15 @@
 package com.ssafy.backend.domain.member.repository;
 
 import com.ssafy.backend.domain.member.entity.Member;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
-@Mapper
-public interface MemberRepository {
-    Optional<Member> findByProviderId(@Param("providerId") String providerId);
-    void save(Member member);
-    void update(Member member);
-    Optional<Member> findById(Long id);
+public interface MemberRepository extends JpaRepository<Member, Long> {
+    Optional<Member> findByProviderId(String providerId);
+
+    @Query("SELECT m FROM Member m WHERE m.id = :id AND m.isDeleted = false")
+    Optional<Member> findByIdAndNotDeleted(@Param("id") Long id);
 }
